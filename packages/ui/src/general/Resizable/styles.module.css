@@ -14,12 +14,12 @@
   width: 1px;
   align-items: center;
   justify-content: center;
-  background-color: var(--color-background-300);
+  background-color: var(--border);
 }
 
 .handle:focus-visible {
-  outline: 2px solid var(--color-primary-fill);
-  outline-offset: 1px;
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
 }
 
 .handle::after {
@@ -57,6 +57,6 @@
   height: 1.5rem;
   width: 4px;
   flex-shrink: 0;
-  border-radius: 0.5rem;
-  background-color: var(--color-background-300);
+  border-radius: var(--radius-lg);
+  background-color: var(--border);
 }

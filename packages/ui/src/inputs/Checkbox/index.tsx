@@ -44,11 +44,12 @@ export const Checkbox: React.FC<CheckboxProps> = ({
       htmlFor={id}
     >
       <div className={styles.checkbox_box} aria-hidden="true">
-        <Check color="var(--color-fixed-white)" size={12} />
+        <Check size={12} strokeWidth={3} />
       </div>
 
       <input
         type="checkbox"
+        data-slot="checkbox"
         id={id}
         value={value}
         checked={checked}

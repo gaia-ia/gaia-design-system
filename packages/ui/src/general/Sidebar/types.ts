@@ -1,82 +1,86 @@
-import type { ComponentType, ElementType, ReactNode } from "react";
+import type * as React from "react";
 
-/** Um item de navegação da sidebar. */
-export type SidebarLink = {
-  /** Texto do link (e da dica quando a sidebar está recolhida). */
-  title: string;
-  /** Destino. Vai como `href` e, quando `linkAs` é um componente, também como `to`. */
-  href: string;
-  /** Ícone do lucide-react (ou qualquer componente que aceite `size`). */
-  icon: ComponentType<{
-    size?: number | string;
-    "aria-hidden"?: boolean | "true" | "false";
-  }>;
-  /** Marca o item como página atual. Com `NavLink` não precisa: ele já põe `aria-current`. */
-  active?: boolean;
-  /** Etiqueta curta à direita do título (ex.: "Novo", um contador). */
-  badge?: ReactNode;
+import type { TooltipContent } from "../Tooltip";
+
+export type SidebarState = "expanded" | "collapsed";
+
+export type SidebarContextValue = {
+  /** "expanded" ou "collapsed" (no desktop). */
+  state: SidebarState;
+  /** Aberta no desktop. */
+  open: boolean;
+  setOpen: (open: boolean) => void;
+  /** Aberta no celular (painel por cima da página). */
+  openMobile: boolean;
+  setOpenMobile: (open: boolean) => void;
+  /** Largura abaixo de `mobileBreakpoint`. */
+  isMobile: boolean;
+  /** Alterna: no celular abre/fecha o painel; no desktop expande/recolhe. */
+  toggleSidebar: () => void;
 };
 
-export type SidebarLanguage = {
-  value: string;
-  options: { value: string; label: string; flag?: string }[];
-  onChange: (value: string) => void;
-};
-
-export type SidebarUser = {
-  name: string;
-  email?: string;
-  avatarUrl?: string;
-};
-
-/** Textos da interface; o padrão é em português. */
-export type SidebarLabels = {
-  navigation: string;
-  collapse: string;
-  expand: string;
-  openMenu: string;
-  closeMenu: string;
-  theme: string;
-  /** Nome acessível do seletor de idioma. Padrão: "Idioma". */
-  language: string;
-  logout: string;
-};
-
-export type SidebarProps = {
-  /** Logo da sidebar expandida. */
-  logo: ReactNode;
-  /** Logo da sidebar recolhida. Se faltar, usa `logo`. */
-  logoCompact?: ReactNode;
-  /**
-   * Grupos de links. Cada grupo é separado por uma divisória (ex.: links de
-   * todos e links de admin).
-   */
-  sections: SidebarLink[][];
-  /**
-   * Componente usado nos links, para integrar com o router do app sem o design
-   * system depender dele. Ex.: `linkAs={NavLink}`. Padrão: `"a"`.
-   */
-  linkAs?: ElementType;
-  /** Chamado ao clicar num link (ex.: fechar o menu no celular é automático). */
-  onNavigate?: (link: SidebarLink) => void;
-
-  user?: SidebarUser;
-  onLogout?: () => void;
-  /** Mostra o botão "Tema" quando informado. */
-  onToggleTheme?: () => void;
-  /** Mostra o seletor de idioma quando informado. */
-  language?: SidebarLanguage;
-
-  /** Estado controlado de recolhida. */
-  collapsed?: boolean;
-  /** Estado inicial quando não controlado. Padrão: expandida. */
-  defaultCollapsed?: boolean;
-  onCollapsedChange?: (collapsed: boolean) => void;
-  /** Guarda a escolha de recolher no `localStorage` com esta chave. */
+export type SidebarProviderProps = React.ComponentProps<"div"> & {
+  /** Estado inicial quando não controlado. Padrão: aberta. */
+  defaultOpen?: boolean;
+  /** Estado controlado (desktop). */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** Guarda o estado aberto/recolhido no `localStorage` com esta chave. */
   storageKey?: string;
-
-  /** Largura (px) abaixo da qual vira barra no topo com menu. Padrão: 700. */
+  /** Largura (px) abaixo da qual vira painel por cima da página. Padrão: 768. */
   mobileBreakpoint?: number;
-  labels?: Partial<SidebarLabels>;
+  /** Tecla que, com Ctrl/⌘, alterna a sidebar. `false` desliga. Padrão: "b". */
+  keyboardShortcut?: string | false;
+};
+
+export type SidebarProps = React.ComponentProps<"div"> & {
+  /** Lado da tela. Padrão: "left". */
+  side?: "left" | "right";
+  /**
+   * Como recolhe no desktop: "icon" fica só com os ícones, "offcanvas" some,
+   * "none" não recolhe. Padrão: "icon".
+   */
+  collapsible?: "icon" | "offcanvas" | "none";
+  /** Nome acessível do painel no celular. Padrão: "Menu". */
+  mobileTitle?: string;
+};
+
+export type SidebarGroupLabelProps = React.ComponentProps<"div"> & {
+  asChild?: boolean;
+};
+
+export type SidebarMenuButtonProps =
+  React.ComponentPropsWithoutRef<"button"> & {
+    /** Renderiza o filho (ex.: um link do router) com o estilo do botão. */
+    asChild?: boolean;
+    /** Marca como página atual. Com `aria-current="page"` (NavLink) não precisa. */
+    isActive?: boolean;
+    /** Padrão: "default" (36px). "lg" (48px) cabe avatar e duas linhas. */
+    size?: "default" | "sm" | "lg";
+    /** Dica mostrada só quando a sidebar está recolhida em ícones. */
+    tooltip?: string | React.ComponentProps<typeof TooltipContent>;
+  };
+
+export type SidebarMenuSubButtonProps = React.ComponentPropsWithoutRef<"a"> & {
+  asChild?: boolean;
+  isActive?: boolean;
+  size?: "sm" | "md";
+};
+
+export type SidebarUserMenuProps = {
+  name: string;
+  /** Segunda linha (ex.: e-mail). */
+  description?: string;
+  avatarUrl?: string;
+  /** Adiciona "Tema" no menu. */
+  onToggleTheme?: () => void;
+  /** Adiciona "Sair" no fim do menu. */
+  onLogout?: () => void;
+  /**
+   * Itens livres do menu (`DropdownMenuItem`, `DropdownMenuSub`…), entre o
+   * nome e "Tema"/"Sair". Ex.: configurações, idioma.
+   */
+  children?: React.ReactNode;
+  labels?: Partial<{ theme: string; logout: string; menu: string }>;
   className?: string;
 };

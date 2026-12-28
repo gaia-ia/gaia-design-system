@@ -4,17 +4,21 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-
+  gap: 1.5rem;
   width: 100%;
   min-width: 0;
   padding: 1.5rem;
-  gap: 1rem;
-
-  border: 1px dashed var(--color-background-300);
-  border-radius: 0.75rem;
-
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+  font-family: var(--font-sans);
   text-align: center;
   text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .empty {
+    padding: 3rem;
+  }
 }
 
 .header {
@@ -39,30 +43,30 @@
 }
 
 .media[data-variant="icon"] {
-  width: 2rem;
-  height: 2rem;
-  border-radius: 0.5rem;
-  background: var(--color-background-200);
-  color: var(--color-text-600);
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--muted);
+  color: var(--foreground);
 }
 
 .media[data-variant="icon"] svg:not([class*="size-"]) {
-  width: 1rem;
-  height: 1rem;
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 .title {
-  font-family: var(--font-heading, "DM Sans"), sans-serif;
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--color-text-900);
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-tight);
+  color: var(--foreground-strong);
 }
 
 .description {
-  font-size: 0.875rem;
-  line-height: 1.625;
-  color: var(--color-text-500);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--foreground-soft);
 }
 
 .description a {
@@ -71,19 +75,23 @@
 }
 
 .description a:hover {
-  color: var(--color-primary-700);
+  color: var(--primary);
+}
+
+.description a:focus-visible {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
+  border-radius: var(--radius-xs);
 }
 
 .content {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.625rem;
-
+  gap: 1rem;
   width: 100%;
   max-width: 24rem;
   min-width: 0;
-
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   text-wrap: balance;
 }

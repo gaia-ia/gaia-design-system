@@ -9,7 +9,8 @@ import styles from "./styles.module.css";
 import { ModalButtonsProps, ModalContentProps } from "./types";
 
 /**
- * A modal dialog container component with a title, close button, and backdrop.
+ * A modal dialog container component with a title, close button, and backdrop
+ * (overlay `--overlay`, surface `--popover`).
  *
  * Built on the Radix Dialog primitive, so it is an accessible modal dialog: `role="dialog"`,
  * `aria-modal`, named by its title, closes on Escape, backdrop click or the top-right icon button,
@@ -32,7 +33,7 @@ import { ModalButtonsProps, ModalContentProps } from "./types";
  *   <p>Are you sure you want to delete this item?</p>
  *   <ModalButtons>
  *     <Button onClick={() => setOpen(false)}>Cancel</Button>
- *     <Button variant="danger" onClick={handleDelete}>Delete</Button>
+ *     <Button variant="destructive" onClick={handleDelete}>Delete</Button>
  *   </ModalButtons>
  * </ModalContent>
  */
@@ -103,7 +104,7 @@ export const ModalContent: React.FC<ModalContentProps> = ({
  * @example
  * <ModalButtons>
  *   <Button>Cancel</Button>
- *   <Button variant="primary">Confirm</Button>
+ *   <Button>Confirm</Button>
  * </ModalButtons>
  */
 export const ModalButtons: React.FC<ModalButtonsProps> = ({

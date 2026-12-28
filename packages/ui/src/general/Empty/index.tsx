@@ -52,7 +52,7 @@ function EmptyHeader({ className, ...props }: React.ComponentProps<"div">) {
 /**
  * Media slot for the `Empty` header — typically an icon or illustration.
  *
- * The `icon` variant renders a 2rem rounded square with a muted background,
+ * The `icon` variant renders a 2.5rem rounded square with a muted background,
  * matching shadcn's compact icon treatment. The `default` variant is a
  * transparent wrapper for larger custom artwork.
  *

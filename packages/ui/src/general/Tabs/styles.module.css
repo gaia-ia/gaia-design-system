@@ -3,7 +3,7 @@
   gap: 8px;
 }
 
-.root[data-orientation='horizontal'] {
+.root[data-orientation="horizontal"] {
   flex-direction: column;
 }
 
@@ -12,29 +12,27 @@
   width: fit-content;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   padding: 3px;
+  color: var(--muted-foreground);
 }
 
-/* Seletor segmentado: trilho `control` e a aba ativa como uma pílula por
-   cima. Antes o trilho (#fafafa) e a aba ativa (branca) quase não se
-   distinguiam no claro. */
-.list[data-variant='default'] {
-  background: var(--color-control);
-  padding: 2px;
+/* Seletor segmentado: trilho `muted` e a aba ativa como pílula por cima. */
+.list[data-variant="default"] {
+  background: var(--muted);
 }
 
-.list[data-variant='line'] {
+.list[data-variant="line"] {
   gap: 4px;
   border-radius: 0;
   background: transparent;
 }
 
-.root[data-orientation='horizontal'] .list {
-  height: 32px;
+.root[data-orientation="horizontal"] .list {
+  height: 36px;
 }
 
-.root[data-orientation='vertical'] .list {
+.root[data-orientation="vertical"] .list {
   height: fit-content;
   flex-direction: column;
 }
@@ -49,28 +47,29 @@
   height: calc(100% - 1px);
   white-space: nowrap;
   border: 1px solid transparent;
-  border-radius: 6px;
-  padding: 2px 6px;
+  border-radius: var(--radius-md);
+  padding: 4px 8px;
   background: transparent;
-  color: var(--color-text-600);
-  font-size: 14px;
-  font-weight: 500;
+  color: var(--muted-foreground);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
   cursor: pointer;
   transition:
-    color 160ms ease,
-    background-color 160ms ease,
-    border-color 160ms ease,
-    box-shadow 160ms ease,
-    opacity 160ms ease;
+    color var(--duration-normal) var(--ease-out),
+    background-color var(--duration-normal) var(--ease-out),
+    border-color var(--duration-normal) var(--ease-out),
+    box-shadow var(--duration-normal) var(--ease-out),
+    opacity var(--duration-normal) var(--ease-out);
 }
 
-.root[data-orientation='vertical'] .trigger {
+.root[data-orientation="vertical"] .trigger {
   width: 100%;
   justify-content: flex-start;
 }
 
 .trigger:hover {
-  color: var(--color-text-900);
+  color: var(--foreground);
 }
 
 .trigger:disabled {
@@ -80,46 +79,46 @@
 }
 
 .trigger:focus-visible {
-  outline: 2px solid var(--color-primary-fill);
-  outline-offset: 1px;
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
 }
 
-.trigger[data-state='active'] {
-  background: var(--color-control-active);
-  color: var(--color-text-950);
+.trigger[data-state="active"] {
+  background: var(--background);
+  color: var(--foreground-strong);
 }
 
-.list[data-variant='default'] .trigger[data-state='active'] {
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+.list[data-variant="default"] .trigger[data-state="active"] {
+  box-shadow: var(--shadow-xs);
 }
 
-.list[data-variant='line'] .trigger {
+.list[data-variant="line"] .trigger {
   background: transparent;
 }
 
-.list[data-variant='line'] .trigger[data-state='active'] {
+.list[data-variant="line"] .trigger[data-state="active"] {
   background: transparent;
   box-shadow: none;
 }
 
 .trigger::after {
-  content: '';
+  content: "";
   position: absolute;
-  background: var(--color-background-900);
+  background: var(--foreground-strong);
   opacity: 0;
-  transition: opacity 160ms ease;
+  transition: opacity var(--duration-normal) var(--ease-out);
   height: 2px;
   width: 100%;
 }
 
-.root[data-orientation='horizontal'] .trigger::after {
+.root[data-orientation="horizontal"] .trigger::after {
   left: 0;
   right: 0;
   bottom: -5px;
   height: 2px;
 }
 
-.root[data-orientation='vertical'] .trigger::after {
+.root[data-orientation="vertical"] .trigger::after {
   top: 0;
   bottom: 0;
   right: -0.25rem;
@@ -127,7 +126,7 @@
   height: 100%;
 }
 
-.list[data-variant='line'] .trigger[data-state='active']::after {
+.list[data-variant="line"] .trigger[data-state="active"]::after {
   opacity: 1;
 }
 
@@ -136,7 +135,7 @@
   flex-shrink: 0;
 }
 
-.trigger svg:not([class*='size-']) {
+.trigger svg:not([class*="size-"]) {
   width: 16px;
   height: 16px;
 }
@@ -144,10 +143,10 @@
 .content {
   flex: 1;
   outline: none;
-  font-size: 14px;
+  font-size: var(--text-sm);
 }
 
 .content:focus-visible {
-  outline: 2px solid var(--color-primary-fill);
-  outline-offset: 2px;
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
 }

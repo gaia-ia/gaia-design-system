@@ -3,39 +3,50 @@
 }
 
 .wrapper {
-  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 6px;
+  width: 100%;
 }
 
+.label {
+  color: var(--foreground);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-tight);
+}
+
+/* Campo no padrão shadcn: borda --input, fundo transparente, foco --ring. */
 .trigger {
-  width: 100%;
-  min-height: 2rem;
-  height: auto;
-  justify-content: space-between;
-  background: var(--color-background-100) !important;
-  padding: 10px 12px !important;
-  /* Mesma borda dos outros campos (Input, Select…). */
-  border: 1px solid var(--color-border-field) !important;
-  border-radius: 4px !important;
   display: flex;
   align-items: center;
-
-  > span {
-    display: flex;
-    width: 100%;
-  }
+  justify-content: space-between;
+  width: 100%;
+  min-height: 36px;
+  padding: 5px 12px;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--foreground);
+  font-size: var(--text-sm);
+  box-shadow: var(--shadow-xs);
+  cursor: pointer;
+  transition:
+    border-color var(--duration-normal) var(--ease-out),
+    outline-color var(--duration-normal) var(--ease-out);
 }
 
 .trigger:hover {
-  background: transparent;
-  border-color: var(--color-border-field-hover) !important;
+  border-color: var(--input-hover);
 }
 
 .trigger:focus-visible {
-  outline: 2px solid var(--color-primary-fill);
-  outline-offset: 1px;
+  border-color: var(--ring);
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
+}
+
+.trigger[aria-invalid="true"] {
+  border-color: var(--destructive);
 }
 
 /* Resumo da seleção: só para leitores de tela (compõe o nome do combobox). */
@@ -46,37 +57,36 @@
   padding: 0;
   margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
 }
 
 .values {
   display: flex;
+  flex: 1;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.25rem;
-  padding-right: 0.625rem;
-  flex: 1;
+  gap: 4px;
   min-width: 0;
+  padding-right: 10px;
   overflow: hidden;
 }
 
 .placeholder {
-  color: var(--color-text-500) !important;
-  font-weight: 500;
+  color: var(--muted-foreground);
 }
 
 .chevron {
   flex-shrink: 0;
-  color: color-mix(in srgb, var(--color-text-800) 80%, transparent);
+  color: var(--foreground-subtle);
 }
 
 .badge {
-  border-radius: 0.125rem;
   display: flex;
   align-items: center;
   max-width: 100%;
+  border-radius: var(--radius-sm);
 }
 
 .badgeLabel {
@@ -87,31 +97,31 @@
 
 .badgeRemoveBtn {
   display: block;
-  width: 1rem;
-  height: 1rem;
+  width: 16px;
+  height: 16px;
   padding: 0;
   border: none;
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   background: none;
   color: inherit;
   cursor: pointer;
 
   &:focus-visible {
-    outline: 2px solid var(--color-primary-fill);
-    outline-offset: 1px;
+    outline: var(--ring-width) solid var(--ring);
+    outline-offset: 0;
   }
 
   > div {
-    width: 18px;
-    height: 18px;
     display: flex;
     align-items: center;
+    width: 16px;
+    height: 16px;
     padding: 2px;
-    border-radius: 50%;
+    border-radius: var(--radius-full);
     cursor: pointer;
 
     &:hover {
-      background: var(--color-background-200);
+      background: color-mix(in srgb, currentColor 20%, transparent);
     }
   }
 }

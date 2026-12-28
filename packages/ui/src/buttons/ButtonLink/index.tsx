@@ -56,7 +56,8 @@ export const ButtonLink: React.FC<ButtonLinkProps> = ({
         ? "small_body_bold"
         : "caption_bold";
 
-  const _iconColor = iconColor || "var(--color-text-900)";
+  // Sem cor explícita, o ícone herda a cor do texto da variante.
+  const _iconColor = iconColor || "currentColor";
 
   const buttonClasses = clsx(
     styles.button,

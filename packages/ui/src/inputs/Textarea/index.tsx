@@ -66,6 +66,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           <div className={styles.input_container} data-input-container>
             <textarea
               ref={ref}
+              data-slot="textarea"
               id={id}
               rows={rows}
               required={required}

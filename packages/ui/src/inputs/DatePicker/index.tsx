@@ -1,17 +1,13 @@
-import {
-  Body,
-  Button,
-  Calendar,
-  clsx,
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@gaia-dev/ui";
 import { format } from "date-fns";
 import { CalendarDays } from "lucide-react";
 import * as React from "react";
 import { enUS, es, pt } from "react-day-picker/locale";
 
+import { Button } from "../../buttons/Button";
+import { Calendar } from "../../general/Calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "../../general/Popover";
+import { Body } from "../../typography/Body";
+import clsx from "../../utils/clsx";
 import styles from "./styles.module.css";
 import { DatePickerProps } from "./types";
 
@@ -136,7 +132,11 @@ export const DatePicker: React.FC<DatePickerProps> = ({
           as="label"
         >
           {label}
-          {required && <span className={styles.required}>*</span>}
+          {required && (
+            <span className={styles.required} aria-hidden="true">
+              *
+            </span>
+          )}
         </Body>
       )}
       <div className={styles.wrapper}>
@@ -144,6 +144,8 @@ export const DatePicker: React.FC<DatePickerProps> = ({
           <PopoverTrigger asChild>
             <Button
               id={id}
+              variant="outline"
+              size="lg"
               className={styles.trigger}
               data-empty={!date}
               // O <label for> substituiria o conteúdo do botão no nome
@@ -163,10 +165,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
               >
                 {text}
               </Body>
-              <CalendarDays
-                className={styles.chevron}
-                color="var(--color-text-600)"
-              />
+              <CalendarDays className={styles.chevron} aria-hidden="true" />
             </Button>
           </PopoverTrigger>
 

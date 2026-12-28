@@ -1,7 +1,8 @@
 .skeleton {
-  background-color: var(--color-background-300);
-  border-radius: 6px;
-  animation: pulse 1.5s ease-in-out infinite;
+  border-radius: var(--radius-md);
+  background-color: var(--accent);
+  /* Pulso lento: 8× a duração "slow" do tema. */
+  animation: pulse calc(var(--duration-slow) * 8) var(--ease-in-out) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -11,11 +12,7 @@
 }
 
 @keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
   50% {
-    opacity: 0.4;
+    opacity: 0.5;
   }
 }

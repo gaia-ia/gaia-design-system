@@ -1,4 +1,4 @@
-import { CheckIcon, ChevronRightIcon } from "lucide-react";
+import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react";
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui";
 import * as React from "react";
 
@@ -251,7 +251,7 @@ function DropdownMenuRadioGroup({
 /**
  * A radio-style menu item that belongs to a `DropdownMenuRadioGroup`.
  *
- * Displays a `CheckIcon` indicator when selected.
+ * Displays a filled `CircleIcon` indicator (left side) when selected.
  *
  * @component
  * @param {React.ComponentProps<typeof DropdownMenuPrimitive.RadioItem>} props - RadioItem props.
@@ -282,7 +282,7 @@ function DropdownMenuRadioItem({
         data-slot="dropdown-menu-radio-item-indicator"
       >
         <DropdownMenuPrimitive.ItemIndicator>
-          <CheckIcon />
+          <CircleIcon className={styles.radioDot} />
         </DropdownMenuPrimitive.ItemIndicator>
       </span>
       {children}

@@ -1,53 +1,77 @@
 .text {
-  /* Geist nos títulos (a mono Source Code Pro pesava demais sobre o claro).
-     O fallback cobre apps que ainda não carregam o tema novo. */
-  font-family: var(--font-heading, 'Geist', 'DM Sans', sans-serif);
-  letter-spacing: -0.2px;
-  color: var(--color-text-950);
-  padding: 0;
   margin: 0;
+  padding: 0;
+  font-family: var(--font-heading);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--foreground-strong);
 }
 
 .display {
-  font-size: 3rem;
+  font-size: var(--text-5xl);
 }
 
 .headline {
-  font-size: 2.25rem;
+  font-size: var(--text-4xl);
 }
 
 .title {
-  font-size: 1.5rem;
+  font-size: var(--text-2xl);
 }
 
 .subheading-bold,
 .subheading {
-  font-size: 1.25rem;
+  font-size: var(--text-xl);
 }
 
 .subtitle {
-  font-size: 1rem;
+  font-size: var(--text-base);
 }
 
 .subtitle-small {
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
 }
 
 .display,
 .headline,
-.title,
 .subheading-bold,
 .subtitle,
 .subtitle-small {
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
+}
+
+/* Título de página em semibold, como no shadcn. */
+.title {
+  font-weight: var(--font-weight-semibold);
 }
 
 .subheading {
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
-/* Depois do bloco de 700: o título de página fica em 600. */
-.title {
-  font-weight: 600;
-  letter-spacing: -0.4px;
+/* Títulos pequenos não precisam de tracking negativo. */
+.subtitle,
+.subtitle-small {
+  letter-spacing: normal;
+}
+
+/* Tom escolhido pela prop `tone`; sem ela, vale a cor do título. */
+.toneStrong {
+  color: var(--foreground-strong);
+}
+
+.toneDefault {
+  color: var(--foreground);
+}
+
+.toneSoft {
+  color: var(--foreground-soft);
+}
+
+.toneMuted {
+  color: var(--muted-foreground);
+}
+
+.toneSubtle {
+  color: var(--foreground-subtle);
 }

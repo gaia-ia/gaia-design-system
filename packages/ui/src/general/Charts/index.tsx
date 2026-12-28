@@ -10,7 +10,7 @@ import {
 import * as RechartsPrimitive from "recharts";
 
 import clsx from "../../utils/clsx";
-import { THEMES } from "./constants";
+import { CHART_COLOR_COUNT, THEMES } from "./constants";
 import styles from "./styles.module.css";
 import {
   ChartConfig,
@@ -71,7 +71,7 @@ function useChart() {
  * <ChartContainer
  *   aria-label="Usuários por mês"
  *   description="Crescimento de 120 em janeiro para 310 em junho."
- *   config={{ users: { label: "Users", color: "#3498db" } }}
+ *   config={{ users: { label: "Users", color: "var(--chart-1)" } }}
  * >
  *   <BarChart data={data}>
  *     <XAxis dataKey="name" />
@@ -131,6 +131,7 @@ function ChartContainer({
  * Injects scoped CSS variables into the chart container for theming colors dynamically.
  *
  * Generates CSS custom properties for each config entry, respecting optional per-theme values.
+ * Entries without `color` or `theme` default to `var(--chart-1)`…`var(--chart-5)`, in order.
  * This is scoped via a unique `data-chart={id}` attribute to isolate styles.
  *
  * @param {Object} props
@@ -139,21 +140,29 @@ function ChartContainer({
  * @returns {JSX.Element | null} A <style> tag with theme-aware CSS variables or null if nothing to render.
  */
 const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
-  const colorConfig = Object.entries(config).filter(
-    ([, c]) => c.theme || c.color,
-  );
-  if (!colorConfig.length) return null;
+  const entries = Object.entries(config);
+  if (!entries.length) return null;
+
+  // Séries sem `color`/`theme` recebem --chart-1..5, em ordem.
+  const defaultColors = new Map<string, string>();
+  entries
+    .filter(([, c]) => !c.theme && !c.color)
+    .forEach(([key], index) => {
+      defaultColors.set(key, `var(--chart-${(index % CHART_COLOR_COUNT) + 1})`);
+    });
 
   const css = Object.entries(THEMES)
     .map(([theme, prefix]) => {
-      const lines = colorConfig
+      const lines = entries
         .map(([key, itemConfig]) => {
           const themed =
             "theme" in itemConfig
               ? itemConfig.theme?.[theme as keyof typeof THEMES]
               : undefined;
           const color =
-            themed ?? ("color" in itemConfig ? itemConfig.color : undefined);
+            themed ??
+            ("color" in itemConfig ? itemConfig.color : undefined) ??
+            defaultColors.get(key);
           return color ? `  --color-${key}: ${color};` : null;
         })
         .filter((x): x is string => Boolean(x))
@@ -255,7 +264,7 @@ function ChartTooltipContent({
   const nestLabel = items.length === 1 && indicator !== "dot";
 
   return (
-    <div className={clsx(styles.tooltip, className)}>
+    <div data-slot="chart-tooltip" className={clsx(styles.tooltip, className)}>
       {!nestLabel ? tooltipLabel : null}
       <div className={styles.tooltipGrid}>
         {items.map((item, index) => {
@@ -378,6 +387,7 @@ function ChartLegendContent({
 
   return (
     <div
+      data-slot="chart-legend"
       className={clsx(
         styles.legend,
         verticalAlign === "top" ? styles.legendPadBottom : styles.legendPadTop,

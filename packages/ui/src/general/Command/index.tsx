@@ -66,8 +66,8 @@ function Command({
  * </CommandDialog>
  */
 function CommandDialog({
-  title = "Command Palette",
-  description = "Search for a command to run...",
+  title = "Paleta de comandos",
+  description = "Busque um comando para executar…",
   children,
   className,
   showCloseButton = true,
@@ -117,7 +117,7 @@ function CommandInput({
       data-slot="command-input-wrapper"
       className={styles.commandInputWrapper}
     >
-      <SearchIcon className={styles.searchIcon} />
+      <SearchIcon className={styles.searchIcon} aria-hidden />
       <CommandPrimitive.Input
         data-slot="command-input"
         className={clsx(styles.commandInput, className)}
@@ -143,7 +143,7 @@ function CommandList({
   return (
     <CommandPrimitive.List
       data-slot="command-list"
-      className={`${styles.commandList} ${className ?? ""}`}
+      className={clsx(styles.commandList, className)}
       {...props}
     />
   );

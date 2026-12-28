@@ -1,54 +1,43 @@
+/* Switch no padrão shadcn: trilho --primary ligado, --input desligado. */
 .root {
   position: relative;
   display: inline-flex;
-  align-items: center;
   flex-shrink: 0;
-
+  align-items: center;
   width: 32px;
-  height: 18.4px;
-
-  border-radius: 9999px;
+  height: 18px;
+  padding: 0;
   border: 1px solid transparent;
-
-  background-color: var(--color-control-hover);
-  transition:
-    background-color 150ms ease,
-    border-color 150ms ease,
-    box-shadow 150ms ease;
-
+  border-radius: var(--radius-full);
+  background-color: var(--input);
+  box-shadow: var(--shadow-xs);
   cursor: pointer;
   outline: none;
+  transition:
+    background-color var(--duration-normal) var(--ease-out),
+    border-color var(--duration-normal) var(--ease-out);
 }
 
-.root[data-size='sm'] {
+.root[data-size="sm"] {
   width: 24px;
   height: 14px;
 }
 
-.root[data-size='default'] {
-  width: 32px;
-  height: 18.4px;
+.root[data-state="checked"] {
+  background-color: var(--primary);
 }
 
-.root[data-state='checked'] {
-  background-color: var(--color-primary-fill);
-}
-
-/* `control-hover`: o `background-400` do escuro (#666) acendia demais.
-   A borda text-500 (3,2:1 no claro, 4,7:1 no escuro) marca o limite do
-   controle desligado; só o fundo ficava em ~1,4:1. */
-.root[data-state='unchecked'] {
-  background-color: var(--color-control-hover);
-  border-color: var(--color-text-500);
+.root[data-state="unchecked"] {
+  background-color: var(--input);
 }
 
 .root:focus-visible {
-  outline: 2px solid var(--color-primary-fill);
-  outline-offset: 1px;
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
 }
 
-.root[aria-invalid='true'] {
-  border-color: var(--color-alert-error-500);
+.root[aria-invalid="true"] {
+  border-color: var(--destructive);
 }
 
 .root[data-disabled] {
@@ -56,37 +45,30 @@
   opacity: 0.5;
 }
 
+/* Área de toque maior que o desenho. */
 .root::after {
-  content: '';
+  content: "";
   position: absolute;
-  left: -12px;
-  right: -12px;
-  top: -8px;
-  bottom: -8px;
+  inset: -8px -12px;
 }
 
 .thumb {
-  pointer-events: none;
   display: block;
-
   width: 16px;
   height: 16px;
-
-  border-radius: 9999px;
-  background-color: var(--color-fixed-white);
-
+  border-radius: var(--radius-full);
+  background-color: var(--background);
+  pointer-events: none;
   transform: translateX(0);
-  transition:
-    transform 150ms ease,
-    background-color 150ms ease;
+  transition: transform var(--duration-normal) var(--ease-out);
 }
 
-.root[data-size='sm'] .thumb {
+.root[data-size="sm"] .thumb {
   width: 12px;
   height: 12px;
 }
 
-.root[data-state='checked'] .thumb {
+.root[data-state="checked"] .thumb {
   transform: translateX(calc(100% - 2px));
 }
 
@@ -97,6 +79,8 @@
 }
 
 .field_label {
+  color: var(--foreground);
+  font-weight: var(--font-weight-medium);
   cursor: pointer;
 }
 

@@ -55,6 +55,7 @@ export const RadioInput: React.FC<RadioInputProps> = ({
   return (
     <div
       className={clsx(styles.container, className)}
+      data-slot="radio-group"
       role="radiogroup"
       aria-labelledby={labelId}
       aria-describedby={describedBy}
@@ -86,6 +87,7 @@ export const RadioInput: React.FC<RadioInputProps> = ({
                 <Body htmlFor={optionId} as="label">
                   <input
                     type="radio"
+                    data-slot="radio-group-item"
                     required={required}
                     {...inputProps}
                     id={optionId}

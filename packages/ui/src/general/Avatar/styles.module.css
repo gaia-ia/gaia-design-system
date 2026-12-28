@@ -1,9 +1,10 @@
+/* Sem overflow: hidden para o AvatarBadge poder ficar no canto; a imagem e
+   o fallback é que são recortados em círculo. */
 .avatar {
   position: relative;
   display: flex;
   flex-shrink: 0;
-  overflow: hidden;
-  border-radius: 9999px;
+  border-radius: var(--radius-full);
   user-select: none;
 
   width: 2rem;
@@ -25,6 +26,7 @@
   height: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
+  border-radius: var(--radius-full);
 }
 
 .fallback {
@@ -33,15 +35,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 9999px;
+  border-radius: var(--radius-full);
 
-  background: var(--color-accent-200);
-  color: var(--color-background-800);
-  font-size: 0.875rem;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
 }
 
 .avatar[data-size="sm"] .fallback {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
 }
 
 .badge {
@@ -54,14 +57,14 @@
   align-items: center;
   justify-content: center;
 
-  border-radius: 9999px;
+  border-radius: var(--radius-full);
   user-select: none;
 
-  background: var(--color-primary-200);
-  color: var(--color-primary-800);
+  background: var(--primary);
+  color: var(--primary-foreground);
 
-  /* Anel na cor da superfície, nos dois modos. */
-  box-shadow: 0 0 0 2px var(--color-surface-canvas);
+  /* Anel na cor da página, nos dois modos. */
+  outline: 2px solid var(--background);
 }
 
 .avatar[data-size="sm"] .badge {
@@ -98,14 +101,14 @@
   margin-left: 0;
 }
 
-.group > [data-slot="avatar"] {
+.group > [data-slot="avatar"] + [data-slot="avatar"],
+.group > [data-slot="avatar"] + .groupCount {
   margin-left: -0.5rem;
 }
 
+/* O anel separa os avatares sobrepostos com a cor da página. */
 .group > [data-slot="avatar"] {
-  /* O anel separa os avatares sobrepostos com a cor da superfície; o
-     `background-800` virava um contorno cinza-escuro no claro. */
-  box-shadow: 0 0 0 2px var(--color-surface-canvas);
+  outline: 2px solid var(--background);
 }
 
 .groupCount {
@@ -114,16 +117,16 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  border-radius: 9999px;
+  border-radius: var(--radius-full);
 
   width: 2rem;
   height: 2rem;
 
-  background: var(--color-accent-200);
-  color: var(--color-background-800);
-  font-size: 0.875rem;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: var(--text-sm);
 
-  box-shadow: 0 0 0 2px var(--color-surface-canvas);
+  outline: 2px solid var(--background);
 }
 
 .groupCount > svg {
