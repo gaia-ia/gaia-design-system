@@ -3,6 +3,11 @@
   "version": "6.0.0",
   "sideEffects": false,
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gaia-ia/gaia-design-system.git",
+    "directory": "packages/ui"
+  },
   "main": "./src/index.ts",
   "scripts": {
     "build": "tsup",
