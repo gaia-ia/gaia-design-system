@@ -1,6 +1,8 @@
 {
   "name": "@gaia-dev/theme",
   "version": "3.0.0",
+  "description": "Tokens de design em variáveis CSS, no padrão do shadcn/ui, com claro e escuro.",
+  "homepage": "https://gaia-ia.github.io/gaia-design-system/",
   "main": "index.css",
   "license": "MIT",
   "repository": {
