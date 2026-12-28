@@ -1,10 +1,223 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Geist:wght@400..700&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap");
+/*
+ * @gaia-dev/theme — tokens do design system, no padrão do shadcn/ui.
+ *
+ * Como mexer no visual: troque os valores aqui. Os componentes do
+ * @gaia-dev/ui só leem estes tokens; nenhum tem cor, raio, sombra ou fonte
+ * fixa no CSS. Cada token de cor usa `light-dark(claro, escuro)`, então os
+ * dois modos ficam lado a lado.
+ *
+ * Pares: todo token de fundo tem um `-foreground` para o texto em cima dele
+ * (ex.: `--primary` + `--primary-foreground`).
+ *
+ * Texto: a hierarquia fica em `--foreground-strong`, `--foreground`,
+ * `--foreground-soft`, `--muted-foreground` e `--foreground-subtle`, do mais
+ * forte ao mais fraco.
+ *
+ * Paleta de partida: "bronze" (tinta #1C2230, fundo
+ * #F6F7F9, bronze #9C4A22). É ponto de partida para o time de design.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap");
 
-* {
+:root {
+  color-scheme: light dark;
+
+  /* ---------------------------------------------------------------- */
+  /* Cores base                                                       */
+  /* ---------------------------------------------------------------- */
+
+  /* Fundo da página. */
+  --background: light-dark(#f6f7f9, #151a25);
+
+  /* Texto, do mais forte ao mais fraco. Contraste sobre `--background` no
+     claro / escuro. Os quatro primeiros servem para qualquer texto (≥4,5:1
+     também sobre card e muted). */
+  /* Títulos, item ativo, número em destaque. 14,8:1 / 16,8:1. */
+  --foreground-strong: light-dark(#1c2230, #fafbfd);
+  /* Texto corrido, valor de campo, botão. 10:1 / 12,4:1. */
+  --foreground: light-dark(#363e50, #d5dae3);
+  /* Descrição e subtítulo, logo abaixo de um título. 7,3:1 / 9,6:1. */
+  --foreground-soft: light-dark(#4a5264, #bac1cd);
+  /* Legenda, dica, placeholder, cabeçalho de tabela. 5,5:1 / 7,5:1. */
+  --muted-foreground: light-dark(#5c6475, #a3abba);
+  /* Só ícone decorativo e separador (≥3:1). Não use em texto para ler. */
+  --foreground-subtle: light-dark(#788192, #7f889b);
+
+  /* Superfícies elevadas: card, painel. */
+  --card: light-dark(#fdfdfc, #1c2230);
+  --card-foreground: var(--foreground);
+
+  /* Camadas flutuantes: popover, menu, select, dialog. */
+  --popover: light-dark(#fdfdfc, #1c2230);
+  --popover-foreground: var(--foreground);
+
+  /* Ação principal (bronze). 6:1 com o texto no claro, 7,7:1 no escuro. */
+  --primary: light-dark(#9c4a22, #e8a57c);
+  --primary-hover: light-dark(#833d1b, #f0b994);
+  --primary-foreground: light-dark(#fdfdfc, #1c2230);
+  /* Versão suave: item selecionado, badge, destaque leve. */
+  --primary-soft: light-dark(#f6e7de, #3a2419);
+  --primary-soft-foreground: light-dark(#7a3818, #f0b994);
+
+  /* Ação secundária e controles neutros (botão secundário, tabs, chips). */
+  --secondary: light-dark(#e9ecf1, #273042);
+  --secondary-hover: light-dark(#dde2ea, #313b4f);
+  --secondary-foreground: var(--foreground);
+
+  /* Fundos discretos. O texto de apoio é `--muted-foreground`, lá em cima. */
+  --muted: light-dark(#e9ecf1, #273042);
+
+  /* Hover e item em foco de listas, menus e linhas de tabela. O texto sobe
+     um degrau, para o item se destacar dos outros. */
+  --accent: light-dark(#e9ecf1, #273042);
+  --accent-foreground: var(--foreground-strong);
+
+  /* Bordas. `--border` é decorativa; `--input` contorna campos e precisa
+     de 3:1 sobre card e background (WCAG 1.4.11). */
+  --border: light-dark(#d8dce4, #3a4356);
+  --input: light-dark(#858e9e, #6b7489);
+  --input-hover: light-dark(#5c6475, #8790a3);
+
+  /* Anel de foco. */
+  --ring: light-dark(#9c4a22, #e8a57c);
+
+  /* Fundo de overlay de dialog, sheet e drawer. */
+  --overlay: light-dark(rgb(28 34 48 / 0.5), rgb(0 0 0 / 0.6));
+
+  /* ---------------------------------------------------------------- */
+  /* Status                                                           */
+  /* Forte (texto, ícone, preenchimento) + suave (fundo de alerta).   */
+  /* ---------------------------------------------------------------- */
+
+  --destructive: light-dark(#96183c, #f08da5);
+  --destructive-hover: light-dark(#7d1432, #f5a8ba);
+  --destructive-foreground: light-dark(#fdfdfc, #1c2230);
+  --destructive-soft: light-dark(#fbdce4, #3d1a26);
+  --destructive-soft-foreground: light-dark(#96183c, #f5a8ba);
+
+  --success: light-dark(#176b45, #6fd4a1);
+  --success-foreground: light-dark(#fdfdfc, #1c2230);
+  --success-soft: light-dark(#d9f2e4, #15352a);
+  --success-soft-foreground: light-dark(#176b45, #8fe0b6);
+
+  --warning: light-dark(#5f4b00, #f2cf5b);
+  --warning-foreground: light-dark(#fdfdfc, #1c2230);
+  --warning-soft: light-dark(#fff0b3, #3a3214);
+  --warning-soft-foreground: light-dark(#5f4b00, #f5d97c);
+
+  --info: light-dark(#1e4fb8, #8db0ff);
+  --info-foreground: light-dark(#fdfdfc, #1c2230);
+  --info-soft: light-dark(#dce7ff, #1b2a4d);
+  --info-soft-foreground: light-dark(#1e4fb8, #a9c3ff);
+
+  /* ---------------------------------------------------------------- */
+  /* Gráficos                                                         */
+  /* ---------------------------------------------------------------- */
+
+  --chart-1: light-dark(#9c4a22, #e8a57c);
+  --chart-2: light-dark(#1e4fb8, #8db0ff);
+  --chart-3: light-dark(#176b45, #6fd4a1);
+  --chart-4: light-dark(#b8860b, #f2cf5b);
+  --chart-5: light-dark(#5c6475, #a3abba);
+
+  /* ---------------------------------------------------------------- */
+  /* Sidebar                                                          */
+  /* ---------------------------------------------------------------- */
+
+  --sidebar: light-dark(#f0f2f5, #1c2230);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: light-dark(#9c4a22, #e8a57c);
+  --sidebar-primary-foreground: light-dark(#fdfdfc, #1c2230);
+  --sidebar-accent: light-dark(#dde2ea, #273042);
+  --sidebar-accent-foreground: var(--foreground-strong);
+  --sidebar-border: light-dark(#d8dce4, #3a4356);
+  --sidebar-ring: light-dark(#9c4a22, #e8a57c);
+
+  /* ---------------------------------------------------------------- */
+  /* Tipografia                                                       */
+  /* ---------------------------------------------------------------- */
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --tracking-tight: -0.02em;
+
+  /* ---------------------------------------------------------------- */
+  /* Forma                                                            */
+  /* Mude só `--radius`; os outros derivam dele.                      */
+  /* ---------------------------------------------------------------- */
+
+  --radius: 0.5rem;
+  --radius-xs: calc(var(--radius) - 6px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-full: 9999px;
+
+  /* ---------------------------------------------------------------- */
+  /* Elevação                                                         */
+  /* ---------------------------------------------------------------- */
+
+  --shadow-xs: 0 1px 2px rgb(28 34 48 / 0.05);
+  --shadow-sm: 0 1px 3px rgb(28 34 48 / 0.1), 0 1px 2px rgb(28 34 48 / 0.06);
+  --shadow-md: 0 4px 6px -1px rgb(28 34 48 / 0.1),
+    0 2px 4px -2px rgb(28 34 48 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(28 34 48 / 0.1),
+    0 4px 6px -4px rgb(28 34 48 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(28 34 48 / 0.1),
+    0 8px 10px -6px rgb(28 34 48 / 0.1);
+
+  /* ---------------------------------------------------------------- */
+  /* Foco e movimento                                                 */
+  /* ---------------------------------------------------------------- */
+
+  --ring-width: 2px;
+  --ring-offset: 2px;
+
+  --duration-fast: 120ms;
+  --duration-normal: 160ms;
+  --duration-slow: 240ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Força um modo num trecho da página (ou no <html>). */
+.light {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                               */
+/* ------------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  font-family: var(--font-body);
-  padding: 0;
-  margin: 0;
+  border-color: var(--border);
 }
 
 body,
@@ -12,159 +225,41 @@ h1,
 h2,
 h3,
 h4,
+h5,
+h6,
 p,
-span,
+figure,
+blockquote,
 ul,
-li,
-a {
+ol,
+li {
   margin: 0;
   padding: 0;
 }
 
 ul,
-li {
+ol {
   list-style: none;
 }
 
-img {
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+img,
+video {
   display: block;
   max-width: 100%;
-}
-
-/* colors */
-
-:root {
-  color-scheme: light dark;
-
-  /* Fontes: DM Sans no corpo, Geist nos títulos. Source Code Pro fica só
-     para código e valores (ex.: ColorPicker). */
-  --font-body: "DM Sans", sans-serif;
-  --font-heading: "Geist", "DM Sans", sans-serif;
-  --font-mono: "Source Code Pro", monospace;
-
-  /* Accent */
-  --color-accent-50: light-dark(#eaf4fa, #07141d);
-  --color-accent-100: light-dark(#d5e9f6, #091d2a);
-  --color-accent-200: light-dark(#acd3ec, #133a53);
-  --color-accent-300: light-dark(#82bee3, #1c587d);
-  --color-accent-400: light-dark(#59a8d9, #2675a6);
-  --color-accent-500: light-dark(#2f92d0, #2f92d0);
-  --color-accent-600: light-dark(#2675a6, #59a8d9);
-  --color-accent-700: light-dark(#1c587d, #82bee3);
-  --color-accent-800: light-dark(#133a53, #acd3ec);
-  --color-accent-900: light-dark(#091d2a, #d5e9f6);
-  --color-accent-950: light-dark(#07141d, #eaf4fa);
-
-  /* Alert - Error */
-  --color-alert-error-50: light-dark(#eb9e9e, #9c2121);
-  --color-alert-error-500: light-dark(#d94a4a, #d94a4a);
-  --color-alert-error-950: light-dark(#9c2121, #eb9e9e);
-
-  /* Ação destrutiva suave: fundo claro, texto vermelho e borda leve. Texto
-     5,8:1 no claro e 7,5:1 no escuro (hover 5,1:1 e 6,9:1). */
-  --color-danger-soft: light-dark(#fdecec, #301715);
-  --color-danger-soft-hover: light-dark(#fbdad8, #3d1c1a);
-  --color-danger-soft-text: light-dark(#b42318, #f2958d);
-  --color-danger-soft-border: light-dark(#f6c9c5, #5c2622);
-
-  /* Alert - Info */
-  --color-alert-info-50: light-dark(#92b2e5, #21498a);
-  --color-alert-info-500: light-dark(#4077d1, #4077d1);
-  --color-alert-info-950: light-dark(#21498a, #92b2e5);
-
-  /* Alert - Success */
-  --color-alert-success-50: light-dark(#9ae8ce, #22946e);
-  --color-alert-success-500: light-dark(#47d5a6, #47d5a6);
-  --color-alert-success-950: light-dark(#22946e, #9ae8ce);
-
-  /* Alert - Warning */
-  --color-alert-warning-50: light-dark(#ecd7b2, #a87a2a);
-  --color-alert-warning-500: light-dark(#d7ac61, #d7ac61);
-  --color-alert-warning-950: light-dark(#a87a2a, #ecd7b2);
-
-  /* Background — neutros quase puros no claro (antes "stone", quentes). */
-  --color-background-50: light-dark(#ffffff, #121212);
-  --color-background-100: light-dark(#fafafa, #1a1a1a);
-  --color-background-200: light-dark(#f3f3f3, #333333);
-  --color-background-300: light-dark(#ebebeb, #4d4d4d);
-  --color-background-400: light-dark(#d6d6d6, #666666);
-  --color-background-500: light-dark(#b8b8b8, #808080);
-  --color-background-600: light-dark(#8f8f8f, #999999);
-  --color-background-700: light-dark(#666666, #b3b3b3);
-  --color-background-800: light-dark(#474747, #cccccc);
-  --color-background-900: light-dark(#262626, #e6e6e6);
-  --color-background-950: light-dark(#1a1a1a, #f2f2f2);
-
-  /* Superfícies e controles por papel. Os degraus `background-*` mudam de
-     sentido entre os modos (300/400 acendem no escuro); estes tokens dão um
-     valor certo para cada papel em cada modo. */
-  --color-surface-canvas: light-dark(#ffffff, #121212);
-  --color-surface-raised: light-dark(#ffffff, #1a1a1a);
-  --color-surface-muted: light-dark(#fafafa, #1a1a1a);
-  --color-border-subtle: light-dark(#ebebeb, #262626);
-  /* Contorno de campo: é ele que mostra onde o controle está, então precisa
-     de 3:1 sobre a página e sobre o fundo do campo (WCAG 1.4.11). Claro
-     #8a8a8a: 3,45:1 no #fff e 3,31:1 no #fafafa; escuro #6b6b6b: 3,52:1 no
-     #121212 e 3,27:1 no #1a1a1a. O hover marca mais (4,5:1 / 4,4:1). Para
-     divisórias decorativas use `border-subtle`. */
-  --color-border-field: light-dark(#8a8a8a, #6b6b6b);
-  --color-border-field-hover: light-dark(#767676, #808080);
-  --color-control: light-dark(#ebebeb, #262626);
-  --color-control-hover: light-dark(#d6d6d6, #333333);
-  --color-control-active: light-dark(#ffffff, #333333);
-  --color-row-hover: light-dark(#f5f5f5, #1f1f1f);
-
-  /* Fixed */
-  --color-fixed-black: light-dark(#000000, #000000);
-  --color-fixed-white: light-dark(#ffffff, #ffffff);
-
-  /* Primary — 50 a 500 seguem iguais (o 500, #ff7b00, é a cor da marca). Do
-     600 para baixo a escala puxa para o vermelho: o 600 (#d74100) é o laranja
-     de ação, que passa no AA com texto branco. O escuro espelha a escala. */
-  --color-primary-50: light-dark(#fff2e5, #2e0e00);
-  --color-primary-100: light-dark(#ffe5cc, #521900);
-  --color-primary-200: light-dark(#ffca99, #8a2a00);
-  --color-primary-300: light-dark(#ffb066, #bf3a00);
-  --color-primary-400: light-dark(#ff9633, #d74100);
-  --color-primary-500: light-dark(#ff7b00, #ff7b00);
-  --color-primary-600: light-dark(#d74100, #ff9633);
-  --color-primary-700: light-dark(#bf3a00, #ffb066);
-  --color-primary-800: light-dark(#8a2a00, #ffca99);
-  --color-primary-900: light-dark(#521900, #ffe5cc);
-  --color-primary-950: light-dark(#2e0e00, #fff2e5);
-
-  /* Laranja de ação: botão principal, item ativo, foco, marcado/ligado. É o
-     mesmo nos dois modos e sai da escala (primary-600 no claro, primary-400
-     no escuro). 4,52:1 com o texto branco; como foco, ≥3,8:1 sobre as
-     superfícies dos dois modos. O hover é o primary-700 (claro) / 300
-     (escuro). */
-  --color-primary-fill: light-dark(#d74100, #d74100);
-  --color-primary-fill-hover: light-dark(#bf3a00, #bf3a00);
-  --color-on-primary: light-dark(#ffffff, #ffffff);
-
-  /* Text — o topo sai do #0d0d0d (~19:1 sobre o branco) para #141414; os
-     degraus de apoio ficam neutros, como os fundos. */
-  --color-text-50: light-dark(#f2f2f2, #0d0d0d);
-  --color-text-100: light-dark(#e6e6e6, #1a1a1a);
-  --color-text-200: light-dark(#cccccc, #333333);
-  --color-text-300: light-dark(#c4c4c4, #4d4d4d);
-  --color-text-400: light-dark(#b8b8b8, #666666);
-  /* 500 é o menor degrau que ainda serve para texto (≥4,5:1). Claro
-     #6e6e6e: 5,10:1 no canvas, 4,89:1 no muted, 4,60:1 no background-200.
-     Escuro #8a8a8a: 5,43:1 no canvas, 5,04:1 no muted, 4,77:1 no row-hover.
-     Do 400 para baixo é só decorativo. */
-  --color-text-500: light-dark(#6e6e6e, #8a8a8a);
-  --color-text-600: light-dark(#666666, #999999);
-  --color-text-700: light-dark(#474747, #b3b3b3);
-  --color-text-800: light-dark(#333333, #cccccc);
-  --color-text-900: light-dark(#1a1a1a, #e6e6e6);
-  --color-text-950: light-dark(#141414, #ffffff);
-}
-
-.light {
-  color-scheme: light;
-}
-
-.dark {
-  color-scheme: dark;
 }
