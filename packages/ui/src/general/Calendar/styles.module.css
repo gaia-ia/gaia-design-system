@@ -1,9 +1,12 @@
-/* Hard-coded sizing + palette. No CSS vars, no design tokens. */
+/* Calendário (react-day-picker) no padrão shadcn; cores só dos tokens. */
 
 /* ---------- Root wrapper ---------- */
 .calendar {
   padding: 8px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: var(--text-sm);
 }
 
 /* When rendered inside common container slots, make background transparent */
@@ -66,41 +69,53 @@
   justify-content: center;
   height: 28px;
   gap: 6px;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
 }
 
 .dropdownRoot {
   position: relative;
-  border-radius: 6px;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
 }
 
+.dropdownRoot:has(:focus-visible) {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
+}
+
+/* O <select> nativo fica invisível por cima do rótulo. */
 .dropdown {
   position: absolute;
   inset: 0;
-  background: var(--color-background-950);
+  background: var(--popover);
+  color: var(--popover-foreground);
   opacity: 0;
 }
 
 .captionLabel {
+  color: var(--foreground-strong);
   user-select: none;
-  font-weight: 600;
+  font-weight: var(--font-weight-medium);
 }
 
 .captionLabelText {
-  font-size: 14px;
+  font-size: var(--text-sm);
 }
 
 .captionLabelDropdown {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 14px;
-  border-radius: 6px;
+  height: 2rem;
+  padding-inline: 0.5rem 0.25rem;
+  font-size: var(--text-sm);
+  border-radius: var(--radius-md);
 }
 
 .captionLabelDropdown > svg {
-  color: var(--color-text-400);
+  color: var(--foreground-subtle);
   width: 14px;
   height: 14px;
 }
@@ -116,10 +131,10 @@
 
 .weekday {
   flex: 1;
-  color: var(--color-text-600);
-  border-radius: 6px;
-  font-weight: 500;
-  font-size: 12.8px; /* ~0.8rem */
+  color: var(--muted-foreground);
+  border-radius: var(--radius-md);
+  font-weight: var(--font-weight-normal);
+  font-size: var(--text-xs);
   user-select: none;
 }
 
@@ -135,9 +150,9 @@
 }
 
 .weekNumber {
-  font-size: 12.8px;
+  font-size: var(--text-xs);
   user-select: none;
-  color: var(--color-text-600);
+  color: var(--muted-foreground);
 }
 
 .hidden {
@@ -172,27 +187,28 @@
 }
 
 .focusRing:focus-visible {
-  outline: 3px solid var(--color-primary-fill);
-  outline-offset: 2px;
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
 }
 
 /* ---------- Nav buttons (replaces Button + buttonVariants) ---------- */
 .navButton {
   width: 28px;
   height: 28px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   user-select: none;
   cursor: pointer;
   transition:
-    background-color 120ms ease,
-    color 120ms ease;
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
 }
 
 .navButton:hover {
-  background: var(--color-background-300);
+  background: var(--accent);
+  color: var(--accent-foreground);
 }
 
 .navButton:disabled,
@@ -211,7 +227,7 @@
   height: 100%;
   padding: 0;
   text-align: center;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   aspect-ratio: 1 / 1;
   user-select: none;
 }
@@ -223,28 +239,28 @@
 
 /* Left rounding for selected ranges (no week numbers) */
 .day:first-child[data-selected='true'] :global(button) {
-  border-top-left-radius: 6px;
-  border-bottom-left-radius: 6px;
+  border-top-left-radius: var(--radius-md);
+  border-bottom-left-radius: var(--radius-md);
 }
 
 /* Left rounding when week numbers are shown (first day may be 2nd td) */
 :global(.rdp-weeknumber) + .day[data-selected='true'] :global(button),
 .day:nth-child(2)[data-selected='true'] :global(button) {
-  border-top-left-radius: 6px;
-  border-bottom-left-radius: 6px;
+  border-top-left-radius: var(--radius-md);
+  border-bottom-left-radius: var(--radius-md);
 }
 
 /* Right rounding for selected ranges */
 .day:last-child[data-selected='true'] :global(button) {
-  border-top-right-radius: 6px;
-  border-bottom-right-radius: 6px;
+  border-top-right-radius: var(--radius-md);
+  border-bottom-right-radius: var(--radius-md);
 }
 
 /* ---------- Range cells (td) ---------- */
 .rangeStart {
-  border-top-left-radius: 6px;
-  border-bottom-left-radius: 6px;
-  background: var(--color-background-200);
+  border-top-left-radius: var(--radius-md);
+  border-bottom-left-radius: var(--radius-md);
+  background: var(--accent);
   position: relative;
   z-index: 0;
   isolation: isolate;
@@ -257,7 +273,7 @@
   bottom: 0;
   right: 0;
   width: 16px;
-  background: var(--color-background-200);
+  background: var(--accent);
 }
 
 .rangeMiddle {
@@ -265,9 +281,9 @@
 }
 
 .rangeEnd {
-  border-top-right-radius: 6px;
-  border-bottom-right-radius: 6px;
-  background: var(--color-background-200);
+  border-top-right-radius: var(--radius-md);
+  border-bottom-right-radius: var(--radius-md);
+  background: var(--accent);
   position: relative;
   z-index: 0;
   isolation: isolate;
@@ -280,25 +296,25 @@
   bottom: 0;
   left: 0;
   width: 16px;
-  background: var(--color-background-200);
+  background: var(--accent);
 }
 
 .today {
-  background: var(--color-background-200);
-  color: var(--color-text-950);
-  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-foreground);
+  border-radius: var(--radius-md);
 }
 
 .outside {
-  color: var(--color-text-600);
+  color: var(--muted-foreground);
 }
 
 .outside[aria-selected='true'] {
-  color: var(--color-text-600);
+  color: var(--muted-foreground);
 }
 
 .disabled {
-  color: var(--color-text-400);
+  color: var(--muted-foreground);
   opacity: 0.5;
 }
 
@@ -334,18 +350,25 @@
   min-width: 28px;
   aspect-ratio: 1 / 1;
 
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   cursor: pointer !important;
 
-  font-weight: 500;
+  font-weight: var(--font-weight-normal);
   line-height: 1;
   transition:
-    background-color 120ms ease,
-    color 120ms ease;
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
 }
 
 .dayButton:hover {
-  background: var(--color-background-300);
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.dayButton:focus-visible {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
+  z-index: 20;
 }
 
 .dayButton:disabled,
@@ -360,37 +383,37 @@
 }
 
 .dayButton > span {
-  font-size: 12px;
+  font-size: var(--text-xs);
   opacity: 0.7;
 }
 
 /* Selected single (not range) */
 .dayButton[data-selected-single='true'] {
-  background: var(--color-primary-fill);
-  color: var(--color-on-primary);
-  border-radius: 6px !important;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: var(--radius-md) !important;
 }
 
 /* Range middle */
 .dayButton[data-range-middle='true'] {
-  background: var(--color-primary-100);
-  color: var(--color-text-950);
+  background: var(--accent);
+  color: var(--accent-foreground);
   border-radius: 0;
 }
 
 /* Range start/end */
 .dayButton[data-range-start='true'],
 .dayButton[data-range-end='true'] {
-  background: var(--color-primary-fill);
-  color: var(--color-on-primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
 }
 
 .dayButton[data-range-start='true'] {
-  border-top-left-radius: 6px !important;
-  border-bottom-left-radius: 6px !important;
+  border-top-left-radius: var(--radius-md) !important;
+  border-bottom-left-radius: var(--radius-md) !important;
 }
 
 .dayButton[data-range-end='true'] {
-  border-top-right-radius: 6px !important;
-  border-bottom-right-radius: 6px !important;
+  border-top-right-radius: var(--radius-md) !important;
+  border-bottom-right-radius: var(--radius-md) !important;
 }

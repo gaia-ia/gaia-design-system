@@ -1,14 +1,23 @@
-.progressBarContainer {
-  height: 8px;
-  border-radius: 4px;
-  overflow: hidden; /* Esconde o excesso da barra interna */
-  /* Trilho: o preenchimento padrão (primary-fill) fica a 3,8:1 no claro e
-     3,4:1 no escuro; o background-200 do escuro (#333) dava só 2,8:1. */
-  background-color: var(--color-control);
+/* Trilho suave do primário; o indicador usa o primário cheio. */
+.progress {
+  position: relative;
+  width: 100%;
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background-color: var(--primary-soft);
 }
 
-.progressBar {
+.indicator {
+  width: 100%;
   height: 100%;
-  border-radius: 8px;
-  transition: width 0.3s ease;
+  flex: 1;
+  background-color: var(--progress-color, var(--primary));
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indicator {
+    transition: none;
+  }
 }

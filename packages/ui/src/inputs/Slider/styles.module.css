@@ -1,10 +1,10 @@
-/* SliderPrimitive.Root — slider container */
+/* SliderPrimitive.Root — contêiner */
 .root {
   position: relative;
   display: flex;
   width: 100%;
-  touch-action: none;
   align-items: center;
+  touch-action: none;
   user-select: none;
 }
 
@@ -13,35 +13,35 @@
 }
 
 .root[data-orientation="vertical"] {
+  width: auto;
   height: 100%;
   min-height: 10rem;
-  width: auto;
   flex-direction: column;
 }
 
-/* SliderPrimitive.Track — the background rail */
+/* SliderPrimitive.Track — trilho */
 .track {
   position: relative;
   flex-grow: 1;
   overflow: hidden;
-  border-radius: 9999px;
-  background-color: var(--color-control);
+  border-radius: var(--radius-full);
+  background-color: var(--muted);
 }
 
 .track[data-orientation="horizontal"] {
-  height: 4px;
   width: 100%;
+  height: 6px;
 }
 
 .track[data-orientation="vertical"] {
+  width: 6px;
   height: 100%;
-  width: 4px;
 }
 
-/* SliderPrimitive.Range — the filled portion */
+/* SliderPrimitive.Range — parte preenchida */
 .range {
   position: absolute;
-  background-color: var(--color-primary-fill);
+  background-color: var(--primary);
   user-select: none;
 }
 
@@ -53,24 +53,23 @@
   width: 100%;
 }
 
-/* SliderPrimitive.Thumb — draggable handle */
+/* SliderPrimitive.Thumb — alça (shadcn: fundo claro com borda --primary) */
 .thumb {
   position: relative;
   display: block;
-  width: 12px;
-  height: 12px;
   flex-shrink: 0;
-  border-radius: 9999px;
-  border: 1px solid var(--color-primary-fill);
-  background-color: var(--color-primary-fill);
-  transition:
-    color 150ms ease,
-    box-shadow 150ms ease;
-  user-select: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-full);
+  background-color: var(--background);
+  box-shadow: var(--shadow-sm);
   cursor: pointer;
+  user-select: none;
+  transition: box-shadow var(--duration-normal) var(--ease-out);
 }
 
-/* Expanded hit area */
+/* Área de toque maior */
 .thumb::after {
   content: "";
   position: absolute;
@@ -79,15 +78,15 @@
 
 .thumb:hover,
 .thumb:active {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary-fill) 35%, transparent);
+  box-shadow:
+    var(--shadow-sm),
+    0 0 0 4px color-mix(in srgb, var(--ring) 35%, transparent);
   outline: none;
 }
 
-/* Foco de teclado distinto do hover: contorno sólido (também sobrevive ao
-   forced-colors, ao contrário do box-shadow). */
 .thumb:focus-visible {
-  outline: 2px solid var(--color-primary-fill);
-  outline-offset: 2px;
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
 }
 
 .thumb[data-disabled] {

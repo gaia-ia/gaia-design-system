@@ -1,0 +1,91 @@
+/*
+ * Ponte para apps que ainda usam os tokens antigos (v2). Importe depois do
+ * index.css. Cada nome antigo aponta para o token novo equivalente; veja
+ * MIGRATION.md. Remova quando o app não usar mais nenhum `--color-*`.
+ */
+:root {
+  --font-body: var(--font-sans);
+
+  --color-surface-canvas: var(--background);
+  --color-surface-raised: var(--card);
+  --color-surface-muted: var(--muted);
+  --color-border-subtle: var(--border);
+  --color-border-field: var(--input);
+  --color-border-field-hover: var(--input-hover);
+  --color-control: var(--secondary);
+  --color-control-hover: var(--secondary-hover);
+  --color-control-active: var(--card);
+  --color-row-hover: var(--accent);
+
+  --color-primary-fill: var(--primary);
+  --color-primary-fill-hover: var(--primary-hover);
+  --color-on-primary: var(--primary-foreground);
+  --color-primary-50: var(--primary-soft);
+  --color-primary-100: var(--primary-soft);
+  --color-primary-200: var(--primary-soft);
+  --color-primary-300: var(--primary);
+  --color-primary-400: var(--primary);
+  --color-primary-500: var(--primary);
+  --color-primary-600: var(--primary);
+  --color-primary-700: var(--primary-hover);
+  --color-primary-800: var(--primary-soft-foreground);
+  --color-primary-900: var(--primary-soft-foreground);
+  --color-primary-950: var(--primary-soft-foreground);
+
+  --color-accent-50: var(--info-soft);
+  --color-accent-100: var(--info-soft);
+  --color-accent-200: var(--info-soft);
+  --color-accent-300: var(--info);
+  --color-accent-400: var(--info);
+  --color-accent-500: var(--info);
+  --color-accent-600: var(--info);
+  --color-accent-700: var(--info-soft-foreground);
+  --color-accent-800: var(--info-soft-foreground);
+  --color-accent-900: var(--info-soft-foreground);
+  --color-accent-950: var(--info-soft-foreground);
+
+  --color-background-50: var(--card);
+  --color-background-100: var(--muted);
+  --color-background-200: var(--secondary);
+  --color-background-300: var(--border);
+  --color-background-400: var(--input);
+  --color-background-500: var(--input);
+  --color-background-600: var(--muted-foreground);
+  --color-background-700: var(--muted-foreground);
+  --color-background-800: var(--foreground-strong);
+  --color-background-900: var(--foreground-strong);
+  --color-background-950: var(--foreground-strong);
+
+  --color-text-50: var(--background);
+  --color-text-100: var(--background);
+  --color-text-200: var(--border);
+  --color-text-300: var(--input);
+  --color-text-400: var(--muted-foreground);
+  --color-text-500: var(--muted-foreground);
+  --color-text-600: var(--foreground-soft);
+  --color-text-700: var(--foreground-soft);
+  --color-text-800: var(--foreground);
+  --color-text-900: var(--foreground-strong);
+  --color-text-950: var(--foreground-strong);
+
+  --color-alert-error-50: var(--destructive-soft);
+  --color-alert-error-500: var(--destructive);
+  --color-alert-error-950: var(--destructive-soft-foreground);
+  --color-danger-soft: var(--destructive-soft);
+  --color-danger-soft-hover: var(--destructive-soft);
+  --color-danger-soft-text: var(--destructive-soft-foreground);
+  --color-danger-soft-border: var(--destructive-soft);
+
+  --color-alert-info-50: var(--info-soft);
+  --color-alert-info-500: var(--info);
+  --color-alert-info-950: var(--info-soft-foreground);
+  --color-alert-success-50: var(--success-soft);
+  --color-alert-success-500: var(--success);
+  --color-alert-success-950: var(--success-soft-foreground);
+  --color-alert-warning-50: var(--warning-soft);
+  --color-alert-warning-500: var(--warning);
+  --color-alert-warning-950: var(--warning-soft-foreground);
+
+  --color-fixed-black: #000000;
+  --color-fixed-white: #ffffff;
+}

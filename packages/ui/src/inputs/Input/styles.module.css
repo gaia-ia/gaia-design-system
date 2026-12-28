@@ -1,66 +1,108 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
   width: 100%;
 }
 
 .label {
-  color: var(--color-text-900);
+  color: var(--foreground);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-tight);
 }
 
 .required {
   margin-left: 4px;
+  color: var(--destructive);
 }
 
 .input_container_wrapper {
   display: flex;
   flex-direction: column;
+  gap: 4px;
   width: 100%;
 }
 
+/* Campo no padrão shadcn: borda --input, fundo transparente, foco --ring. */
 .input_container {
   display: flex;
-  background-color: var(--color-background-100);
-  border-radius: 4px;
-  /* Borda visível em repouso: sobre o branco, só o fundo cinza-claro não
-     dizia que isto é um campo. */
-  border: 1px solid var(--color-border-field);
-  transition: border-color 0.2s ease;
+  min-width: 0;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  box-shadow: var(--shadow-xs);
+  transition:
+    border-color var(--duration-normal) var(--ease-out),
+    outline-color var(--duration-normal) var(--ease-out);
 }
 
 .input_container:hover {
-  border-color: var(--color-border-field-hover);
+  border-color: var(--input-hover);
+}
+
+.input_container:has(input:focus-visible) {
+  border-color: var(--ring);
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
+}
+
+.input_container:has(input[aria-invalid="true"]) {
+  border-color: var(--destructive);
+}
+
+.input_container:has(input[aria-invalid="true"]:focus-visible) {
+  outline-color: var(--destructive);
+}
+
+.input_container:has(input:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .input_container input {
-  background-color: transparent;
+  width: 100%;
+  min-width: 0;
+  padding: 7px 12px;
   border: none;
   outline: none;
-  color: var(--color-text-950);
-  width: 100%;
-  padding: 10px 12px;
-  font-size: 0.875rem;
+  background-color: transparent;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: 20px;
+}
+
+.input_container input::placeholder {
+  color: var(--muted-foreground);
+}
+
+.input_container input:disabled {
+  cursor: not-allowed;
+}
+
+.input_container input::file-selector-button {
+  margin-right: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
 }
 
 .input_container input[type="color"] {
   appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  padding: 8px;
-  width: 100%;
   height: 40px;
-  border-radius: 4px;
-  background: none;
+  padding: 8px;
   border: none;
+  border-radius: var(--radius-sm);
+  background: none;
   cursor: pointer;
 }
 
-.input_container:has(input:focus) {
-  border: 1px solid var(--color-primary-fill);
+.hint {
+  color: var(--muted-foreground);
 }
 
 .error {
-  /* danger-soft-text: 6,6:1 no claro e 8,4:1 no escuro (error-500 ficava em 4,2:1). */
-  color: var(--color-danger-soft-text);
+  color: var(--destructive);
 }

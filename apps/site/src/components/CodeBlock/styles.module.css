@@ -1,0 +1,42 @@
+.block {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+
+.file {
+  padding: 0.625rem 1rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.25rem;
+}
+
+.pre {
+  max-height: 32rem;
+  margin: 0;
+  padding: 1rem;
+  overflow: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+}
+
+.pre:focus-visible {
+  outline-offset: -2px;
+}
+
+.pre code {
+  font: inherit;
+}
+
+.copy {
+  position: absolute;
+  top: 0.3125rem;
+  right: 0.3125rem;
+  background: var(--card);
+}

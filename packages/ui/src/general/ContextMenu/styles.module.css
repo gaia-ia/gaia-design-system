@@ -7,39 +7,37 @@
   transform-origin: var(--radix-context-menu-content-transform-origin);
   overflow-x: hidden;
   overflow-y: auto;
-  border-radius: 8px;
-  background-color: var(--color-background-50);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background-color: var(--popover);
   padding: 4px;
-  color: var(--color-text-900);
-  box-shadow:
-    0 4px 6px -1px rgb(0 0 0 / 0.1),
-    0 2px 4px -2px rgb(0 0 0 / 0.1),
-    0 0 0 1px rgba(0, 0, 0, 0.1);
+  color: var(--popover-foreground);
+  box-shadow: var(--shadow-md);
 }
 
 .content[data-state="open"] {
-  animation: contentShow 100ms ease-out;
+  animation: contentShow var(--duration-fast) var(--ease-out);
 }
 
 .content[data-state="open"][data-side="bottom"] {
-  animation: contentShowFromTop 100ms ease-out;
+  animation: contentShowFromTop var(--duration-fast) var(--ease-out);
 }
 
 .content[data-state="open"][data-side="top"] {
-  animation: contentShowFromBottom 100ms ease-out;
+  animation: contentShowFromBottom var(--duration-fast) var(--ease-out);
 }
 
 .content[data-state="open"][data-side="left"] {
-  animation: contentShowFromRight 100ms ease-out;
+  animation: contentShowFromRight var(--duration-fast) var(--ease-out);
 }
 
 .content[data-state="open"][data-side="right"] {
-  animation: contentShowFromLeft 100ms ease-out;
+  animation: contentShowFromLeft var(--duration-fast) var(--ease-out);
 }
 
 .content[data-state="closed"] {
   overflow: hidden;
-  animation: contentHide 100ms ease-in;
+  animation: contentHide var(--duration-fast) var(--ease-in-out);
 }
 
 /* ContextMenuItem — interactive menu item */
@@ -49,41 +47,39 @@
   cursor: default;
   align-items: center;
   gap: 6px;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   padding: 4px 6px;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   line-height: 1.25rem;
   outline: none;
   user-select: none;
 }
 
 .item:focus {
-  background-color: var(--color-background-200);
-  color: var(--color-text-900);
+  background-color: var(--accent);
+  color: var(--accent-foreground);
 }
 
 .item:not([data-variant="destructive"]):focus * {
-  color: var(--color-text-900);
+  color: var(--accent-foreground);
 }
 
 .item[data-inset] {
   padding-left: 28px;
 }
 
-/* Destrutivo: o vermelho suave do Button (texto 6,6:1 no claro, 8,4:1 no
-   escuro; 5,8:1 / 7,5:1 sobre o fundo do foco). O `alert-error-500` ficava
-   em 4,2:1. */
+/* Destrutivo: texto e ícone em vermelho; no foco, fundo suave. */
 .item[data-variant="destructive"] {
-  color: var(--color-danger-soft-text);
+  color: var(--destructive);
 }
 
 .item[data-variant="destructive"] svg {
-  color: var(--color-danger-soft-text);
+  color: var(--destructive);
 }
 
 .item[data-variant="destructive"]:focus {
-  background-color: var(--color-danger-soft);
-  color: var(--color-danger-soft-text);
+  background-color: var(--destructive-soft);
+  color: var(--destructive-soft-foreground);
 }
 
 .item[data-disabled] {
@@ -104,14 +100,14 @@
 /* ContextMenuShortcut — keyboard hint span inside an item */
 .shortcut {
   margin-left: auto;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   line-height: 1rem;
   letter-spacing: 0.1em;
-  color: var(--color-text-600);
+  color: var(--muted-foreground);
 }
 
 .item:focus .shortcut {
-  color: var(--color-text-900);
+  color: var(--accent-foreground);
 }
 
 /* ContextMenuCheckboxItem — checkable menu item */
@@ -121,24 +117,24 @@
   cursor: default;
   align-items: center;
   gap: 6px;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   padding-top: 4px;
   padding-bottom: 4px;
   padding-right: 32px;
   padding-left: 6px;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   line-height: 1.25rem;
   outline: none;
   user-select: none;
 }
 
 .checkboxItem:focus {
-  background-color: var(--color-background-200);
-  color: var(--color-text-900);
+  background-color: var(--accent);
+  color: var(--accent-foreground);
 }
 
 .checkboxItem:focus * {
-  color: var(--color-text-900);
+  color: var(--accent-foreground);
 }
 
 .checkboxItem[data-inset] {
@@ -167,24 +163,24 @@
   cursor: default;
   align-items: center;
   gap: 6px;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   padding-top: 4px;
   padding-bottom: 4px;
   padding-right: 32px;
   padding-left: 6px;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   line-height: 1.25rem;
   outline: none;
   user-select: none;
 }
 
 .radioItem:focus {
-  background-color: var(--color-background-200);
-  color: var(--color-text-900);
+  background-color: var(--accent);
+  color: var(--accent-foreground);
 }
 
 .radioItem:focus * {
-  color: var(--color-text-900);
+  color: var(--accent-foreground);
 }
 
 .radioItem[data-inset] {
@@ -219,10 +215,10 @@
 /* ContextMenuLabel — non-interactive group label */
 .label {
   padding: 4px 6px;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   line-height: 1rem;
-  font-weight: 500;
-  color: var(--color-text-600);
+  font-weight: var(--font-weight-medium);
+  color: var(--muted-foreground);
 }
 
 .label[data-inset] {
@@ -233,7 +229,7 @@
 .separator {
   margin: 4px -4px;
   height: 1px;
-  background-color: var(--color-background-300);
+  background-color: var(--border);
 }
 
 /* ContextMenuSubTrigger — item that opens a sub-menu */
@@ -242,21 +238,21 @@
   cursor: default;
   align-items: center;
   gap: 6px;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   padding: 4px 6px;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   line-height: 1.25rem;
   outline: none;
   user-select: none;
 }
 
 .subTrigger:focus {
-  background-color: var(--color-background-200);
-  color: var(--color-text-900);
+  background-color: var(--accent);
+  color: var(--accent-foreground);
 }
 
 .subTrigger:not([data-variant="destructive"]):focus * {
-  color: var(--color-text-900);
+  color: var(--accent-foreground);
 }
 
 .subTrigger[data-inset] {
@@ -264,8 +260,8 @@
 }
 
 .subTrigger[data-state="open"] {
-  background-color: var(--color-background-200);
-  color: var(--color-text-900);
+  background-color: var(--accent);
+  color: var(--accent-foreground);
 }
 
 .subTrigger svg {
@@ -276,17 +272,6 @@
 .subTrigger svg:not([class*='size-']) {
   width: 16px;
   height: 16px;
-}
-
-/* Foco pelo teclado: o fundo cinza sozinho fica em ~1,1:1 com o painel, então
-   o item focado ganha o contorno de 2px no laranja de ação, por dentro (4,5:1
-   sobre o painel claro, 4,1:1 sobre o escuro). */
-.item:focus-visible,
-.checkboxItem:focus-visible,
-.radioItem:focus-visible,
-.subTrigger:focus-visible {
-  outline: 2px solid var(--color-primary-fill);
-  outline-offset: -2px;
 }
 
 /* ChevronRight icon in SubTrigger */
@@ -301,38 +286,36 @@
   min-width: 96px;
   transform-origin: var(--radix-context-menu-content-transform-origin);
   overflow: hidden;
-  border-radius: 8px;
-  background-color: var(--color-background-50);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background-color: var(--popover);
   padding: 4px;
-  color: var(--color-text-900);
-  box-shadow:
-    0 10px 15px -3px rgb(0 0 0 / 0.1),
-    0 4px 6px -4px rgb(0 0 0 / 0.1),
-    0 0 0 1px rgba(0, 0, 0, 0.1);
+  color: var(--popover-foreground);
+  box-shadow: var(--shadow-lg);
 }
 
 .subContent[data-state="open"] {
-  animation: contentShow 100ms ease-out;
+  animation: contentShow var(--duration-fast) var(--ease-out);
 }
 
 .subContent[data-state="open"][data-side="bottom"] {
-  animation: contentShowFromTop 100ms ease-out;
+  animation: contentShowFromTop var(--duration-fast) var(--ease-out);
 }
 
 .subContent[data-state="open"][data-side="top"] {
-  animation: contentShowFromBottom 100ms ease-out;
+  animation: contentShowFromBottom var(--duration-fast) var(--ease-out);
 }
 
 .subContent[data-state="open"][data-side="left"] {
-  animation: contentShowFromRight 100ms ease-out;
+  animation: contentShowFromRight var(--duration-fast) var(--ease-out);
 }
 
 .subContent[data-state="open"][data-side="right"] {
-  animation: contentShowFromLeft 100ms ease-out;
+  animation: contentShowFromLeft var(--duration-fast) var(--ease-out);
 }
 
 .subContent[data-state="closed"] {
-  animation: contentHide 100ms ease-in;
+  animation: contentHide var(--duration-fast) var(--ease-in-out);
 }
 
 /* ─── Animations ─── */
@@ -399,5 +382,12 @@
   to {
     opacity: 1;
     transform: scale(1) translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content,
+  .subContent {
+    animation: none !important;
   }
 }

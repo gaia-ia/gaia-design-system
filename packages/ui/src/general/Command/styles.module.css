@@ -1,19 +1,29 @@
 .command {
-  background-color: var(--color-background-100);
-  color: var(--color-text-950);
   display: flex;
   flex-direction: column;
-  height: fit-content;
   width: 100%;
+  height: 100%;
   overflow: hidden;
-  border-radius: 0.375rem;
-  border: none;
-  position: absolute;
+  border-radius: var(--radius-md);
+  background: var(--popover);
+  color: var(--popover-foreground);
 }
 
 .dialogContent {
   overflow: hidden;
   padding: 0;
+}
+
+/* No dialog, o campo fica mais alto e o X (botão de 2rem) fica centralizado
+   na mesma linha dele, sem cobrir o texto. */
+.dialogContent .commandInputWrapper {
+  height: 3rem;
+  padding-right: 3rem;
+}
+
+.dialogContent > [data-slot="dialog-close"] {
+  top: 0.5rem;
+  right: 0.5rem;
 }
 
 .commandInputWrapper {
@@ -22,56 +32,62 @@
   gap: 0.5rem;
   height: 2.25rem;
   padding: 0 0.75rem;
-  border-bottom: 1px solid var(--color-background-200);
-}
-
-.commandInputWrapper:focus-within {
-  border-bottom-color: var(--color-primary-fill);
+  border-bottom: 1px solid var(--border);
 }
 
 .searchIcon {
   width: 1rem;
   height: 1rem;
   flex-shrink: 0;
-  opacity: 0.5;
+  color: var(--muted-foreground);
 }
 
 .commandInput {
-  background-color: transparent;
-  height: 2.5rem;
   width: 100%;
-  border-radius: 0.375rem;
+  height: 2.5rem;
   padding: 0.75rem 0;
-  font-size: 0.875rem;
-  outline: none;
   border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--popover-foreground);
+  font-size: var(--text-sm);
+  outline: none;
+}
+
+.commandInput::placeholder {
+  color: var(--muted-foreground);
+}
+
+.commandInput:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
 }
 
 .commandList {
   max-height: 300px;
   overflow-y: auto;
   overflow-x: hidden;
-  scroll-padding-top: 0.25rem;
+  scroll-padding-block: 0.25rem;
 }
 
 .commandEmpty {
-  padding-top: 1.5rem;
-  padding-bottom: 1.5rem;
+  padding-block: 1.5rem;
   text-align: center;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
+  color: var(--muted-foreground);
 }
 
 .commandGroup {
   padding: 0.25rem;
   overflow: hidden;
-  color: var(--color-text-950);
+  color: var(--foreground);
 }
 
 .commandGroup :global([cmdk-group-heading]) {
-  color: var(--color-text-500);
   padding: 0.375rem 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 500;
+  color: var(--muted-foreground);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
 }
 
 .commandItem {
@@ -80,22 +96,17 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.375rem 0.5rem;
-  font-size: 0.875rem;
-  border-radius: 0.25rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
   outline: none;
   cursor: default;
   user-select: none;
 }
 
-/* O cmdk mantém o foco no campo (aria-activedescendant), então o item
-   selecionado é o único indicador de foco: fundo neutro mais o contorno de 2px
-   no laranja de ação, por dentro (4,3:1 sobre o painel claro, 3,9:1 sobre o
-   escuro). O `accent-100` sozinho ficava em 1,2:1. */
+/* Item selecionado (mouse ou setas): só o fundo de destaque, como no shadcn. */
 .commandItem[data-selected="true"] {
-  background-color: var(--color-control);
-  color: var(--color-text-900);
-  outline: 2px solid var(--color-primary-fill);
-  outline-offset: -2px;
+  background: var(--accent);
+  color: var(--accent-foreground);
 }
 
 .commandItem[data-disabled="true"] {
@@ -103,22 +114,19 @@
   opacity: 0.5;
 }
 
-.commandItem :global(svg:not([class*="text-"])) {
-  color: var(--color-text-500);
-}
-
 .commandItem :global(svg) {
   pointer-events: none;
   flex-shrink: 0;
   width: 1rem;
   height: 1rem;
+  color: var(--muted-foreground);
 }
 
 .commandShortcut {
   margin-left: auto;
-  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  font-size: var(--text-xs);
   letter-spacing: 0.1em;
-  color: var(--color-text-500);
 }
 
 .commandScoped {
@@ -127,8 +135,7 @@
   height: 100%;
   width: 100%;
   overflow: hidden;
-  border-radius: 0.375rem;
-  position: relative;
+  border-radius: var(--radius-md);
 }
 
 .srOnly {
@@ -145,7 +152,6 @@
 
 .commandSeparator {
   height: 1px;
-  background-color: var(--color-background-200);
-  margin-left: -0.25rem;
-  margin-right: -0.25rem;
+  margin-inline: -0.25rem;
+  background: var(--border);
 }

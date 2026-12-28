@@ -73,7 +73,7 @@ const SheetExample = ({
           <SheetFooter>
             <Button>Confirmar</Button>
             <SheetClose asChild>
-              <Button variant="secondary">Cancelar</Button>
+              <Button variant="outline">Cancelar</Button>
             </SheetClose>
           </SheetFooter>
         )}

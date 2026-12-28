@@ -72,7 +72,7 @@ export const Multiple: Story = {
       <FileUploadDropzone>
         <div style={{ textAlign: "center" }}>
           <strong>Drop up to 5 files here</strong>
-          <p style={{ color: "var(--color-text-600)", marginTop: 4 }}>
+          <p style={{ color: "var(--muted-foreground)", marginTop: 4 }}>
             or click to browse
           </p>
         </div>
@@ -106,7 +106,7 @@ export const WithValidation: Story = {
             <FileUploadDropzone>
               <div style={{ textAlign: "center" }}>
                 <strong>Images only, max 2 MB each</strong>
-                <p style={{ color: "var(--color-text-600)", marginTop: 4 }}>
+                <p style={{ color: "var(--muted-foreground)", marginTop: 4 }}>
                   Filenames with &quot;test&quot; will be rejected
                 </p>
               </div>
@@ -119,12 +119,13 @@ export const WithValidation: Story = {
             <div
               style={{
                 padding: 12,
-                borderRadius: 6,
-                border: "1px solid var(--color-alert-error-500)",
-                background: "var(--color-background-100)",
+                borderRadius: "var(--radius-md)",
+                border: "1px solid var(--destructive)",
+                background: "var(--destructive-soft)",
+                color: "var(--destructive-soft-foreground)",
               }}
             >
-              <strong style={{ color: "var(--color-alert-error-500)" }}>
+              <strong style={{ color: "var(--destructive)" }}>
                 Rejected files
               </strong>
               <ul style={{ margin: "8px 0 0", paddingLeft: 18 }}>
@@ -168,7 +169,7 @@ export const WithDirectUpload: Story = {
       <FileUploadDropzone>
         <div style={{ textAlign: "center" }}>
           <strong>Drop files to simulate upload</strong>
-          <p style={{ color: "var(--color-text-600)", marginTop: 4 }}>
+          <p style={{ color: "var(--muted-foreground)", marginTop: 4 }}>
             Each file fills 0–100% over ~2s
           </p>
         </div>
@@ -214,7 +215,7 @@ export const Controlled: Story = {
             </FileUploadList>
             <FileUploadClear />
           </FileUpload>
-          <p style={{ color: "var(--color-text-600)" }}>
+          <p style={{ color: "var(--muted-foreground)" }}>
             Current value: {files.length} file{files.length === 1 ? "" : "s"}
           </p>
         </div>

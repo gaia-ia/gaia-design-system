@@ -8,7 +8,7 @@
     "build": "storybook build --docs",
     "preview-storybook": "serve storybook-static",
     "clean": "rm -rf .turbo node_modules",
-    "lint": "eslint ./stories/*.stories.tsx --max-warnings 0"
+    "lint": "eslint \"stories/**/*.stories.tsx\" --max-warnings 0"
   },
   "dependencies": {
     "@gaia-dev/theme": "*",

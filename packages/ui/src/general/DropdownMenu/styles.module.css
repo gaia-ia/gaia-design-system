@@ -1,403 +1,177 @@
-/* DropdownMenuContent — floating menu panel */
-.content {
+/* Painéis flutuantes: menu e submenu. */
+.content,
+.subContent {
   z-index: 50;
-  max-height: var(--radix-dropdown-menu-content-available-height);
   width: fit-content;
-  min-width: 128px;
-  transform-origin: var(--radix-dropdown-menu-content-transform-origin);
+  min-width: 8rem;
+  padding: 0.25rem;
   overflow-x: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+  font-family: var(--font-sans);
+  box-shadow: var(--shadow-md);
+  transform-origin: var(--radix-dropdown-menu-content-transform-origin);
+}
+
+.content {
+  max-height: var(--radix-dropdown-menu-content-available-height);
   overflow-y: auto;
-  border-radius: 8px;
-  background-color: var(--color-background-50);
-  padding: 4px;
-  color: var(--color-text-900);
-  box-shadow:
-    0 4px 6px -1px rgb(0 0 0 / 0.1),
-    0 2px 4px -2px rgb(0 0 0 / 0.1),
-    0 0 0 1px rgba(0, 0, 0, 0.1);
 }
 
-.content[data-state="open"] {
-  animation: contentShow 100ms ease-out;
+.subContent {
+  box-shadow: var(--shadow-lg);
 }
 
-.content[data-state="open"][data-side="bottom"] {
-  animation: contentShowFromTop 100ms ease-out;
+.content[data-state="open"],
+.subContent[data-state="open"] {
+  animation: menuIn var(--duration-fast) var(--ease-out);
 }
 
-.content[data-state="open"][data-side="top"] {
-  animation: contentShowFromBottom 100ms ease-out;
-}
-
-.content[data-state="open"][data-side="left"] {
-  animation: contentShowFromRight 100ms ease-out;
-}
-
-.content[data-state="open"][data-side="right"] {
-  animation: contentShowFromLeft 100ms ease-out;
-}
-
-.content[data-state="closed"] {
+.content[data-state="closed"],
+.subContent[data-state="closed"] {
   overflow: hidden;
-  animation: contentHide 100ms ease-in;
+  animation: menuOut var(--duration-fast) var(--ease-out);
 }
 
-/* DropdownMenuItem — interactive menu item */
-.item {
-  position: relative;
-  display: flex;
-  cursor: default;
-  align-items: center;
-  gap: 6px;
-  border-radius: 6px;
-  padding: 4px 6px;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-  outline: none;
-  user-select: none;
-}
-
-.item:focus {
-  background-color: var(--color-background-200);
-  color: var(--color-text-900);
-}
-
-.item:not([data-variant="destructive"]):focus * {
-  color: var(--color-text-900);
-}
-
-.item[data-inset] {
-  padding-left: 28px;
-}
-
-/* Destrutivo: o vermelho suave do Button (texto 6,6:1 no claro, 8,4:1 no
-   escuro; 5,8:1 / 7,5:1 sobre o fundo do foco). O `alert-error-500` ficava
-   em 4,2:1. */
-.item[data-variant="destructive"] {
-  color: var(--color-danger-soft-text);
-}
-
-.item[data-variant="destructive"] svg {
-  color: var(--color-danger-soft-text);
-}
-
-.item[data-variant="destructive"]:focus {
-  background-color: var(--color-danger-soft);
-  color: var(--color-danger-soft-text);
-}
-
-.item[data-disabled] {
-  pointer-events: none;
-  opacity: 0.5;
-}
-
-.item svg {
-  pointer-events: none;
-  flex-shrink: 0;
-}
-
-.item svg:not([class*='size-']) {
-  width: 16px;
-  height: 16px;
-}
-
-/* DropdownMenuShortcut — keyboard hint span inside an item */
-.shortcut {
-  margin-left: auto;
-  font-size: 0.75rem;
-  line-height: 1rem;
-  letter-spacing: 0.1em;
-  color: var(--color-text-600);
-}
-
-.item:focus .shortcut {
-  color: var(--color-text-900);
-}
-
-/* DropdownMenuCheckboxItem — checkable menu item */
-.checkboxItem {
-  position: relative;
-  display: flex;
-  cursor: default;
-  align-items: center;
-  gap: 6px;
-  border-radius: 6px;
-  padding-top: 4px;
-  padding-bottom: 4px;
-  padding-right: 32px;
-  padding-left: 6px;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-  outline: none;
-  user-select: none;
-}
-
-.checkboxItem:focus {
-  background-color: var(--color-background-200);
-  color: var(--color-text-900);
-}
-
-.checkboxItem:focus * {
-  color: var(--color-text-900);
-}
-
-.checkboxItem[data-inset] {
-  padding-left: 28px;
-}
-
-.checkboxItem[data-disabled] {
-  pointer-events: none;
-  opacity: 0.5;
-}
-
-.checkboxItem svg {
-  pointer-events: none;
-  flex-shrink: 0;
-}
-
-.checkboxItem svg:not([class*='size-']) {
-  width: 16px;
-  height: 16px;
-}
-
-/* DropdownMenuRadioItem — radio-style menu item */
-.radioItem {
-  position: relative;
-  display: flex;
-  cursor: default;
-  align-items: center;
-  gap: 6px;
-  border-radius: 6px;
-  padding-top: 4px;
-  padding-bottom: 4px;
-  padding-right: 32px;
-  padding-left: 6px;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-  outline: none;
-  user-select: none;
-}
-
-.radioItem:focus {
-  background-color: var(--color-background-200);
-  color: var(--color-text-900);
-}
-
-.radioItem:focus * {
-  color: var(--color-text-900);
-}
-
-.radioItem[data-inset] {
-  padding-left: 28px;
-}
-
-.radioItem[data-disabled] {
-  pointer-events: none;
-  opacity: 0.5;
-}
-
-.radioItem svg {
-  pointer-events: none;
-  flex-shrink: 0;
-}
-
-.radioItem svg:not([class*='size-']) {
-  width: 16px;
-  height: 16px;
-}
-
-/* Indicator wrapper span inside checkbox/radio items */
-.indicatorWrapper {
-  pointer-events: none;
-  position: absolute;
-  right: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* DropdownMenuLabel — non-interactive group label */
-.label {
-  padding: 4px 6px;
-  font-size: 0.75rem;
-  line-height: 1rem;
-  font-weight: 500;
-  color: var(--color-text-600);
-}
-
-.label[data-inset] {
-  padding-left: 28px;
-}
-
-/* DropdownMenuSeparator — horizontal rule between groups */
-.separator {
-  margin: 4px -4px;
-  height: 1px;
-  background-color: var(--color-background-300);
-}
-
-/* DropdownMenuSubTrigger — item that opens a sub-menu */
+/* Itens: comum a item, checkbox, radio e subtrigger. */
+.item,
+.checkboxItem,
+.radioItem,
 .subTrigger {
+  position: relative;
   display: flex;
-  cursor: default;
   align-items: center;
-  gap: 6px;
-  border-radius: 6px;
-  padding: 4px 6px;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  gap: 0.5rem;
+  padding: 0.375rem 0.5rem;
+  border-radius: var(--radius-sm);
+  color: inherit;
+  font-size: var(--text-sm);
+  line-height: var(--leading-tight);
+  /* Item com asChild num <a>: sem o sublinhado de link. */
+  text-decoration: none;
   outline: none;
+  cursor: default;
   user-select: none;
 }
 
-.subTrigger:focus {
-  background-color: var(--color-background-200);
-  color: var(--color-text-900);
-}
-
-.subTrigger:not([data-variant="destructive"]):focus * {
-  color: var(--color-text-900);
-}
-
-.subTrigger[data-inset] {
-  padding-left: 28px;
-}
-
+.item:focus,
+.checkboxItem:focus,
+.radioItem:focus,
+.subTrigger:focus,
 .subTrigger[data-state="open"] {
-  background-color: var(--color-background-200);
-  color: var(--color-text-900);
+  background-color: var(--accent);
+  color: var(--accent-foreground);
 }
 
+.item[data-inset],
+.subTrigger[data-inset],
+.label[data-inset] {
+  padding-left: 2rem;
+}
+
+/* Checkbox e radio: o indicador fica à esquerda, como no shadcn. */
+.checkboxItem,
+.radioItem {
+  padding-left: 2rem;
+}
+
+.item[data-disabled],
+.checkboxItem[data-disabled],
+.radioItem[data-disabled],
+.subTrigger[data-disabled] {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.item svg,
+.checkboxItem svg,
+.radioItem svg,
 .subTrigger svg {
   pointer-events: none;
   flex-shrink: 0;
 }
 
-.subTrigger svg:not([class*='size-']) {
-  width: 16px;
-  height: 16px;
+.item svg:not([class*="size-"]),
+.checkboxItem svg:not([class*="size-"]),
+.subTrigger svg:not([class*="size-"]) {
+  width: 1rem;
+  height: 1rem;
 }
 
-/* Foco pelo teclado: o fundo cinza sozinho fica em ~1,1:1 com o painel, então
-   o item focado ganha o contorno de 2px no laranja de ação, por dentro (4,5:1
-   sobre o painel claro, 4,1:1 sobre o escuro). */
-.item:focus-visible,
-.checkboxItem:focus-visible,
-.radioItem:focus-visible,
-.subTrigger:focus-visible {
-  outline: 2px solid var(--color-primary-fill);
-  outline-offset: -2px;
+.item:not([data-variant="destructive"]) svg:not([class*="text-"]) {
+  color: var(--muted-foreground);
 }
 
-/* ChevronRight icon in SubTrigger */
+.item[data-variant="destructive"],
+.item[data-variant="destructive"] svg {
+  color: var(--destructive);
+}
+
+.item[data-variant="destructive"]:focus {
+  background-color: var(--destructive-soft);
+  color: var(--destructive-soft-foreground);
+}
+
+.indicatorWrapper {
+  position: absolute;
+  left: 0.5rem;
+  display: flex;
+  width: 0.875rem;
+  height: 0.875rem;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.radioDot {
+  width: 0.5rem;
+  height: 0.5rem;
+  fill: currentColor;
+}
+
+.shortcut {
+  margin-left: auto;
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  color: var(--muted-foreground);
+}
+
+.label {
+  padding: 0.375rem 0.5rem;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--foreground-strong);
+}
+
+.separator {
+  height: 1px;
+  margin: 0.25rem -0.25rem;
+  background-color: var(--border);
+}
+
 .chevron {
   margin-left: auto;
 }
 
-/* DropdownMenuSubContent — sub-menu content panel */
-.subContent {
-  z-index: 50;
-  width: fit-content;
-  min-width: 96px;
-  transform-origin: var(--radix-dropdown-menu-content-transform-origin);
-  overflow: hidden;
-  border-radius: 8px;
-  background-color: var(--color-background-50);
-  padding: 4px;
-  color: var(--color-text-900);
-  box-shadow:
-    0 10px 15px -3px rgb(0 0 0 / 0.1),
-    0 4px 6px -4px rgb(0 0 0 / 0.1),
-    0 0 0 1px rgba(0, 0, 0, 0.1);
-}
-
-.subContent[data-state="open"] {
-  animation: contentShow 100ms ease-out;
-}
-
-.subContent[data-state="open"][data-side="bottom"] {
-  animation: contentShowFromTop 100ms ease-out;
-}
-
-.subContent[data-state="open"][data-side="top"] {
-  animation: contentShowFromBottom 100ms ease-out;
-}
-
-.subContent[data-state="open"][data-side="left"] {
-  animation: contentShowFromRight 100ms ease-out;
-}
-
-.subContent[data-state="open"][data-side="right"] {
-  animation: contentShowFromLeft 100ms ease-out;
-}
-
-.subContent[data-state="closed"] {
-  animation: contentHide 100ms ease-in;
-}
-
-/* ─── Animations ─── */
-@keyframes contentShow {
+@keyframes menuIn {
   from {
     opacity: 0;
     transform: scale(0.95);
   }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
 }
 
-@keyframes contentHide {
-  from {
-    opacity: 1;
-    transform: scale(1);
-  }
+@keyframes menuOut {
   to {
     opacity: 0;
     transform: scale(0.95);
   }
 }
 
-@keyframes contentShowFromTop {
-  from {
-    opacity: 0;
-    transform: scale(0.95) translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-@keyframes contentShowFromBottom {
-  from {
-    opacity: 0;
-    transform: scale(0.95) translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-@keyframes contentShowFromRight {
-  from {
-    opacity: 0;
-    transform: scale(0.95) translateX(8px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateX(0);
-  }
-}
-
-@keyframes contentShowFromLeft {
-  from {
-    opacity: 0;
-    transform: scale(0.95) translateX(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateX(0);
+@media (prefers-reduced-motion: reduce) {
+  .content[data-state],
+  .subContent[data-state] {
+    animation: none;
   }
 }

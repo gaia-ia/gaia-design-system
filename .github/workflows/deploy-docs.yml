@@ -22,12 +22,13 @@ jobs:
     - name: Install dependencies
       run: yarn install --frozen-lockfile
 
-    - name: Build Storybook
+    # O site junta o Storybook já pronto em dist/storybook.
+    - name: Build site and Storybook
       run: yarn build
 
     - name: Deploy to GitHub Pages
       uses: JamesIves/github-pages-deploy-action@v4
       with:
-        folder: apps/docs/storybook-static
+        folder: apps/site/dist
         branch: gh-pages
         clean: true

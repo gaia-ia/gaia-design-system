@@ -109,7 +109,7 @@ export const DefaultVariant: Story = {
     <Empty>
       <EmptyHeader>
         <EmptyMedia {...args}>
-          <Inbox color="var(--color-text-500)" />
+          <Inbox size={48} color="var(--muted-foreground)" />
         </EmptyMedia>
         <EmptyTitle>Tudo limpo por aqui</EmptyTitle>
         <EmptyDescription>

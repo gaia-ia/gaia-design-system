@@ -1,50 +1,79 @@
+import { Progress as ProgressPrimitive } from "radix-ui";
+import * as React from "react";
+
 import clsx from "../../utils/clsx";
 import styles from "./styles.module.css";
-import type { ProgressBarProps } from "./types";
+import type { ProgressBarProps, ProgressProps } from "./types";
 
 /**
- * A linear progress bar component representing the current step out of a total number of steps.
- *
- * Useful for multi-step flows, onboarding, or quizzes. The bar fills proportionally based on the `currentStep` and `size`.
+ * Barra de progresso no padrão shadcn (Radix Progress).
  *
  * @component
- * @param {ProgressBarProps} props - Props for the `ProgressBar` component.
- * @param {number} props.size - The total number of steps in the progress sequence.
- * @param {number} [props.currentStep=1] - The current active step (defaults to `1`). Used to calculate the fill percentage.
- * @param {string} [props.color='var(--color-primary-fill)'] - The CSS color of the filled portion of the bar. The default reaches 3:1 against the track (`--color-control`) in both modes (3.8:1 light, 3.4:1 dark); a custom color must keep that 3:1 (WCAG 1.4.11).
- * @param {string} [props.className] - Optional additional class name(s) for styling the outer container.
- * @returns {JSX.Element} A visual representation of progress using a horizontal bar.
+ * @param {ProgressProps} props - Props do Radix `Progress.Root`.
+ * @param {number | null} [props.value] - Valor atual, de 0 a `max`.
+ * @param {number} [props.max=100] - Valor máximo.
+ * @param {string} [props.className] - Classes extras do trilho.
+ * @returns {React.ReactElement} O trilho com o indicador.
+ *
+ * @example
+ * <Progress value={60} />
+ */
+function Progress({ className, value, max = 100, ...props }: ProgressProps) {
+  const percentage = max > 0 ? ((value ?? 0) / max) * 100 : 0;
+
+  return (
+    <ProgressPrimitive.Root
+      data-slot="progress"
+      className={clsx(styles.progress, className)}
+      value={value}
+      max={max}
+      {...props}
+    >
+      <ProgressPrimitive.Indicator
+        data-slot="progress-indicator"
+        className={styles.indicator}
+        style={{ transform: `translateX(-${100 - percentage}%)` }}
+      />
+    </ProgressPrimitive.Root>
+  );
+}
+
+/**
+ * Barra de progresso por etapas (ex.: onboarding, fluxo em passos).
+ * Usa o `Progress` com `value={currentStep}` e `max={size}`.
+ *
+ * @component
+ * @param {ProgressBarProps} props - Props do `ProgressBar`.
+ * @param {number} props.size - Total de etapas.
+ * @param {number} [props.currentStep=1] - Etapa atual.
+ * @param {string} [props.color] - Cor do preenchimento. Padrão: `var(--primary)`; uma cor própria precisa de 3:1 sobre o trilho (WCAG 1.4.11).
+ * @param {string} [props.className] - Classes extras do trilho.
+ * @returns {React.ReactElement} A barra de progresso.
  *
  * @example
  * <ProgressBar size={5} currentStep={3} />
- *
- * @example
- * <ProgressBar size={4} color="#2ecc71" className="my-custom-progress" />
  */
-export const ProgressBar = ({
+function ProgressBar({
   size,
   currentStep = 1,
-  color = "var(--color-primary-fill)",
-  className,
+  color,
+  style,
   ...props
-}: ProgressBarProps) => {
-  const progressPercentage = (currentStep / size) * 100;
-
+}: ProgressBarProps) {
   return (
-    <div
-      role="progressbar"
-      aria-valuemin={0}
-      aria-valuemax={size}
-      aria-valuenow={currentStep}
-      className={clsx(styles.progressBarContainer, className)}
+    <Progress
+      value={Math.min(Math.max(currentStep, 0), size)}
+      max={size}
+      style={
+        color
+          ? ({ ...style, "--progress-color": color } as React.CSSProperties)
+          : style
+      }
       {...props}
-    >
-      <div
-        className={styles.progressBar}
-        style={{ width: `${progressPercentage}%`, backgroundColor: color }}
-      />
-    </div>
+    />
   );
-};
+}
 
 ProgressBar.displayName = "ProgressBar";
+
+export { Progress, ProgressBar };

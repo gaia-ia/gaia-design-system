@@ -23,8 +23,11 @@ const config = {
   async viteFinal(config, { configType }) {
     return {
       ...config,
-      base: configType === 'PRODUCTION' ? '/gaia-design-system/' : '/',
+      // No ar, o site (apps/site) fica na raiz e o Storybook em /storybook/.
+      base: configType === 'PRODUCTION' ? '/gaia-design-system/storybook/' : '/',
       define: { "process.env": {} },
+      // O "Show code" usa o nome dos componentes; sem isto o build os encurta.
+      esbuild: { ...config.esbuild, keepNames: true },
       resolve: {
         alias: [
           {

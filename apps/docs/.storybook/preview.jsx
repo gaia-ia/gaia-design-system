@@ -7,6 +7,7 @@ import { GLOBALS_UPDATED, SET_GLOBALS } from "storybook/internal/core-events";
 import "@gaia-dev/theme";
 
 import { themeFor } from "./gaiaTheme";
+import { showCode } from "./showCode";
 
 const panelStyle = {
   flex: 1,
@@ -16,14 +17,14 @@ const panelStyle = {
   gap: 12,
   padding: 24,
   borderRadius: 8,
-  border: "1px solid var(--color-border-subtle)",
-  background: "var(--color-surface-canvas)",
-  color: "var(--color-text-900)",
+  border: "1px solid var(--border)",
+  background: "var(--background)",
+  color: "var(--foreground)",
 };
 
 const labelStyle = {
   fontSize: 12,
-  color: "var(--color-text-600)",
+  color: "var(--muted-foreground)",
 };
 
 /**
@@ -35,8 +36,8 @@ const ThemeFrame = ({ mode, children }) => {
   useEffect(() => {
     const root = document.documentElement;
     root.style.colorScheme = mode === "side" ? "light" : mode;
-    document.body.style.background = "var(--color-surface-canvas)";
-    document.body.style.color = "var(--color-text-900)";
+    document.body.style.background = "var(--background)";
+    document.body.style.color = "var(--foreground)";
   }, [mode]);
 
   if (mode !== "side") return children;
@@ -60,7 +61,7 @@ const ThemeFrame = ({ mode, children }) => {
  */
 const ThemedDocsContainer = ({ children, context }) => {
   const [mode, setMode] = useState(
-    () => context?.store?.userGlobals?.get?.()?.theme ?? "light"
+    () => context?.store?.userGlobals?.get?.()?.theme ?? "light",
   );
 
   useEffect(() => {
@@ -80,6 +81,20 @@ const ThemedDocsContainer = ({ children, context }) => {
     </DocsContainer>
   );
 };
+
+/**
+ * Descrição do topo das Docs: só o texto do JSDoc. As tags (`@param`,
+ * `@example`…) já aparecem na tabela de props e nas histórias.
+ */
+const describeComponent = (component) =>
+  (component?.__docgenInfo?.description ?? "")
+    .split(/^\s*@\w/m)[0]
+    .replace(/\{@link (\S+?)(?:\s*\|\s*([^}]+?))?\s*\}/g, (_, url, text) =>
+      url.startsWith("http")
+        ? `[${text ?? url}](${url})`
+        : `\`${text ?? url}\``,
+    )
+    .trim();
 
 const preview = {
   globalTypes: {
@@ -118,6 +133,8 @@ const preview = {
     actions: { argTypesRegex: "^on[A-Z].*" },
     docs: {
       container: ThemedDocsContainer,
+      extractComponentDescription: describeComponent,
+      source: { language: "tsx", transform: showCode },
     },
   },
   decorators: [

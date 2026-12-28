@@ -224,7 +224,7 @@ const SwatchShowcase = () => (
 );
 
 export const SwatchSizes: Story = {
-  decorators: [() => <SwatchShowcase />],
+  render: () => <SwatchShowcase />,
   parameters: {
     docs: {
       description: {

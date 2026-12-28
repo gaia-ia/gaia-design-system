@@ -1,19 +1,17 @@
+import { CheckIcon, ChevronsUpDownIcon, XIcon } from "lucide-react";
+import { useId, useState } from "react";
+
+import { Badge } from "../../general/Badge";
 import {
-  Badge,
-  Body,
   Command,
   CommandEmpty,
   CommandGroup,
   CommandInput,
   CommandItem,
   CommandList,
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@gaia-dev/ui";
-import { CheckIcon, ChevronsUpDownIcon, XIcon } from "lucide-react";
-import { useId, useState } from "react";
-
+} from "../../general/Command";
+import { Popover, PopoverContent, PopoverTrigger } from "../../general/Popover";
+import { Body } from "../../typography/Body";
 import styles from "./styles.module.css";
 import { MulticheckProps } from "./types";
 
@@ -190,7 +188,13 @@ const Multicheck: React.FC<MulticheckProps> = ({
   return (
     <div className={styles.wrapper}>
       {label && (
-        <Body id={labelId} htmlFor={triggerId} as="label" variant="label">
+        <Body
+          id={labelId}
+          htmlFor={triggerId}
+          as="label"
+          variant="label"
+          className={styles.label}
+        >
           {label}
         </Body>
       )}
@@ -206,6 +210,7 @@ const Multicheck: React.FC<MulticheckProps> = ({
             aria-controls={contentId}
             aria-labelledby={label ? `${labelId} ${summaryId}` : summaryId}
             onKeyDown={handleTriggerKeyDown}
+            data-slot="multicheck-trigger"
             className={styles.trigger}
           >
             <span id={summaryId} className={styles.srOnly}>

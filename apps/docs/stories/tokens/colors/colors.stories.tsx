@@ -7,93 +7,108 @@ type SemanticGroup = {
   description: string;
   tokens: SemanticToken[];
 };
-type Scale = { title: string; prefix: string; note?: string };
 
-const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
-
-// Tokens por papel: é com eles que os componentes e os apps devem trabalhar.
+// Tokens por papel, no padrão do shadcn/ui. Todo fundo tem um `-foreground`.
 const semanticGroups: SemanticGroup[] = [
   {
-    title: "Ação",
-    description:
-      "O laranja de ação. Sai da escala Primary (600 no claro, 400 no escuro) e passa no AA com texto branco.",
+    title: "Base",
+    description: "Fundo da página e superfícies.",
     tokens: [
-      {
-        name: "--color-primary-fill",
-        use: "Botão principal, item ativo, foco, marcado e ligado",
-      },
-      { name: "--color-primary-fill-hover", use: "Hover do botão principal" },
-      {
-        name: "--color-on-primary",
-        use: "Texto e ícones sobre o laranja de ação",
-      },
+      { name: "--background", use: "Fundo da página" },
+      { name: "--card", use: "Cards e painéis" },
+      { name: "--popover", use: "Menus, popovers, selects e diálogos" },
+      { name: "--muted", use: "Fundos discretos" },
     ],
   },
   {
-    title: "Superfícies",
-    description: "Camadas da interface, do fundo da página aos painéis.",
+    title: "Primária",
+    description: "Ação principal (bronze): botão, item ativo, marcado.",
     tokens: [
-      { name: "--color-surface-canvas", use: "Fundo da página" },
-      {
-        name: "--color-surface-raised",
-        use: "Cards, popovers e botões outline",
-      },
-      { name: "--color-surface-muted", use: "Painéis, como a sidebar" },
+      { name: "--primary", use: "Botão principal, marcado, ligado" },
+      { name: "--primary-hover", use: "Hover do botão principal" },
+      { name: "--primary-foreground", use: "Texto sobre a primária" },
+      { name: "--primary-soft", use: "Seleção e destaque leve" },
+      { name: "--primary-soft-foreground", use: "Texto sobre o suave" },
     ],
   },
   {
-    title: "Bordas",
-    description: "Divisórias e o contorno dos campos.",
+    title: "Neutros de ação",
+    description: "Botão secundário, controles e hover de listas.",
     tokens: [
-      { name: "--color-border-subtle", use: "Divisórias, tabelas e cards" },
-      { name: "--color-border-field", use: "Borda dos campos em repouso" },
-      { name: "--color-border-field-hover", use: "Borda dos campos no hover" },
+      { name: "--secondary", use: "Botão secundário, trilhos, chips" },
+      { name: "--secondary-hover", use: "Hover do secundário" },
+      { name: "--secondary-foreground", use: "Texto sobre o secundário" },
+      { name: "--accent", use: "Hover de item de menu e de linha" },
+      { name: "--accent-foreground", use: "Texto sobre o accent" },
     ],
   },
   {
-    title: "Controles",
-    description: "Elementos neutros que o usuário aciona.",
+    title: "Bordas e foco",
+    description: "Divisórias, contorno dos campos (3:1) e anel de foco.",
     tokens: [
-      {
-        name: "--color-control",
-        use: "Trilhos, botão secondary, badge default",
-      },
-      { name: "--color-control-hover", use: "Hover dos controles neutros" },
-      {
-        name: "--color-control-active",
-        use: "Aba ativa do seletor segmentado",
-      },
-      { name: "--color-row-hover", use: "Hover da linha de tabela" },
+      { name: "--border", use: "Divisórias, cards, tabelas" },
+      { name: "--input", use: "Borda dos campos" },
+      { name: "--input-hover", use: "Borda dos campos no hover" },
+      { name: "--ring", use: "Anel de foco" },
     ],
   },
   {
     title: "Destrutivo",
-    description: "Ações que apagam ou desfazem, no estilo suave.",
+    description: "Ações que apagam ou desfazem, e erros.",
     tokens: [
-      {
-        name: "--color-danger-soft",
-        use: "Fundo do botão e do badge destrutivos",
-      },
-      { name: "--color-danger-soft-hover", use: "Hover do botão destrutivo" },
-      { name: "--color-danger-soft-text", use: "Texto destrutivo" },
-      { name: "--color-danger-soft-border", use: "Borda destrutiva" },
+      { name: "--destructive", use: "Botão destrutivo, erro em campo" },
+      { name: "--destructive-foreground", use: "Texto sobre o destrutivo" },
+      { name: "--destructive-soft", use: "Fundo de alerta de erro" },
+      { name: "--destructive-soft-foreground", use: "Texto do alerta" },
+    ],
+  },
+  {
+    title: "Sidebar",
+    description: "A navegação lateral tem tokens próprios.",
+    tokens: [
+      { name: "--sidebar", use: "Fundo" },
+      { name: "--sidebar-foreground", use: "Texto" },
+      { name: "--sidebar-primary", use: "Item ativo" },
+      { name: "--sidebar-accent", use: "Hover de item" },
+      { name: "--sidebar-border", use: "Borda" },
     ],
   },
 ];
 
-// Escalas de base: matéria-prima dos tokens acima.
-const scales: Scale[] = [
+// Hierarquia de texto, do mais forte ao mais fraco.
+const textScale: (SemanticToken & { style: React.CSSProperties })[] = [
   {
-    title: "Primary",
-    prefix: "--color-primary",
-    note: "500 é a cor da marca; 600 é o laranja de ação.",
+    name: "--foreground-strong",
+    use: "Títulos, item ativo, número em destaque",
+    style: { fontSize: "var(--text-xl)", fontWeight: 600 },
   },
-  { title: "Accent", prefix: "--color-accent" },
-  { title: "Background", prefix: "--color-background" },
-  { title: "Text", prefix: "--color-text" },
+  {
+    name: "--foreground",
+    use: "Texto corrido, valor de campo, botão",
+    style: { fontSize: "var(--text-base)" },
+  },
+  {
+    name: "--foreground-soft",
+    use: "Descrição e subtítulo, abaixo de um título",
+    style: { fontSize: "var(--text-sm)" },
+  },
+  {
+    name: "--muted-foreground",
+    use: "Legenda, dica, placeholder, cabeçalho de tabela",
+    style: { fontSize: "var(--text-xs)" },
+  },
+  {
+    name: "--foreground-subtle",
+    use: "Só ícone decorativo e separador, não texto",
+    style: { fontSize: "var(--text-xs)" },
+  },
 ];
 
-const alerts = ["success", "warning", "error", "info"];
+const statuses = ["success", "warning", "info", "destructive"];
+const charts = [1, 2, 3, 4, 5];
+const radii = ["xs", "sm", "md", "lg", "xl", "2xl", "full"];
+const shadows = ["xs", "sm", "md", "lg", "xl"];
+const sizes = ["xs", "sm", "base", "lg", "xl", "2xl", "3xl", "4xl", "5xl"];
 
 // ---------- utilidades ----------
 
@@ -106,14 +121,17 @@ const toHex = (rgb: string) => {
     .join("")}`;
 };
 
-const isLight = (hex: string) => {
-  if (!hex) return true;
-  const [r, g, b] = [1, 3, 5].map(
-    (i) => parseInt(hex.slice(i, i + 2), 16) / 255,
-  );
-  const lin = (c: number) =>
-    c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b) > 0.25;
+/** Contraste WCAG entre duas cores `rgb()`. */
+const contrast = (a: string, b: string) => {
+  const luminance = (rgb: string) => {
+    const [r, g, b] = (rgb.match(/\d+(\.\d+)?/g) ?? []).map((part) => {
+      const v = Number(part) / 255;
+      return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const [dark, light] = [luminance(a), luminance(b)].sort((x, y) => x - y);
+  return (light + 0.05) / (dark + 0.05);
 };
 
 /**
@@ -150,10 +168,11 @@ const s = {
     maxWidth: 1080,
     margin: "0 auto",
     padding: "40px 32px 64px",
-    color: "var(--color-text-900)",
-    fontFamily: "var(--font-body)",
+    color: "var(--foreground)",
+    fontFamily: "var(--font-sans)",
   } as React.CSSProperties,
   h1: {
+    color: "var(--foreground-strong)",
     fontFamily: "var(--font-heading)",
     fontSize: 32,
     fontWeight: 600,
@@ -164,10 +183,11 @@ const s = {
     margin: "8px 0 0",
     fontSize: 15,
     lineHeight: 1.6,
-    color: "var(--color-text-600)",
+    color: "var(--foreground-soft)",
     maxWidth: 680,
   },
   h2: {
+    color: "var(--foreground-strong)",
     fontFamily: "var(--font-heading)",
     fontSize: 20,
     fontWeight: 600,
@@ -175,6 +195,7 @@ const s = {
     margin: "48px 0 4px",
   } as React.CSSProperties,
   h3: {
+    color: "var(--foreground-strong)",
     fontFamily: "var(--font-heading)",
     fontSize: 15,
     fontWeight: 600,
@@ -183,17 +204,29 @@ const s = {
   muted: {
     fontSize: 13,
     lineHeight: 1.5,
-    color: "var(--color-text-600)",
+    color: "var(--muted-foreground)",
     margin: "2px 0 0",
   },
   card: {
-    border: "1px solid var(--color-border-subtle)",
-    borderRadius: 12,
-    background: "var(--color-surface-raised)",
+    border: "1px solid var(--border)",
+    borderRadius: "var(--radius-xl)",
+    background: "var(--card)",
     overflow: "hidden",
   } as React.CSSProperties,
   mono: { fontFamily: "var(--font-mono)", fontSize: 12 },
+  label: {
+    fontFamily: "var(--font-mono)",
+    fontSize: 11,
+    color: "var(--muted-foreground)",
+  },
 };
+
+const grid = (min: number): React.CSSProperties => ({
+  display: "grid",
+  gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${min}px), 1fr))`,
+  gap: 16,
+  marginTop: 16,
+});
 
 // ---------- peças ----------
 
@@ -214,14 +247,12 @@ const Swatch = ({ cssVar, size = 40 }: { cssVar: string; size?: number }) => {
         style={{
           width: size,
           height: size,
-          borderRadius: 10,
+          borderRadius: "var(--radius-lg)",
           background: `var(${cssVar})`,
-          boxShadow: "inset 0 0 0 1px rgb(0 0 0 / 0.08)",
+          boxShadow: "inset 0 0 0 1px var(--border)",
         }}
       />
-      <span style={{ ...s.mono, fontSize: 11, color: "var(--color-text-600)" }}>
-        {hex}
-      </span>
+      <span style={s.label}>{hex}</span>
     </div>
   );
 };
@@ -242,7 +273,7 @@ const SemanticRow = ({
         alignItems: "center",
         gap: 16,
         padding: "12px 20px",
-        borderBottom: last ? "none" : "1px solid var(--color-border-subtle)",
+        borderBottom: last ? "none" : "1px solid var(--border)",
       }}
     >
       <Swatch cssVar={token.name} />
@@ -260,16 +291,16 @@ const SemanticRow = ({
             padding: "2px 6px",
             margin: "0 0 4px -6px",
             border: "none",
-            borderRadius: 4,
+            borderRadius: "var(--radius-sm)",
             background: "transparent",
-            color: "var(--color-text-900)",
+            color: "var(--foreground)",
             fontWeight: 500,
             cursor: "pointer",
           }}
         >
           {copied ? "copiado ✓" : token.name}
         </button>
-        <div style={{ fontSize: 13, color: "var(--color-text-600)" }}>
+        <div style={{ fontSize: 13, color: "var(--muted-foreground)" }}>
           {token.use}
         </div>
       </div>
@@ -280,10 +311,7 @@ const SemanticRow = ({
 const SemanticCard = ({ group }: { group: SemanticGroup }) => (
   <section style={s.card}>
     <header
-      style={{
-        padding: "16px 20px",
-        borderBottom: "1px solid var(--color-border-subtle)",
-      }}
+      style={{ padding: "16px 20px", borderBottom: "1px solid var(--border)" }}
     >
       <h3 style={s.h3}>{group.title}</h3>
       <p style={s.muted}>{group.description}</p>
@@ -298,106 +326,78 @@ const SemanticCard = ({ group }: { group: SemanticGroup }) => (
   </section>
 );
 
-/** Um degrau da escala: bloco colorido com o número e o hex. */
-const ScaleTile = ({ cssVar, step }: { cssVar: string; step: number }) => {
-  const { ref, hex } = useResolvedHex();
-  const ink = isLight(hex) ? "#1a1a1a" : "#ffffff";
-  // Em painel estreito (ex.: "Lado a lado") o hex não cabe; fica no tooltip.
-  const [wide, setWide] = React.useState(true);
+/** Um degrau da hierarquia de texto, com o contraste medido sobre o card. */
+const TextRow = ({
+  token,
+  last,
+}: {
+  token: (typeof textScale)[number];
+  last: boolean;
+}) => {
+  const ref = React.useRef<HTMLParagraphElement>(null);
+  const [ratio, setRatio] = React.useState("");
 
+  // Relê a cada render, depois que o tema novo foi aplicado.
   React.useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new ResizeObserver(([entry]) =>
-      setWide(entry.contentRect.width >= 46),
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [ref]);
+    const id = requestAnimationFrame(() => {
+      const card = ref.current?.closest("section");
+      if (ref.current && card) {
+        const value = contrast(
+          getComputedStyle(ref.current).color,
+          getComputedStyle(card).backgroundColor,
+        );
+        setRatio(`${value.toFixed(1).replace(".", ",")}:1`);
+      }
+    });
+    return () => cancelAnimationFrame(id);
+  });
 
   return (
     <div
-      ref={ref}
-      title={`${cssVar} · ${hex}`}
-      onClick={() => copy(`var(${cssVar})`)}
       style={{
-        flex: "1 1 0",
-        minWidth: 0,
-        height: 80,
-        padding: "10px 8px 8px",
         display: "flex",
-        flexDirection: "column",
+        flexWrap: "wrap",
+        alignItems: "center",
         justifyContent: "space-between",
-        overflow: "hidden",
-        whiteSpace: "nowrap",
-        background: `var(${cssVar})`,
-        color: ink,
-        cursor: "copy",
+        gap: "4px 24px",
+        padding: "14px 20px",
+        borderBottom: last ? "none" : "1px solid var(--border)",
       }}
     >
-      <span style={{ fontSize: 12, fontWeight: 600 }}>{step}</span>
-      {wide && (
-        <span style={{ ...s.mono, fontSize: 10, opacity: 0.85 }}>{hex}</span>
-      )}
+      <p ref={ref} style={{ ...token.style, color: `var(${token.name})` }}>
+        {token.use}
+      </p>
+      <span style={s.label}>
+        {token.name} · {ratio}
+      </span>
     </div>
   );
 };
 
-const ScaleStrip = ({ scale }: { scale: Scale }) => (
-  <section style={{ marginTop: 24 }}>
-    <div style={{ display: "flex", alignItems: "baseline", gap: 12 }}>
-      <h3 style={s.h3}>{scale.title}</h3>
-      <span style={{ ...s.mono, color: "var(--color-text-500)" }}>
-        {scale.prefix}-*
-      </span>
+/** Par fundo + texto: mostra como o texto fica sobre a cor. */
+const Pair = ({ bg, fg, label }: { bg: string; fg: string; label: string }) => (
+  <div
+    style={{
+      padding: "14px 16px",
+      borderRadius: "var(--radius-lg)",
+      background: `var(${bg})`,
+      color: `var(${fg})`,
+      boxShadow: "inset 0 0 0 1px var(--border)",
+    }}
+  >
+    <div style={{ fontSize: 14, fontWeight: 600 }}>{label}</div>
+    <div style={{ ...s.mono, fontSize: 11, marginTop: 4 }}>
+      {bg}
+      <br />
+      {fg}
     </div>
-    {scale.note && <p style={s.muted}>{scale.note}</p>}
-    <div
-      style={{
-        display: "flex",
-        marginTop: 10,
-        borderRadius: 10,
-        overflow: "hidden",
-        border: "1px solid var(--color-border-subtle)",
-      }}
-    >
-      {STEPS.map((step) => (
-        <ScaleTile key={step} cssVar={`${scale.prefix}-${step}`} step={step} />
-      ))}
-    </div>
-  </section>
+  </div>
 );
 
-const AlertCard = ({ name }: { name: string }) => (
-  <section style={{ ...s.card, padding: "14px 16px" }}>
-    <h3 style={{ ...s.h3, fontSize: 14, textTransform: "capitalize" }}>
-      {name}
-    </h3>
-    <div style={{ display: "flex", gap: 16, marginTop: 10 }}>
-      {[50, 500, 950].map((step) => (
-        <div
-          key={step}
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            gap: 2,
-          }}
-        >
-          <Swatch cssVar={`--color-alert-${name}-${step}`} />
-          <span style={{ fontSize: 11, color: "var(--color-text-500)" }}>
-            {step}
-          </span>
-        </div>
-      ))}
-    </div>
-  </section>
-);
-
-// ---------- página ----------
+// ---------- páginas ----------
 
 const meta: Meta = {
-  title: "Tokens/Cores",
+  title: "Tokens",
   parameters: {
     layout: "fullscreen",
     // Página de referência: sem painel de Controls/Actions.
@@ -413,58 +413,148 @@ export const Cores = () => (
   <div style={s.page}>
     <h1 style={s.h1}>Cores</h1>
     <p style={s.lead}>
-      Use os <strong>tokens por papel</strong> nos componentes e nos apps: eles
-      já trazem o valor certo para cada tema. As <strong>escalas</strong> são a
-      matéria-prima desses tokens. As cores seguem o tema escolhido na barra
-      (use <strong>Lado a lado</strong> para comparar). Clique num nome ou num
-      degrau para copiar o <code style={s.mono}>var()</code>.
+      Tokens no padrão do <strong>shadcn/ui</strong>: cada cor tem um papel e
+      todo fundo tem um <code style={s.mono}>-foreground</code> para o texto. Os
+      valores ficam em <code style={s.mono}>@gaia-dev/theme/index.css</code>; os
+      componentes só leem os tokens, então mudar o visual é mudar esse arquivo.
+      As cores seguem o tema da barra (use <strong>Lado a lado</strong> para
+      comparar). Clique num nome para copiar o <code style={s.mono}>var()</code>
+      .
     </p>
 
+    <h2 style={s.h2}>Texto</h2>
+    <p style={s.muted}>
+      Do mais forte ao mais fraco. O número é o contraste sobre o card: texto
+      para ler precisa de 4,5:1.
+    </p>
+    <section style={{ ...s.card, marginTop: 16 }}>
+      {textScale.map((token, i) => (
+        <TextRow
+          key={token.name}
+          token={token}
+          last={i === textScale.length - 1}
+        />
+      ))}
+    </section>
+
     <h2 style={s.h2}>Tokens por papel</h2>
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 320px), 1fr))",
-        gap: 16,
-        marginTop: 16,
-      }}
-    >
+    <div style={grid(320)}>
       {semanticGroups.map((group) => (
         <SemanticCard key={group.title} group={group} />
       ))}
     </div>
 
-    <h2 style={s.h2}>Escalas</h2>
+    <h2 style={s.h2}>Status</h2>
     <p style={s.muted}>
-      Onze degraus por cor. No escuro a escala se inverte: o 50 é o mais escuro
-      e o 950 o mais claro.
+      Forte (texto, ícone, preenchimento) e suave (fundo de alerta e badge).
     </p>
-    {scales.map((scale) => (
-      <ScaleStrip key={scale.title} scale={scale} />
-    ))}
-
-    <h2 style={s.h2}>Alertas</h2>
-    <p style={s.muted}>
-      Fundo (50), cor (500) e contraste (950) de cada estado.
-    </p>
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 200px), 1fr))",
-        gap: 16,
-        marginTop: 16,
-      }}
-    >
-      {alerts.map((name) => (
-        <AlertCard key={name} name={name} />
+    <div style={grid(220)}>
+      {statuses.map((name) => (
+        <div
+          key={name}
+          style={{ display: "flex", flexDirection: "column", gap: 8 }}
+        >
+          <Pair bg={`--${name}`} fg={`--${name}-foreground`} label={name} />
+          <Pair
+            bg={`--${name}-soft`}
+            fg={`--${name}-soft-foreground`}
+            label={`${name} soft`}
+          />
+        </div>
       ))}
     </div>
 
-    <h2 style={s.h2}>Fixas</h2>
-    <p style={s.muted}>Não mudam com o tema.</p>
+    <h2 style={s.h2}>Gráficos</h2>
+    <p style={s.muted}>Ordem padrão das séries nos gráficos.</p>
     <div style={{ display: "flex", gap: 16, marginTop: 12 }}>
-      <Swatch cssVar="--color-fixed-white" />
-      <Swatch cssVar="--color-fixed-black" />
+      {charts.map((n) => (
+        <div key={n} style={{ textAlign: "center" }}>
+          <Swatch cssVar={`--chart-${n}`} size={48} />
+          <span style={s.label}>--chart-{n}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+);
+
+export const Fundamentos = () => (
+  <div style={s.page}>
+    <h1 style={s.h1}>Fundamentos</h1>
+    <p style={s.lead}>
+      Raio, sombra e tipografia. Os raios derivam de{" "}
+      <code style={s.mono}>--radius</code>: mude só ele para deixar tudo mais
+      reto ou mais arredondado.
+    </p>
+
+    <h2 style={s.h2}>Raio</h2>
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 20, marginTop: 16 }}>
+      {radii.map((r) => (
+        <div key={r} style={{ textAlign: "center" }}>
+          <div
+            style={{
+              width: 72,
+              height: 72,
+              background: "var(--primary-soft)",
+              border: "1px solid var(--primary)",
+              borderRadius: `var(--radius-${r})`,
+            }}
+          />
+          <span style={s.label}>--radius-{r}</span>
+        </div>
+      ))}
+    </div>
+
+    <h2 style={s.h2}>Sombra</h2>
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 24, marginTop: 16 }}>
+      {shadows.map((sh) => (
+        <div key={sh} style={{ textAlign: "center" }}>
+          <div
+            style={{
+              width: 120,
+              height: 72,
+              background: "var(--card)",
+              borderRadius: "var(--radius-lg)",
+              boxShadow: `var(--shadow-${sh})`,
+            }}
+          />
+          <span style={s.label}>--shadow-{sh}</span>
+        </div>
+      ))}
+    </div>
+
+    <h2 style={s.h2}>Tipografia</h2>
+    <p style={s.muted}>
+      <code style={s.mono}>--font-sans</code> no corpo,{" "}
+      <code style={s.mono}>--font-heading</code> nos títulos e{" "}
+      <code style={s.mono}>--font-mono</code> em código.
+    </p>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: 8,
+        marginTop: 16,
+      }}
+    >
+      {sizes.map((size) => (
+        <div
+          key={size}
+          style={{ display: "flex", alignItems: "baseline", gap: 16 }}
+        >
+          <span style={{ ...s.label, width: 96, flexShrink: 0 }}>
+            --text-{size}
+          </span>
+          <span
+            style={{
+              fontSize: `var(--text-${size})`,
+              fontFamily: "var(--font-heading)",
+              lineHeight: "var(--leading-tight)",
+            }}
+          >
+            Exemplo de título
+          </span>
+        </div>
+      ))}
     </div>
   </div>
 );

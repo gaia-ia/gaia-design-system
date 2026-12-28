@@ -6,35 +6,42 @@
 }
 
 .label {
-  color: var(--color-text-900);
+  color: var(--foreground);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-tight);
 }
 
 .required {
   margin-left: 4px;
+  color: var(--destructive);
 }
 
 .input_container_wrapper {
   display: flex;
   flex-direction: column;
+  gap: 4px;
   width: 100%;
 }
 
 .error {
-  /* danger-soft-text: 6,6:1 no claro e 8,4:1 no escuro (error-500 ficava em 4,2:1). */
-  color: var(--color-danger-soft-text);
-  margin-bottom: 8px;
+  margin-bottom: 4px;
+  color: var(--destructive);
+}
+
+.hint {
+  color: var(--muted-foreground);
 }
 
 .input_container {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
   width: 100%;
 }
 
 .option input {
   /* Visualmente oculto, mas focável (Tab e setas) e exposto à tecnologia
-     assistiva: `display: none` tirava os radios do teclado. */
+     assistiva. */
   position: absolute;
   width: 1px;
   height: 1px;
@@ -51,26 +58,52 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: 0.75rem;
-  font-weight: 500;
+  gap: 8px;
+  color: var(--foreground);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-tight);
+  cursor: pointer;
 }
 
-.option label:before {
-  content: '';
+/* Círculo no padrão shadcn: borda --input e ponto --primary quando marcado. */
+.option label::before {
+  content: "";
   display: inline-block;
+  flex-shrink: 0;
   width: 16px;
   height: 16px;
-  border-radius: 50%;
-  border: 1px solid var(--color-text-500);
+  border: 1px solid var(--input);
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--duration-fast) var(--ease-out);
 }
 
-.option label:has(input:checked):before {
-  background-color: var(--color-primary-fill);
-  border: 1px solid var(--color-primary-fill);
+.option label:hover::before {
+  border-color: var(--input-hover);
 }
 
-.option label:has(input:focus-visible):before {
-  outline: 2px solid var(--color-primary-fill);
-  outline-offset: 2px;
+.option label:has(input:checked)::before {
+  border-color: var(--primary);
+  background: radial-gradient(
+    circle,
+    var(--primary) 0 3.5px,
+    transparent 4px
+  );
+}
+
+.option label:has(input:focus-visible)::before {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
+}
+
+.container[aria-invalid="true"] .option label::before,
+.option label:has(input[aria-invalid="true"])::before {
+  border-color: var(--destructive);
+}
+
+.option label:has(input:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
 }

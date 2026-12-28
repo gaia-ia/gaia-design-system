@@ -121,8 +121,8 @@ export function TableFooter({ className, ...props }: TFootProps) {
  * Should be used inside `TableHeader`, `TableBody`, or `TableFooter`. To mark a
  * row as selected, pass `data-state="selected"` (visual only) or
  * `aria-selected` (also exposed to assistive tech, for tables with
- * `role="grid"`); both get the selected style: a tinted background and a 3px
- * bar in the action orange on the first cell.
+ * `role="grid"`); both get the selected style: a `--muted` background and a
+ * 3px `--primary` bar on the first cell.
  *
  * @component
  * @param {TRProps} props - Props for the `<tr>` element.

@@ -4,25 +4,24 @@
   justify-content: center;
   width: fit-content;
   flex-shrink: 0;
-
-  /* Etiqueta compacta: raio próximo ao dos controles (8px). */
-  border-radius: 6px;
-  border: 1px solid transparent;
-
-  padding: 0.125rem 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  white-space: nowrap;
-
   gap: 0.25rem;
   overflow: hidden;
 
-  transition:
-    color 0.15s ease,
-    box-shadow 0.15s ease,
-    background-color 0.15s ease;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-normal);
+  white-space: nowrap;
+  text-decoration: none;
 
   outline: none;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
 }
 
 .badge > svg {
@@ -32,63 +31,48 @@
 }
 
 .badge:focus-visible {
-  border-color: var(--color-primary-fill);
-  outline: 2px solid var(--color-primary-fill);
-  outline-offset: 2px;
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
 }
 
 .badge[aria-invalid="true"] {
-  border-color: var(--color-alert-error-500);
-  box-shadow: 0 0 0 3px
-    color-mix(in srgb, var(--color-alert-error-500) 25%, transparent);
+  border-color: var(--destructive);
 }
 
-/*
- * Variantes nos tokens do tema; cada uma vale nos dois modos sem
- * `prefers-color-scheme` (que ignorava o tema escolhido no app).
- */
+/* -------------------- Variantes do shadcn -------------------- */
 
-/* Neutro (10,6:1 no claro, 9,4:1 no escuro). */
 .badge[data-variant="default"] {
-  background: var(--color-control);
-  color: var(--color-text-800);
+  background: var(--primary);
+  color: var(--primary-foreground);
 }
 a.badge[data-variant="default"]:hover {
-  background: var(--color-control-hover);
+  background: var(--primary-hover);
 }
 
-/* Tom da marca: texto primary-700 sobre primary-50 (5,0:1 / 9,9:1). */
 .badge[data-variant="secondary"] {
-  background: var(--color-primary-50);
-  color: var(--color-primary-700);
+  background: var(--secondary);
+  color: var(--secondary-foreground);
 }
 a.badge[data-variant="secondary"]:hover {
-  background: var(--color-primary-100);
+  background: var(--secondary-hover);
 }
 
-/* Destrutivo suave, como o botão (5,8:1 / 7,5:1). Antes era vermelho sólido
-   com texto branco a 4,2:1. */
 .badge[data-variant="destructive"] {
-  border-color: var(--color-danger-soft-border);
-  background: var(--color-danger-soft);
-  color: var(--color-danger-soft-text);
+  background: var(--destructive);
+  color: var(--destructive-foreground);
 }
 a.badge[data-variant="destructive"]:hover {
-  background: var(--color-danger-soft-hover);
-}
-.badge[data-variant="destructive"]:focus-visible {
-  border-color: var(--color-alert-error-500);
-  box-shadow: 0 0 0 3px
-    color-mix(in srgb, var(--color-alert-error-500) 25%, transparent);
+  background: var(--destructive-hover);
 }
 
 .badge[data-variant="outline"] {
+  border-color: var(--border);
   background: transparent;
-  border-color: var(--color-border-field);
-  color: var(--color-text-800);
+  color: var(--foreground);
 }
 a.badge[data-variant="outline"]:hover {
-  background: var(--color-row-hover);
+  background: var(--accent);
+  color: var(--accent-foreground);
 }
 
 .badge[data-variant="ghost"] {
@@ -96,17 +80,32 @@ a.badge[data-variant="outline"]:hover {
   color: inherit;
 }
 a.badge[data-variant="ghost"]:hover {
-  background: var(--color-control);
-  color: var(--color-text-900);
+  background: var(--accent);
+  color: var(--accent-foreground);
 }
 
-/* Antes era `background-300` como cor de texto (1,2:1, quase invisível). */
 .badge[data-variant="link"] {
   background: transparent;
-  color: var(--color-primary-700);
-  text-decoration: none;
+  color: var(--primary);
   text-underline-offset: 4px;
 }
 a.badge[data-variant="link"]:hover {
   text-decoration: underline;
+}
+
+/* -------------------- Status (versão suave) -------------------- */
+
+.badge[data-variant="success"] {
+  background: var(--success-soft);
+  color: var(--success-soft-foreground);
+}
+
+.badge[data-variant="warning"] {
+  background: var(--warning-soft);
+  color: var(--warning-soft-foreground);
+}
+
+.badge[data-variant="info"] {
+  background: var(--info-soft);
+  color: var(--info-soft-foreground);
 }

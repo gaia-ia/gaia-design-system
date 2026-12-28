@@ -74,6 +74,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           <div className={styles.input_container} data-input-container>
             <input
               ref={ref}
+              data-slot="input"
               id={id}
               required={required}
               aria-invalid={ariaInvalid ?? (error ? true : undefined)}

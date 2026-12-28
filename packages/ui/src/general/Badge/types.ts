@@ -1,10 +1,13 @@
-type BadgeVariant =
+export type BadgeVariant =
   | "default"
   | "secondary"
   | "destructive"
   | "outline"
   | "ghost"
-  | "link";
+  | "link"
+  | "success"
+  | "warning"
+  | "info";
 
 export interface BadgeProps extends React.ComponentProps<"span"> {
   variant?: BadgeVariant;

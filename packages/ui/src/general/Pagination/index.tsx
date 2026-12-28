@@ -2,13 +2,16 @@ import { ChevronLeftIcon, ChevronRightIcon, Ellipsis } from "lucide-react";
 import * as React from "react";
 
 import { Button } from "../../buttons/Button";
+import type { ButtonProps } from "../../buttons/Button/types";
 import clsx from "../../utils/clsx";
 import styles from "./styles.module.css";
+import type { PaginationAllProps, PaginationLinkProps } from "./types";
 
 /**
  * The root container for the pagination component.
  *
- * Adds `aria-label="pagination"` for accessibility and applies layout styles.
+ * Adds `aria-label="Paginação"` (override with your own `aria-label`) and
+ * applies layout styles.
  *
  * @component
  * @param {React.ComponentProps<"nav">} props - Native `nav` element props.
@@ -28,7 +31,7 @@ export function Pagination({
   return (
     <nav
       role="navigation"
-      aria-label="pagination"
+      aria-label="Paginação"
       data-slot="pagination"
       className={clsx(styles.pagination, className)}
       {...props}
@@ -69,54 +72,50 @@ export function PaginationItem(props: React.ComponentProps<"li">) {
   return <li data-slot="pagination-item" {...props} />;
 }
 
-type PaginationLinkProps = {
-  isActive?: boolean;
-  onClick?: () => void;
-  children?: React.ReactNode;
-} & React.ComponentProps<typeof Button>;
-
 /**
- * A button-like link for individual pages.
- *
- * Visually indicates the active page via the `isActive` prop.
+ * A button-like link for individual pages (shadcn: `outline` when active,
+ * `ghost` otherwise). Use `asChild` to render a real `<a href>`.
  *
  * @component
  * @param {PaginationLinkProps} props - Props for the pagination link.
  * @param {boolean} [props.isActive] - Highlights the button as the current page.
- * @param {() => void} [props.onClick] - Click handler to update the page.
- * @param {React.ReactNode} [props.children] - Typically the page number.
+ * @param {"default" | "xs" | "sm" | "lg" | "icon" | "icon-xs" | "icon-sm" | "icon-lg"} [props.size="icon"] - Button size.
+ * @param {boolean} [props.asChild=false] - Renders the child element (e.g. `<a>`).
  * @returns {JSX.Element}
  *
  * @example
  * <PaginationLink isActive onClick={() => setPage(3)}>3</PaginationLink>
+ *
+ * @example
+ * <PaginationLink asChild><a href="?page=2">2</a></PaginationLink>
  */
 export function PaginationLink({
   className,
   isActive,
-  children,
+  size = "icon",
   ...props
 }: PaginationLinkProps) {
   return (
     <Button
-      variant={isActive ? "secondary" : "ghost"}
+      variant={isActive ? "outline" : "ghost"}
+      size={size}
       data-slot="pagination-link"
       data-active={isActive}
       aria-current={isActive ? "page" : undefined}
       className={clsx(styles.paginationLink, className)}
       {...props}
-    >
-      {children}
-    </Button>
+    />
   );
 }
 
 /**
  * A button to navigate to the previous page.
  *
- * Automatically applies `aria-label` and left-chevron icon.
+ * Automatically applies `aria-label` ("Ir para a página anterior") and a
+ * left-chevron icon. Pass `children` to replace the icon (e.g. with `asChild`).
  *
  * @component
- * @param {React.ComponentProps<typeof Button>} props - Button props.
+ * @param {ButtonProps} props - Button props.
  * @returns {JSX.Element}
  *
  * @example
@@ -124,19 +123,19 @@ export function PaginationLink({
  */
 export function PaginationPrevious({
   className,
-  onClick,
+  children,
   ...props
-}: React.ComponentProps<typeof Button>) {
+}: ButtonProps) {
   return (
     <Button
-      aria-label="Go to previous page"
-      size="lg"
+      aria-label="Ir para a página anterior"
+      size="icon"
       variant="ghost"
-      onClick={onClick}
+      data-slot="pagination-previous"
       className={clsx(styles.prevNext, className)}
       {...props}
     >
-      <ChevronLeftIcon size={16} />
+      {children ?? <ChevronLeftIcon aria-hidden />}
     </Button>
   );
 }
@@ -144,30 +143,27 @@ export function PaginationPrevious({
 /**
  * A button to navigate to the next page.
  *
- * Automatically applies `aria-label` and right-chevron icon.
+ * Automatically applies `aria-label` ("Ir para a próxima página") and a
+ * right-chevron icon. Pass `children` to replace the icon (e.g. with `asChild`).
  *
  * @component
- * @param {React.ComponentProps<typeof Button>} props - Button props.
+ * @param {ButtonProps} props - Button props.
  * @returns {JSX.Element}
  *
  * @example
  * <PaginationNext onClick={() => setPage(page + 1)} />
  */
-export function PaginationNext({
-  className,
-  onClick,
-  ...props
-}: React.ComponentProps<typeof Button>) {
+export function PaginationNext({ className, children, ...props }: ButtonProps) {
   return (
     <Button
-      aria-label="Go to next page"
-      size="lg"
+      aria-label="Ir para a próxima página"
+      size="icon"
       variant="ghost"
-      onClick={onClick}
+      data-slot="pagination-next"
       className={clsx(styles.prevNext, className)}
       {...props}
     >
-      <ChevronRightIcon size={16} />
+      {children ?? <ChevronRightIcon aria-hidden />}
     </Button>
   );
 }
@@ -185,7 +181,7 @@ export function PaginationNext({
  * <PaginationEllipsis />
  */
 export function PaginationEllipsis({
-  className = "",
+  className,
   ...props
 }: React.ComponentProps<"span">) {
   return (
@@ -207,7 +203,7 @@ export function PaginationEllipsis({
  * Manages truncation logic and handles updating state via `setPage`.
  *
  * @component
- * @param {Object} props
+ * @param {PaginationAllProps} props
  * @param {number} props.page - The current active page (1-based).
  * @param {number} props.totalPages - Total number of pages to paginate.
  * @param {React.Dispatch<React.SetStateAction<number>>} props.setPage - State setter to update the current page.
@@ -224,11 +220,7 @@ export function PaginationAll({
   totalPages,
   setPage,
   ...props
-}: {
-  page: number;
-  totalPages: number;
-  setPage: React.Dispatch<React.SetStateAction<number>>;
-} & React.ComponentProps<"nav">) {
+}: PaginationAllProps) {
   // garante ao menos 1 página e um número inteiro
   const pages = Math.max(1, Math.floor(totalPages));
   let wasEllipsisInserted = false;

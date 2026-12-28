@@ -255,7 +255,8 @@ function CarouselItem({ className = "", ...props }: ComponentProps<"div">) {
  * @component
  * @param {ComponentProps<typeof Button>} props - Props passed to the underlying `Button` component.
  * @param {string} [props.className] - Optional additional class names.
- * @param {'icon' | 'small' | 'large' | ...} [props.size='icon'] - Button size (inherited from design system).
+ * @param {ButtonVariant} [props.variant='outline'] - Variante do `Button` (padrão `outline`, como no shadcn).
+ * @param {ButtonSize} [props.size='icon'] - Tamanho do `Button`.
  * @param {string} [props.aria-label='Slide anterior'] - Accessible name; override to localize.
  * @returns {JSX.Element} Previous button with left arrow icon.
  *
@@ -264,7 +265,7 @@ function CarouselItem({ className = "", ...props }: ComponentProps<"div">) {
  */
 function CarouselPrevious({
   className = "",
-
+  variant = "outline",
   size = "icon",
   ...props
 }: ComponentProps<typeof Button>) {
@@ -275,6 +276,7 @@ function CarouselPrevious({
   return (
     <Button
       data-slot="carousel-previous"
+      variant={variant}
       size={size}
       className={`${styles.navBtn} ${posClass} ${className}`}
       disabled={!canScrollPrev}
@@ -294,7 +296,8 @@ function CarouselPrevious({
  * @component
  * @param {ComponentProps<typeof Button>} props - Props passed to the underlying `Button` component.
  * @param {string} [props.className] - Optional additional class names.
- * @param {'icon' | 'small' | 'large' | ...} [props.size='icon'] - Button size (inherited from design system).
+ * @param {ButtonVariant} [props.variant='outline'] - Variante do `Button` (padrão `outline`, como no shadcn).
+ * @param {ButtonSize} [props.size='icon'] - Tamanho do `Button`.
  * @param {string} [props.aria-label='Próximo slide'] - Accessible name; override to localize.
  * @returns {JSX.Element} Next button with right arrow icon.
  *
@@ -304,6 +307,7 @@ function CarouselPrevious({
 
 function CarouselNext({
   className = "",
+  variant = "outline",
   size = "icon",
   ...props
 }: ComponentProps<typeof Button>) {
@@ -314,6 +318,7 @@ function CarouselNext({
   return (
     <Button
       data-slot="carousel-next"
+      variant={variant}
       size={size}
       className={`${styles.navBtn} ${posClass} ${className}`}
       disabled={!canScrollNext}

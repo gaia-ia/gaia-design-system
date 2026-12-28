@@ -6,5 +6,5 @@
   "linked": [],
   "access": "public",
   "updateInternalDependencies": "patch",
-  "ignore": ["@gaia-dev/docs"]
+  "ignore": ["@gaia-dev/docs", "@gaia-dev/site"]
 }

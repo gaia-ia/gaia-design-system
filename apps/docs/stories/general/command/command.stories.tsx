@@ -31,7 +31,16 @@ export default meta;
 
 export const Default = () => {
   return (
-    <div style={{ position: "relative", width: 350, height: 300 }}>
+    <div
+      style={{
+        width: 350,
+        height: 300,
+        border: "1px solid var(--border)",
+        borderRadius: "var(--radius-lg)",
+        boxShadow: "var(--shadow-md)",
+        overflow: "hidden",
+      }}
+    >
       <Command>
         <CommandInput placeholder="Buscar comando..." />
         <CommandList>
@@ -124,7 +133,16 @@ export const DialogVariant = () => {
 
 export const WithDisabledItems = () => {
   return (
-    <div style={{ position: "relative", width: 350, height: 250 }}>
+    <div
+      style={{
+        width: 350,
+        height: 250,
+        border: "1px solid var(--border)",
+        borderRadius: "var(--radius-lg)",
+        boxShadow: "var(--shadow-md)",
+        overflow: "hidden",
+      }}
+    >
       <Command>
         <CommandInput placeholder="Buscar comando..." />
         <CommandList>

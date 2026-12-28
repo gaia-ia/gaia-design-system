@@ -1,10 +1,25 @@
-import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { ChevronDownIcon } from "lucide-react";
+import { Accordion as AccordionPrimitive } from "radix-ui";
 import * as React from "react";
 
 import clsx from "../../utils/clsx";
 import styles from "./styles.module.css";
 
+/**
+ * Lista de seções que expandem e recolhem (Radix Accordion), no padrão shadcn.
+ *
+ * @component
+ * @param {React.ComponentProps<typeof AccordionPrimitive.Root>} props - Props do Radix `Accordion.Root` (`type`, `collapsible`, `value`…).
+ * @returns {React.ReactElement} O accordion.
+ *
+ * @example
+ * <Accordion type="single" collapsible>
+ *   <AccordionItem value="a">
+ *     <AccordionTrigger>Pergunta</AccordionTrigger>
+ *     <AccordionContent>Resposta</AccordionContent>
+ *   </AccordionItem>
+ * </Accordion>
+ */
 function Accordion({
   className,
   ...props
@@ -18,6 +33,15 @@ function Accordion({
   );
 }
 
+/**
+ * Uma seção do accordion.
+ *
+ * @component
+ * @param {React.ComponentProps<typeof AccordionPrimitive.Item>} props - Props do Radix `Accordion.Item` (`value` obrigatório).
+ * @returns {React.ReactElement} O item.
+ * @example
+ * <AccordionItem value="a">…</AccordionItem>
+ */
 function AccordionItem({
   className,
   ...props
@@ -31,6 +55,15 @@ function AccordionItem({
   );
 }
 
+/**
+ * Botão que abre e fecha a seção, com chevron.
+ *
+ * @component
+ * @param {React.ComponentProps<typeof AccordionPrimitive.Trigger>} props - Props do Radix `Accordion.Trigger`.
+ * @returns {React.ReactElement} O cabeçalho com o botão.
+ * @example
+ * <AccordionTrigger>Pergunta</AccordionTrigger>
+ */
 function AccordionTrigger({
   children,
   className,
@@ -44,12 +77,21 @@ function AccordionTrigger({
         {...props}
       >
         {children}
-        <ChevronDownIcon className={styles.chevron} />
+        <ChevronDownIcon className={styles.chevron} aria-hidden />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   );
 }
 
+/**
+ * Conteúdo da seção, animado ao abrir e fechar.
+ *
+ * @component
+ * @param {React.ComponentProps<typeof AccordionPrimitive.Content>} props - Props do Radix `Accordion.Content`.
+ * @returns {React.ReactElement} O conteúdo.
+ * @example
+ * <AccordionContent>Resposta</AccordionContent>
+ */
 function AccordionContent({
   children,
   className,

@@ -1,71 +1,34 @@
 import { Slot } from "radix-ui";
+import * as React from "react";
 
 import clsx from "../../utils/clsx";
 import styles from "./styles.module.css";
 import { BadgeProps } from "./types";
 
 /**
- * A flexible Badge component used to display status, labels, or small pieces of metadata.
- *
- * The component renders a `<span>` element by default, but can render its child
- * element instead using the `asChild` prop (via Radix UI's `Slot.Root`).
- *
- * Styling is controlled through the `variant` prop, which maps to CSS module styles
- * via the `data-variant` attribute.
+ * Etiqueta compacta para status, rótulos e metadados, no padrão shadcn.
+ * Renderiza `<span>`; com `asChild`, o filho (ex.: um link) vira a raiz.
  *
  * @component
- *
- * @param {BadgeProps} props - Props for the Badge component.
- * @param {"default" | "secondary" | "destructive" | "outline" | "ghost" | "link"} [props.variant="default"]
- * Determines the visual appearance of the badge.
- *
- * - `"default"`: Primary badge styling.
- * - `"secondary"`: Muted or alternative styling.
- * - `"destructive"`: Indicates dangerous or destructive actions (e.g., errors).
- * - `"outline"`: Transparent background with border styling.
- * - `"ghost"`: Minimal styling with subtle emphasis.
- * - `"link"`: Styled similarly to a link.
- *
- * @param {boolean} [props.asChild=false]
- * When `true`, the Badge will render its child element as the root component
- * instead of a `<span>`. This allows integration with other components
- * (e.g., links or buttons) while preserving badge styling.
- *
- * @param {string} [props.className]
- * Additional CSS class names to merge with the default badge styles.
- *
- * @returns {JSX.Element} A styled badge element.
+ * @param {BadgeProps} props - Props do Badge (aceita as de `<span>`).
+ * @param {"default" | "secondary" | "destructive" | "outline" | "ghost" | "link" | "success" | "warning" | "info"} [props.variant="default"]
+ * Estilo visual:
+ * - `default`: cor primária (`--primary`).
+ * - `secondary`: neutro (`--secondary`).
+ * - `destructive`: erro, preenchido (`--destructive`).
+ * - `outline`: só a borda (`--border`).
+ * - `ghost` / `link`: sem fundo.
+ * - `success` / `warning` / `info`: status em versão suave (`--*-soft`).
+ * @param {boolean} [props.asChild=false] - Renderiza o filho no lugar do `<span>` (Radix `Slot`).
+ * @param {string} [props.className] - Classes extras.
+ * @returns {React.ReactElement} O badge.
  *
  * @example
- * // Default badge
- * <Badge>New</Badge>
- *
- * @example
- * // Secondary badge
- * <Badge variant="secondary">Draft</Badge>
- *
- * @example
- * // Destructive badge
- * <Badge variant="destructive">Deleted</Badge>
- *
- * @example
- * // Outline badge with custom class
- * <Badge variant="outline" className="my-custom-class">
- *   Beta
- * </Badge>
- *
- * @example
- * // Rendering as a link using asChild
+ * <Badge>Novo</Badge>
+ * <Badge variant="success">Ativo</Badge>
  * <Badge asChild>
- *   <a href="/notifications">3 Notifications</a>
+ *   <a href="/notificacoes">3 notificações</a>
  * </Badge>
- *
- * @remarks
- * - All standard `<span>` HTML attributes are supported via `React.ComponentProps<"span">`.
- * - The component applies:
- *   - `data-slot="badge"`
- *   - `data-variant={variant}`
- *   These attributes can be used for styling or testing.
  */
 const Badge: React.FC<BadgeProps> = ({
   className,

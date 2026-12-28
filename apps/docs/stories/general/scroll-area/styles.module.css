@@ -9,7 +9,8 @@
   flex-direction: column;
   align-items: center;
   padding: 16px;
-  background-color: var(--color-background-100);
+  background-color: var(--background);
+  color: var(--foreground);
   width: 100%;
 }
 
@@ -32,11 +33,11 @@
 
 .tag {
   padding: 4px 12px;
-  border-radius: 9999px;
-  background-color: var(--color-background-300);
-  color: var(--color-text-900);
+  border-radius: var(--radius-full);
+  background-color: var(--muted);
+  color: var(--foreground);
   white-space: nowrap;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
 }
 
 .wideContent {
@@ -51,8 +52,8 @@
 .listItem {
   padding: 8px 12px;
   margin-bottom: 4px;
-  border-radius: 6px;
-  background-color: var(--color-background-300);
-  color: var(--color-text-900);
-  font-size: 0.875rem;
+  border-radius: var(--radius-md);
+  background-color: var(--muted);
+  color: var(--foreground);
+  font-size: var(--text-sm);
 }

@@ -1,34 +1,34 @@
 .text {
-  font-family: "DM Sans", sans-serif;
-  padding: 0;
   margin: 0;
-  color: var(--color-text-950);
+  padding: 0;
+  font-family: var(--font-sans);
+  line-height: var(--leading-normal);
+  color: var(--foreground);
 }
 
 .body,
 .body_medium,
 .body_bold {
-  font-size: 1rem;
+  font-size: var(--text-base);
 }
 
 .small_body,
 .small_body_medium,
 .small_body_bold,
 .label,
-.label_bold,
 .button,
 .link {
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
 }
 
 .caption,
 .caption_bold {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
 }
 
 .body,
 .small_body {
-  font-weight: 400;
+  font-weight: var(--font-weight-normal);
 }
 
 .body_medium,
@@ -36,19 +36,54 @@
 .caption,
 .label,
 .link {
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
 .body_bold,
 .small_body_bold,
 .caption_bold,
-.label_bold,
 .button {
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
+}
+
+.label {
+  line-height: var(--leading-tight);
 }
 
 .link {
-  color: var(--color-accent-700);
+  color: var(--primary);
   text-decoration: underline;
+  text-underline-offset: 4px;
   cursor: pointer;
+}
+
+.link:hover {
+  color: var(--primary-hover);
+}
+
+.link:focus-visible {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
+  border-radius: var(--radius-xs);
+}
+
+/* Tom escolhido pela prop `tone`; sem ela, vale a cor da variante. */
+.toneStrong {
+  color: var(--foreground-strong);
+}
+
+.toneDefault {
+  color: var(--foreground);
+}
+
+.toneSoft {
+  color: var(--foreground-soft);
+}
+
+.toneMuted {
+  color: var(--muted-foreground);
+}
+
+.toneSubtle {
+  color: var(--foreground-subtle);
 }

@@ -1,45 +1,95 @@
-import { Badge, Tooltip } from "@gaia-dev/ui";
-import type { Meta } from "@storybook/react";
+import {
+  Button,
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@gaia-dev/ui";
+import type { Meta, StoryObj } from "@storybook/react";
+import { Plus } from "lucide-react";
 
-const meta: Meta<typeof Tooltip> = {
+const meta: Meta<typeof TooltipContent> = {
   title: "Components/general/Tooltip",
-  component: Tooltip,
+  component: TooltipContent,
   tags: ["autodocs"],
   argTypes: {
-    text: {
-      control: {
-        type: "text",
-      },
-      description: "The text of the tooltip",
-      defaultValue: "Tooltip",
-    },
-    place: {
-      options: ["top", "bottom", "left", "right"],
+    side: {
+      options: ["top", "right", "bottom", "left"],
       control: { type: "select" },
-      defaultValue: "top",
+      description: "Lado do gatilho em que a dica aparece",
     },
-    color: {
-      control: {
-        type: "color",
-      },
-      description: "The color of the tooltip",
-      defaultValue: "var(--color-background-100)",
+    sideOffset: {
+      control: { type: "number" },
+      description: "Distância (px) entre a dica e o gatilho",
+    },
+    children: {
+      control: { type: "text" },
+      description: "Texto da dica",
     },
   },
+  args: {
+    side: "top",
+    sideOffset: 4,
+    children: "Adicionar à biblioteca",
+  },
+  decorators: [
+    (Story) => (
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          height: 120,
+        }}
+      >
+        <Story />
+      </div>
+    ),
+  ],
 };
 
 export default meta;
+type Story = StoryObj<typeof TooltipContent>;
 
-export const Default = (args: Meta<typeof Tooltip>) => (
-  <div
-    style={{
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      height: "48px",
-    }}
-  >
-    <Badge id="clickable">◕‿‿◕</Badge>
-    <Tooltip anchorSelect="#clickable" text="You can click me!" {...args} />
-  </div>
-);
+export const Default: Story = {
+  render: (args) => (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button variant="outline">Passe o mouse</Button>
+      </TooltipTrigger>
+      <TooltipContent {...args} />
+    </Tooltip>
+  ),
+};
+
+/** Botão só com ícone: a dica repete o nome acessível. */
+export const IconButton: Story = {
+  render: (args) => (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button variant="ghost" size="icon" aria-label="Adicionar">
+          <Plus />
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent {...args}>Adicionar</TooltipContent>
+    </Tooltip>
+  ),
+};
+
+/** Os quatro lados, com um provider compartilhado. */
+export const Sides: Story = {
+  render: () => (
+    <TooltipProvider>
+      <div style={{ display: "flex", gap: 8 }}>
+        {(["top", "right", "bottom", "left"] as const).map((side) => (
+          <Tooltip key={side}>
+            <TooltipTrigger asChild>
+              <Button variant="outline">{side}</Button>
+            </TooltipTrigger>
+            <TooltipContent side={side}>Dica em {side}</TooltipContent>
+          </Tooltip>
+        ))}
+      </div>
+    </TooltipProvider>
+  ),
+};
