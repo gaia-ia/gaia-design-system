@@ -1,6 +1,8 @@
 {
   "name": "@gaia-dev/ui",
   "version": "6.0.0",
+  "description": "Componentes React no padrão do shadcn/ui, em CSS puro e com tokens de design.",
+  "homepage": "https://gaia-ia.github.io/gaia-design-system/",
   "sideEffects": false,
   "license": "MIT",
   "repository": {
