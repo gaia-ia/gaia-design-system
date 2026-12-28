@@ -16,7 +16,7 @@
 
 ### Major Changes
 
-- f5acc6b: Modo claro mais confortável e títulos sem a fonte mono, validados como protótipo no gaia-app, BrandSync e CR.IA Studio (mesmo padrão do Confere). Nenhum token foi removido; o modo escuro mantém os valores atuais, exceto `text-500` (abaixo).
+- f5acc6b: Modo claro mais confortável e títulos sem a fonte mono, validados como protótipo em apps reais. Nenhum token foi removido; o modo escuro mantém os valores atuais, exceto `text-500` (abaixo).
 
   **`@gaia-dev/theme`**
 
@@ -31,7 +31,7 @@
 
   **`@gaia-dev/ui`**
 
-  - **Novo `Sidebar`**: a navegação lateral dos produtos (gaia-app, BrandSync, CR.IA Studio), igual à que foi validada nos apps. Painel flutuante com logo, grupos de links separados por divisória (o ativo no laranja de ação), e no rodapé tema, idioma e conta no mesmo formato de linha. Recolhe para só ícones, com dica no hover, e pode lembrar a escolha (`storageKey`). Abaixo de `mobileBreakpoint` (padrão 700px) vira barra no topo com menu. Não depende de router: `linkAs={NavLink}` integra com o react-router, e o item ativo vem do `aria-current`. Textos em português por padrão, trocáveis por `labels`.
+  - **Novo `Sidebar`**: a navegação lateral dos apps, igual à que foi validada em uso. Painel flutuante com logo, grupos de links separados por divisória (o ativo no laranja de ação), e no rodapé tema, idioma e conta no mesmo formato de linha. Recolhe para só ícones, com dica no hover, e pode lembrar a escolha (`storageKey`). Abaixo de `mobileBreakpoint` (padrão 700px) vira barra no topo com menu. Não depende de router: `linkAs={NavLink}` integra com o react-router, e o item ativo vem do `aria-current`. Textos em português por padrão, trocáveis por `labels`.
   - `Title`: usa `--font-heading` (Geist) no lugar da Source Code Pro; a variante `title` fica em peso 600.
   - `Input`, `Textarea`, `Select` e `Combobox`/`ComboboxMulti`: borda visível em repouso (`--color-border-field`) e no hover (`--color-border-field-hover`); o foco usa `--color-primary-fill`, o mesmo laranja do botão. Sobre o branco, só o fundo cinza-claro não deixava claro que era um campo.
   - `Table`: sem zebra (linha sim, linha não com cor). As divisórias usam `--color-border-subtle` e o hover da linha usa `--color-row-hover`.
