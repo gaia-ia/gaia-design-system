@@ -128,16 +128,17 @@ const ComponentDecorator = (Story: StoryFn, context: StoryContext) => {
 
 ## CSS & Theming
 
-- **Design tokens** defined in `packages/theme/index.css` as CSS custom properties
-- Token scales: `--color-accent-*`, `--color-primary-*`, `--color-background-*`, `--color-text-*`, `--color-alert-*`, `--color-fixed-*`
-- Role tokens (prefer these over raw scale steps):
-  - Surfaces: `--color-surface-canvas`, `--color-surface-raised`, `--color-surface-muted`
-  - Borders: `--color-border-subtle`, `--color-border-field`, `--color-border-field-hover`
-  - Controls: `--color-control`, `--color-control-hover`, `--color-control-active`, `--color-row-hover`
-  - Primary: `--color-primary-fill`, `--color-primary-fill-hover`, `--color-on-primary`
-  - Danger: `--color-danger-soft`, `--color-danger-soft-hover`, `--color-danger-soft-text`, `--color-danger-soft-border`
-- Light/dark theme support via CSS `light-dark()` function
-- Fonts (Google Fonts): `--font-body` DM Sans, `--font-heading` Geist, `--font-mono` Source Code Pro
+- **shadcn/ui as the reference**: component names, parts, variants and `data-slot` follow shadcn; styling is CSS Modules (no Tailwind).
+- **Design tokens** live only in `packages/theme/index.css` (shadcn naming). Designers change the look there; components never hardcode colors, radii, shadows, fonts or durations.
+  - Colors (each background has a `-foreground` pair): `--background`, `--foreground`, `--card`, `--popover`, `--primary` (+ `-hover`, `-soft`, `-soft-foreground`), `--secondary` (+ `-hover`), `--muted`, `--muted-foreground`, `--accent`, `--border`, `--input`, `--input-hover`, `--ring`, `--overlay`
+  - Text hierarchy, strongest to weakest: `--foreground-strong` (titles, active item), `--foreground` (body, field values), `--foreground-soft` (descriptions under a title), `--muted-foreground` (captions, hints, placeholders), `--foreground-subtle` (decorative icons and separators only, 3:1)
+  - Status: `--destructive`, `--success`, `--warning`, `--info` (each with `-foreground`, `-soft`, `-soft-foreground`; destructive also `-hover`)
+  - Charts `--chart-1..5`; sidebar `--sidebar-*`
+  - Shape/type/motion: `--radius` (derived `--radius-xs..2xl`, `--radius-full`), `--shadow-xs..xl`, `--font-sans|heading|mono`, `--text-xs..5xl`, `--font-weight-*`, `--ring-width`, `--ring-offset`, `--duration-*`, `--ease-*`
+- Focus: `outline: var(--ring-width) solid var(--ring); outline-offset: var(--ring-offset)`. Invalid field: `[aria-invalid="true"] { border-color: var(--destructive) }`.
+- Light/dark via CSS `light-dark()`; `.light` / `.dark` classes force a mode.
+- Starting palette: "bronze" (ink `#1C2230`, background `#F6F7F9`, bronze `#9C4A22`); fonts Inter + JetBrains Mono.
+- Old `--color-*` tokens (v5) → see `packages/theme/MIGRATION.md`; `@gaia-dev/theme/legacy.css` aliases them for apps mid-migration. Never use them inside `packages/ui`.
 
 ## Versioning & Release
 
