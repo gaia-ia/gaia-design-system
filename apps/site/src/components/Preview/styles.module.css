@@ -1,0 +1,24 @@
+.preview {
+  display: flex;
+  align-items: safe center;
+  justify-content: center;
+  min-height: 18rem;
+  padding: 2.5rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+/* A Sidebar ocupa a janela toda; aqui ela cabe na moldura. */
+.preview:has(> [data-slot="sidebar-wrapper"]) {
+  align-items: stretch;
+  padding: 0;
+  overflow: hidden;
+}
+
+.preview > [data-slot="sidebar-wrapper"] {
+  min-height: 0;
+}
+
+.preview > [data-slot="sidebar-wrapper"] > [data-slot="sidebar"] {
+  height: 22rem;
+}

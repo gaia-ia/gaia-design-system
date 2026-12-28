@@ -61,7 +61,7 @@ const ThemeFrame = ({ mode, children }) => {
  */
 const ThemedDocsContainer = ({ children, context }) => {
   const [mode, setMode] = useState(
-    () => context?.store?.userGlobals?.get?.()?.theme ?? "light"
+    () => context?.store?.userGlobals?.get?.()?.theme ?? "light",
   );
 
   useEffect(() => {
@@ -81,6 +81,20 @@ const ThemedDocsContainer = ({ children, context }) => {
     </DocsContainer>
   );
 };
+
+/**
+ * Descrição do topo das Docs: só o texto do JSDoc. As tags (`@param`,
+ * `@example`…) já aparecem na tabela de props e nas histórias.
+ */
+const describeComponent = (component) =>
+  (component?.__docgenInfo?.description ?? "")
+    .split(/^\s*@\w/m)[0]
+    .replace(/\{@link (\S+?)(?:\s*\|\s*([^}]+?))?\s*\}/g, (_, url, text) =>
+      url.startsWith("http")
+        ? `[${text ?? url}](${url})`
+        : `\`${text ?? url}\``,
+    )
+    .trim();
 
 const preview = {
   globalTypes: {
@@ -119,6 +133,7 @@ const preview = {
     actions: { argTypesRegex: "^on[A-Z].*" },
     docs: {
       container: ThemedDocsContainer,
+      extractComponentDescription: describeComponent,
       source: { language: "tsx", transform: showCode },
     },
   },

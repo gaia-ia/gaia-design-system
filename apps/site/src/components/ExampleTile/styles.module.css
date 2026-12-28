@@ -1,0 +1,70 @@
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  transition: border-color var(--duration-normal) var(--ease-out);
+}
+
+.tile:hover {
+  border-color: var(--input);
+}
+
+.tile:has(.link:focus-visible) {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
+}
+
+.stage {
+  display: grid;
+  height: 13rem;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+}
+
+.stage > * {
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.loading {
+  place-self: center;
+  width: 8rem;
+  height: 2.25rem;
+  border-radius: var(--radius-md);
+}
+
+.text {
+  padding: 0.875rem 1rem 1rem;
+}
+
+.name {
+  color: var(--foreground-strong);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+.link {
+  text-decoration: none;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+/* O cartão inteiro é a área do link. */
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.description {
+  color: var(--muted-foreground);
+  font-size: var(--text-sm);
+}

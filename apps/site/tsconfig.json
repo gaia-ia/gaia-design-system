@@ -1,0 +1,12 @@
+{
+  "extends": "@gaia-dev/typescript-config/react-app.json",
+  "compilerOptions": {
+    "lib": ["dom", "dom.iterable", "ES2022"],
+    "target": "ES2022",
+    "declaration": false,
+    "declarationMap": false,
+    "types": ["vite/client", "node"]
+  },
+  "include": ["src", "vite.config.ts"],
+  "exclude": ["dist", "node_modules"]
+}

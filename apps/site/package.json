@@ -1,0 +1,35 @@
+{
+  "name": "@gaia-dev/site",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "clean": "rm -rf .turbo node_modules dist",
+    "lint": "eslint . --ext .ts,.tsx --max-warnings 0"
+  },
+  "dependencies": {
+    "@gaia-dev/theme": "*",
+    "@gaia-dev/ui": "*",
+    "lucide-react": "^0.554.0",
+    "react": "19.1.0",
+    "react-day-picker": "^9.13.2",
+    "react-dom": "19.1.0",
+    "react-router-dom": "^7.6.0",
+    "recharts": "^3.4.1",
+    "sugar-high": "^2.9.1"
+  },
+  "devDependencies": {
+    "@gaia-dev/docs": "*",
+    "@gaia-dev/eslint-config": "*",
+    "@gaia-dev/typescript-config": "*",
+    "@types/react": "^18.2.61",
+    "@types/react-dom": "^18.2.19",
+    "@vitejs/plugin-react": "^4.2.1",
+    "eslint": "^8.57.0",
+    "typescript": "5.5.4",
+    "vite": "^5.1.4"
+  }
+}

@@ -38,7 +38,7 @@ yarn release          # Build + publish to npm
 yarn preview-storybook # Serve built Storybook
 ```
 
-Storybook runs on port **6006** via the `docs` app.
+Storybook runs on port **6006** via the `docs` app. The public site runs on port **3003** via the `site` app.
 
 ## Project Structure
 
@@ -47,6 +47,9 @@ apps/
   docs/                  # Storybook docs (private, not published)
     .storybook/          # Storybook config (main.js, preview.jsx)
     stories/             # Story files organized by category
+  site/                  # Public site (landing, guide, gallery, tokens; Vite + React Router)
+    src/catalog.ts       # One line per component: name, description, story id
+    src/examples/        # One runnable example per component; the file is also the code shown
 packages/
   ui/                    # @gaia-dev/ui — React components (tsup → ESM + CJS)
   theme/                 # @gaia-dev/theme — CSS tokens (index.css, no build)
@@ -125,6 +128,14 @@ const ComponentDecorator = (Story: StoryFn, context: StoryContext) => {
   return <Story args={{ ...context.args, value, onChange: setValue }} />;
 };
 ```
+
+## Public Site
+
+`apps/site` is the GitHub Pages root (`/gaia-design-system/`); its build copies Storybook into `/storybook/`. Pushing to `main` publishes both.
+
+- **New component**: add a line in `src/catalog.ts` and a file `src/examples/<slug>.tsx` (default export, no product or client names). Gallery, page, search and links come from those two.
+- The Tokens page reads `packages/theme/index.css` directly: section titles and comments there become the page.
+- The site is styled only with the design system's tokens and components.
 
 ## CSS & Theming
 

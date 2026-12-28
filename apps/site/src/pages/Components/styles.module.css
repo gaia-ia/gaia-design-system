@@ -1,0 +1,60 @@
+.page {
+  display: grid;
+  gap: 3.5rem;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding: 3.5rem var(--page-padding) 0;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.page h1 {
+  color: var(--foreground-strong);
+  font-size: var(--text-4xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.025em;
+}
+
+.top > div > p {
+  margin-top: 0.5rem;
+  color: var(--foreground-soft);
+  font-size: var(--text-lg);
+}
+
+.search {
+  display: grid;
+  gap: 0.375rem;
+  width: min(100%, 20rem);
+}
+
+.count {
+  color: var(--muted-foreground);
+  font-size: var(--text-sm);
+  text-align: right;
+}
+
+.page h2 {
+  margin-bottom: 1.25rem;
+  color: var(--foreground-strong);
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-semibold);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 47.99rem) {
+  .search {
+    width: 100%;
+  }
+}

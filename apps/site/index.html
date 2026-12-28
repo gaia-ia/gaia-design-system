@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Antes de pintar a página: tema salvo e links antigos do Storybook.
+      try {
+        document.querySelector('meta[name="color-scheme"]').content =
+          localStorage.getItem("color-scheme") ?? "light dark";
+      } catch {}
+      if (
+        /^\/(docs|story)\//.test(
+          new URLSearchParams(location.search).get("path"),
+        )
+      ) {
+        location.replace(
+          "%BASE_URL%storybook/" + location.search + location.hash,
+        );
+      }
+    </script>
+    <title>GAIA Design System</title>
+    <meta name="description" content="" />
+    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+.footer {
+  margin-top: 6rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: var(--text-sm);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding: 2rem var(--page-padding);
+}
+
+.links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.links a:hover {
+  color: var(--foreground-strong);
+}

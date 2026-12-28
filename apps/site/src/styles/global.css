@@ -1,0 +1,66 @@
+/* O <meta> guarda a escolha da pessoa; o CSS só obedece a ele. */
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root {
+  --page-width: 75rem;
+  --page-padding: clamp(1rem, 4vw, 2.5rem);
+  --header-height: 3.75rem;
+
+  /* Cores do código, a partir do tema. */
+  --sh-identifier: var(--foreground);
+  --sh-jsxliterals: var(--foreground);
+  --sh-sign: var(--muted-foreground);
+  --sh-space: inherit;
+  --sh-comment: var(--muted-foreground);
+  --sh-keyword: var(--primary);
+  --sh-class: var(--info);
+  --sh-entity: var(--info);
+  --sh-property: var(--foreground-soft);
+  --sh-string: var(--success);
+
+  scroll-padding-top: calc(var(--header-height) + 1.5rem);
+}
+
+body {
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
+}
+
+main:focus {
+  outline: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration-slow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* No celular o topo tem duas linhas. */
+@media (max-width: 47.99rem) {
+  :root {
+    scroll-padding-top: 7rem;
+  }
+}
