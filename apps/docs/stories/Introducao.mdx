@@ -4,12 +4,14 @@ import { Meta } from "@storybook/blocks";
 
 # GAIA Design System
 
-Componentes e tokens usados por todos os produtos da GAIA: gaia-app, BrandSync, CR.IA Studio e Confere.
+Componentes e tokens dos produtos da GAIA, no padrão do
+[shadcn/ui](https://ui.shadcn.com): mesmos nomes de componentes, partes e
+variantes, com CSS Modules no lugar do Tailwind.
 
 ## Pacotes
 
-- **`@gaia-dev/theme`**: cores, fontes e superfícies, em claro e escuro, como variáveis CSS.
-- **`@gaia-dev/ui`**: componentes React (botões, campos, tabela, diálogos…) que usam o tema.
+- **`@gaia-dev/theme`**: tokens (cores, raio, sombra, fonte, movimento), em claro e escuro, como variáveis CSS.
+- **`@gaia-dev/ui`**: componentes React que só leem esses tokens.
 
 ```bash
 yarn add @gaia-dev/theme @gaia-dev/ui
@@ -21,22 +23,38 @@ Importe o tema uma vez, na entrada do app, antes de qualquer componente:
 import "@gaia-dev/theme/index.css";
 ```
 
+## Mudar o visual
+
+Todo o visual mora em `packages/theme/index.css`. Nenhum componente tem cor,
+raio, sombra ou fonte fixa; para mudar o design, troque os valores lá:
+
+- **Cores**: `--primary`, `--background`, `--card`, `--border`… Cada token usa `light-dark(claro, escuro)`.
+- **Raio**: mude só `--radius`; `--radius-sm`, `-md`, `-lg`, `-xl` derivam dele.
+- **Fonte**: `--font-sans`, `--font-heading`, `--font-mono` e a escala `--text-*`.
+- **Sombra e movimento**: `--shadow-*`, `--duration-*`, `--ease-*`.
+
+As cores de partida são a paleta "bronze". Veja tudo
+em **Tokens → Cores** e **Tokens → Fundamentos**.
+
+## Tokens principais
+
+- `--background` / `--foreground`: página e texto.
+- `--foreground-strong`, `--foreground`, `--foreground-soft`, `--muted-foreground`, `--foreground-subtle`: hierarquia de texto, do título ao ícone decorativo. No `Body` e no `Title`, use a prop `tone`.
+- `--card`, `--popover`, `--muted`: superfícies.
+- `--primary` / `--primary-foreground`: ação principal (bronze).
+- `--secondary`, `--accent`: botão secundário e hover de listas.
+- `--border`, `--input`, `--ring`: divisórias, campos e foco.
+- `--destructive`, `--success`, `--warning`, `--info` (com `-soft` para fundos suaves).
+
 ## Como ver os componentes
 
 Use o seletor **Tema** na barra superior:
 
-- **Claro** e **Escuro** trocam o Storybook inteiro: a interface, as Docs e as histórias.
-- **Lado a lado** mostra a mesma história nos dois temas, para comparar.
+- **Claro** e **Escuro** trocam o Storybook inteiro.
+- **Lado a lado** mostra a mesma história nos dois temas.
 
-Na aba **Controls**, embaixo da história, dá para mudar as props e ver o resultado na hora.
+## Vindo da v5
 
-## Tokens principais
-
-- `--color-primary-fill` e `--color-on-primary`: botão principal e item ativo (passa no AA com o texto branco).
-- `--color-surface-canvas`, `-raised` e `-muted`: fundo da página, cards e painéis.
-- `--color-border-subtle` e `--color-border-field`: divisórias e borda dos campos.
-- `--color-control`, `-hover` e `-active`: trilhos, botões neutros e seletores segmentados.
-- `--color-danger-soft` e `--color-danger-soft-text`: ações destrutivas.
-- `--font-heading` e `--font-body`: Geist nos títulos, DM Sans no corpo.
-
-A escala completa está em **Tokens → Cores**.
+Os tokens `--color-*` saíram. A tabela de equivalência está em
+`packages/theme/MIGRATION.md`. Para migrar aos poucos, importe também
+`@gaia-dev/theme/legacy.css`, que recria os nomes antigos.

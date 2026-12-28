@@ -25,6 +25,8 @@ const config = {
       ...config,
       base: configType === 'PRODUCTION' ? '/gaia-design-system/' : '/',
       define: { "process.env": {} },
+      // O "Show code" usa o nome dos componentes; sem isto o build os encurta.
+      esbuild: { ...config.esbuild, keepNames: true },
       resolve: {
         alias: [
           {

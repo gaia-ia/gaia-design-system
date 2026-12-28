@@ -11,7 +11,7 @@
   align-items: center;
   justify-content: center;
   padding: 16px;
-  background-color: var(--color-background-100);
+  background-color: var(--background);
   width: 100%;
 }
 
@@ -29,10 +29,10 @@
   justify-content: center;
   width: 200px;
   height: 80px;
-  border-radius: 8px;
-  border: 1px dashed var(--color-background-400);
-  color: var(--color-text-600);
-  font-size: 0.875rem;
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--input);
+  color: var(--muted-foreground);
+  font-size: var(--text-sm);
   user-select: none;
   cursor: context-menu;
 }

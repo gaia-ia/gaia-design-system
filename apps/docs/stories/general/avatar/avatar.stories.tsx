@@ -104,13 +104,11 @@ export const BrokenImage: Story = {
 
 export const WithBadge: Story = {
   render: (args) => (
-    <div style={{ position: "relative", width: "fit-content" }}>
-      <Avatar {...args}>
-        <AvatarImage src={avatarImages.woman} alt="Emma Wilson" />
-        <AvatarFallback>EW</AvatarFallback>
-      </Avatar>
+    <Avatar {...args}>
+      <AvatarImage src={avatarImages.woman} alt="Emma Wilson" />
+      <AvatarFallback>EW</AvatarFallback>
       <AvatarBadge />
-    </div>
+    </Avatar>
   ),
   args: {
     size: "default",

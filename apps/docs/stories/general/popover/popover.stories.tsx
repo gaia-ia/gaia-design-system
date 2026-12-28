@@ -117,16 +117,7 @@ export const WithForm: Story = {
             >
               Nome
             </Body>
-            <Input
-              id="name"
-              defaultValue="Gaia Design System"
-              style={{
-                padding: "6px 8px",
-                borderRadius: "6px",
-                border: "1px solid var(--color-background-200)",
-                fontSize: "0.875rem",
-              }}
-            />
+            <Input id="name" defaultValue="Projeto exemplo" />
           </div>
         </PopoverContent>
       </Popover>

@@ -18,11 +18,7 @@ const ModalExample = ({
           <div>{content}</div>
           {hasButtons && (
             <ModalButtons>
-              <Button
-                variant="secondary"
-                onClick={() => setOpen(false)}
-                style={{ marginRight: "8px" }}
-              >
+              <Button variant="outline" onClick={() => setOpen(false)}>
                 Cancelar
               </Button>
               <Button onClick={() => setOpen(false)}>Confirmar</Button>

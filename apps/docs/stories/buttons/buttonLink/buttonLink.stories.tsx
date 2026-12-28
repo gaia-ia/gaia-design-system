@@ -26,7 +26,7 @@ const meta: Meta<typeof ButtonLink> = {
       control: {
         type: "text",
       },
-      defaultValue: "https://gaia.dev",
+      defaultValue: "https://exemplo.com",
       description: "The link to navigate to",
     },
     variant: {
@@ -43,9 +43,9 @@ const meta: Meta<typeof ButtonLink> = {
       options: ["Sem Ícone", "Pizza", "Cookie", "Croissant"],
       mapping: {
         "Sem Ícone": undefined,
-        Pizza: Pizza,
-        Cookie: Cookie,
-        Croissant: Croissant,
+        Pizza,
+        Cookie,
+        Croissant,
       },
       control: { type: "radio" },
       defaultValue: undefined,
@@ -67,7 +67,7 @@ export const Primary: Story = {
   args: {
     children: "Click me",
     variant: "primary",
-    to: "https://gaia.dev",
+    to: "https://exemplo.com",
     target: "_blank",
   },
 };
@@ -75,7 +75,7 @@ export const Primary: Story = {
 export const Icon: Story = {
   args: {
     variant: "icon",
-    to: "https://gaia.dev",
+    to: "https://exemplo.com",
     target: "_blank",
     icon: Pizza,
     iconPosition: "left",

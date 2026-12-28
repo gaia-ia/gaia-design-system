@@ -10,13 +10,13 @@ const panelStyle: React.CSSProperties = {
   alignItems: "center",
   justifyContent: "center",
   height: "100%",
-  color: "var(--color-text-600)",
-  fontSize: "0.875rem",
+  color: "var(--muted-foreground)",
+  fontSize: "var(--text-sm)",
 };
 
 const groupStyle: React.CSSProperties = {
-  border: "1px solid var(--color-background-300)",
-  borderRadius: 8,
+  border: "1px solid var(--border)",
+  borderRadius: "var(--radius-lg)",
 };
 
 const meta: Meta<typeof ResizablePanelGroup> = {

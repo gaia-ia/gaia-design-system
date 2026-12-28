@@ -11,11 +11,11 @@ const shared = {
   brandUrl: "./",
   brandTarget: "_self",
 
-  colorPrimary: "#d74100",
-  colorSecondary: "#d74100",
+  colorPrimary: "#9c4a22",
+  colorSecondary: "#9c4a22",
 
-  fontBase: '"DM Sans", sans-serif',
-  fontCode: '"Source Code Pro", monospace',
+  fontBase: '"Inter", ui-sans-serif, system-ui, sans-serif',
+  fontCode: '"JetBrains Mono", ui-monospace, monospace',
 
   appBorderRadius: 8,
   inputBorderRadius: 4,
@@ -26,23 +26,23 @@ export const gaiaLight = create({
   base: "light",
   brandImage: "./gaia-logo-dark.svg",
 
-  appBg: "#fafafa",
-  appContentBg: "#ffffff",
-  appPreviewBg: "#ffffff",
-  appBorderColor: "#ebebeb",
+  appBg: "#f0f2f5",
+  appContentBg: "#f6f7f9",
+  appPreviewBg: "#f6f7f9",
+  appBorderColor: "#d8dce4",
 
-  textColor: "#1a1a1a",
-  textInverseColor: "#ffffff",
-  textMutedColor: "#666666",
+  textColor: "#1c2230",
+  textInverseColor: "#fdfdfc",
+  textMutedColor: "#5c6475",
 
-  barBg: "#ffffff",
-  barTextColor: "#474747",
-  barSelectedColor: "#d74100",
-  barHoverColor: "#d74100",
+  barBg: "#fdfdfc",
+  barTextColor: "#5c6475",
+  barSelectedColor: "#9c4a22",
+  barHoverColor: "#9c4a22",
 
-  inputBg: "#ffffff",
-  inputBorder: "#d6d6d6",
-  inputTextColor: "#1a1a1a",
+  inputBg: "#fdfdfc",
+  inputBorder: "#858e9e",
+  inputTextColor: "#1c2230",
 });
 
 export const gaiaDark = create({
@@ -50,23 +50,23 @@ export const gaiaDark = create({
   base: "dark",
   brandImage: "./gaia-logo-light.svg",
 
-  appBg: "#1a1a1a",
-  appContentBg: "#121212",
-  appPreviewBg: "#121212",
-  appBorderColor: "#262626",
+  appBg: "#1c2230",
+  appContentBg: "#151a25",
+  appPreviewBg: "#151a25",
+  appBorderColor: "#3a4356",
 
-  textColor: "#e6e6e6",
-  textInverseColor: "#121212",
-  textMutedColor: "#999999",
+  textColor: "#fafbfd",
+  textInverseColor: "#1c2230",
+  textMutedColor: "#a3abba",
 
-  barBg: "#1a1a1a",
-  barTextColor: "#b3b3b3",
-  barSelectedColor: "#ff9633",
-  barHoverColor: "#ff9633",
+  barBg: "#1c2230",
+  barTextColor: "#a3abba",
+  barSelectedColor: "#e8a57c",
+  barHoverColor: "#e8a57c",
 
-  inputBg: "#1a1a1a",
-  inputBorder: "#2e2e2e",
-  inputTextColor: "#e6e6e6",
+  inputBg: "#1c2230",
+  inputBorder: "#6b7489",
+  inputTextColor: "#fafbfd",
 });
 
 /** "Lado a lado" mostra os dois temas; a moldura fica no claro. */

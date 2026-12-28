@@ -23,7 +23,7 @@ const MulticheckDecorator = (Story: StoryFn, context: StoryContext) => {
   return (
     <div
       style={{
-        backgroundColor: "var(--color-background-200)",
+        backgroundColor: "var(--muted)",
         padding: "1rem",
         display: "flex",
         flexDirection: "column",
@@ -71,7 +71,8 @@ const MulticheckDecorator = (Story: StoryFn, context: StoryContext) => {
       {show && (
         <div
           style={{
-            backgroundColor: "var(--color-background-100)",
+            backgroundColor: "var(--card)",
+            borderRadius: "var(--radius-md)",
             padding: "1rem",
             width: "100%",
           }}

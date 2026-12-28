@@ -27,7 +27,14 @@ const meta: Meta<typeof ChartContainer> = {
   tags: ["autodocs"],
   decorators: [
     (Story) => (
-      <div style={{ maxWidth: 600, margin: "0 auto", padding: "2rem" }}>
+      <div
+        style={{
+          width: "100%",
+          maxWidth: 600,
+          margin: "0 auto",
+          padding: "2rem",
+        }}
+      >
         <Story />
       </div>
     ),
@@ -48,7 +55,7 @@ const barData = [
 ];
 
 const barConfig: ChartConfig = {
-  vendas: { label: "Vendas", color: "#2563eb" },
+  vendas: { label: "Vendas", color: "var(--chart-1)" },
 };
 
 export const Default = () => (
@@ -80,7 +87,7 @@ const lineData = [
 ];
 
 const lineConfig: ChartConfig = {
-  visitantes: { label: "Visitantes", color: "#16a34a" },
+  visitantes: { label: "Visitantes", color: "var(--chart-3)" },
 };
 
 export const LineChartStory = () => (
@@ -113,11 +120,11 @@ const pieData = [
 
 const pieConfig: ChartConfig = {
   usuarios: { label: "Usuários" },
-  chrome: { label: "Chrome", color: "#4285f4" },
-  safari: { label: "Safari", color: "#34a853" },
-  firefox: { label: "Firefox", color: "#ff6d01" },
-  edge: { label: "Edge", color: "#0078d7" },
-  outro: { label: "Outro", color: "#9aa0a6" },
+  chrome: { label: "Chrome", color: "var(--chart-1)" },
+  safari: { label: "Safari", color: "var(--chart-2)" },
+  firefox: { label: "Firefox", color: "var(--chart-3)" },
+  edge: { label: "Edge", color: "var(--chart-4)" },
+  outro: { label: "Outro", color: "var(--chart-5)" },
 };
 
 export const PieChartStory = () => (
@@ -143,7 +150,7 @@ const areaData = [
 ];
 
 const areaConfig: ChartConfig = {
-  receita: { label: "Receita", color: "#8b5cf6" },
+  receita: { label: "Receita", color: "var(--chart-2)" },
 };
 
 export const AreaChartStory = () => (
@@ -190,12 +197,38 @@ const multiData = [
 ];
 
 const multiConfig: ChartConfig = {
-  desktop: { label: "Desktop", color: "#2563eb" },
-  mobile: { label: "Mobile", color: "#f97316" },
+  desktop: { label: "Desktop", color: "var(--chart-1)" },
+  mobile: { label: "Mobile", color: "var(--chart-2)" },
 };
 
 export const MultiSeries = () => (
   <ChartContainer config={multiConfig}>
+    <BarChart data={multiData}>
+      <CartesianGrid vertical={false} />
+      <XAxis dataKey="mes" tickLine={false} axisLine={false} />
+      <YAxis tickLine={false} axisLine={false} />
+      <ChartTooltip content={<ChartTooltipContent />} />
+      <ChartLegend content={<ChartLegendContent />} />
+      <Bar dataKey="desktop" fill="var(--color-desktop)" radius={4} />
+      <Bar dataKey="mobile" fill="var(--color-mobile)" radius={4} />
+    </BarChart>
+  </ChartContainer>
+);
+
+// -- Cores padrão do tema --
+// Sem `color` no config, cada série recebe --chart-1…5 na ordem.
+
+const defaultColorsConfig: ChartConfig = {
+  desktop: { label: "Desktop" },
+  mobile: { label: "Mobile" },
+};
+
+export const CoresPadrao = () => (
+  <ChartContainer
+    config={defaultColorsConfig}
+    aria-label="Visitantes por dispositivo, de janeiro a junho"
+    description="Desktop e mobile por mês, com as cores padrão do tema."
+  >
     <BarChart data={multiData}>
       <CartesianGrid vertical={false} />
       <XAxis dataKey="mes" tickLine={false} axisLine={false} />

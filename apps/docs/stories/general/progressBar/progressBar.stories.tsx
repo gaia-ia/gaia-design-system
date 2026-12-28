@@ -1,4 +1,4 @@
-import { ProgressBar } from "@gaia-dev/ui";
+import { Progress, ProgressBar } from "@gaia-dev/ui";
 import type { Meta, StoryObj } from "@storybook/react";
 
 const meta: Meta<typeof ProgressBar> = {
@@ -15,11 +15,9 @@ const meta: Meta<typeof ProgressBar> = {
       description: "Etapa atual da barra de progresso",
     },
     color: {
-      control: {
-        type: "color",
-      },
+      control: { type: "color" },
       description:
-        "Cor do preenchimento. Padrão: `var(--color-primary-fill)`, ≥3:1 sobre o trilho. Uma cor própria precisa manter 3:1 sobre o trilho (`--color-control`).",
+        "Cor do preenchimento. Padrão: `var(--primary)` sobre o trilho `--primary-soft`. Uma cor própria precisa manter 3:1 sobre o trilho.",
     },
   },
 };
@@ -54,4 +52,13 @@ export const Complete: Story = {
     size: 5,
     currentStep: 5,
   },
+};
+
+/** `Progress`: mesma barra com a API do shadcn (`value` de 0 a 100). */
+export const ShadcnProgress: Story = {
+  render: () => (
+    <div style={{ width: 320 }}>
+      <Progress value={66} aria-label="Progresso do envio" />
+    </div>
+  ),
 };
