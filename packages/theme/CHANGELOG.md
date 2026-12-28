@@ -1,5 +1,11 @@
 # @gaia-dev/theme
 
+## 3.0.1
+
+### Patch Changes
+
+- ac72122: README na página do npm, com instalação, exemplos e links para o site.
+
 ## 3.0.0
 
 ### Major Changes
