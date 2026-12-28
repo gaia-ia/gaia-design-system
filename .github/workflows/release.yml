@@ -11,6 +11,7 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
+  id-token: write # publica no npm sem token (docs/npm-publish.md)
 
 jobs:
   release:
@@ -25,6 +26,10 @@ jobs:
         with:
           node-version: '22'
 
+      # Publicar sem token exige npm 11.5.1 ou mais novo; o Node 22 traz o 10.
+      - name: Update npm
+        run: npm install -g npm@^11.5.1
+
       - name: Install dependencies
         run: yarn install --frozen-lockfile
 
@@ -36,4 +41,3 @@ jobs:
           publish: yarn release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
