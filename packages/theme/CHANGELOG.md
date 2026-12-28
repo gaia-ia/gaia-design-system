@@ -1,5 +1,11 @@
 # @gaia-dev/theme
 
+## 3.0.2
+
+### Patch Changes
+
+- b34e8ea: Textos do CHANGELOG mais genéricos.
+
 ## 3.0.1
 
 ### Patch Changes

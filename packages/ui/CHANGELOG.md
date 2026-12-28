@@ -1,5 +1,11 @@
 # @gaia-dev/ui
 
+## 6.0.2
+
+### Patch Changes
+
+- b34e8ea: Textos do CHANGELOG mais genéricos.
+
 ## 6.0.1
 
 ### Patch Changes
