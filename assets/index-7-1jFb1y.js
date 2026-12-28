@@ -1,0 +1,1 @@
+import{j as t,m as o}from"./index-B1mp_Glf.js";const n="_skeleton_37u38_1",l={skeleton:n};function k({className:s,...e}){return t.jsx("div",{"data-slot":"skeleton",className:o(l.skeleton,s),...e})}export{k as S};

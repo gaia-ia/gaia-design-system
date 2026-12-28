@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Antes de pintar a página: tema salvo e links antigos do Storybook.
+      try {
+        document.querySelector('meta[name="color-scheme"]').content =
+          localStorage.getItem("color-scheme") ?? "light dark";
+      } catch {}
+      if (
+        /^\/(docs|story)\//.test(
+          new URLSearchParams(location.search).get("path"),
+        )
+      ) {
+        location.replace(
+          "/gaia-design-system/storybook/" + location.search + location.hash,
+        );
+      }
+    </script>
+    <title>Command · GAIA Design System</title>
+    <meta name="description" content="Busca de ações pelo teclado." />
+    <meta property="og:title" content="Command · GAIA Design System" />
+    <meta property="og:description" content="Busca de ações pelo teclado." />
+    <link rel="icon" href="/gaia-design-system/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script type="module" crossorigin src="/gaia-design-system/assets/index-B1mp_Glf.js"></script>
+    <link rel="stylesheet" crossorigin href="/gaia-design-system/assets/index-DaUXsxuk.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

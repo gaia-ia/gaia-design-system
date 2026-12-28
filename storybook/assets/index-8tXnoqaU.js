@@ -1,0 +1,1 @@
+var i=Object.defineProperty;var o=(t,r)=>i(t,"name",{value:r,configurable:!0});import{r as e}from"./index-BTKtewIM.js";import"./jsx-runtime-CI4hjjks.js";var n=e.createContext(void 0);function u(t){const r=e.useContext(n);return t||r||"ltr"}o(u,"useDirection");export{u};
