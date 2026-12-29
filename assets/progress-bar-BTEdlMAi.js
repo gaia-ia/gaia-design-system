@@ -1,0 +1,1 @@
+import{j as r}from"./index-C49re-_t.js";import{a as t}from"./index-DLr3bgVt.js";import"./index-BW1h9oWr.js";import"./index-DQn1akK9.js";function o(){return r.jsx("div",{style:{width:"100%",maxWidth:360},children:r.jsx(t,{size:4,currentStep:3,"aria-label":"Etapa 3 de 4"})})}export{o as default};

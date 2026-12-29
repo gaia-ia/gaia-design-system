@@ -1,1 +1,0 @@
-import{j as d,o as n,m as l}from"./index-B1mp_Glf.js";const m="_badge_6mv51_1",r={badge:m},g=({className:a,variant:s="default",asChild:t=!1,...e})=>{const o=t?n:"span";return d.jsx(o,{"data-slot":"badge","data-variant":s,className:l(r.badge,a),...e})};export{g as B};

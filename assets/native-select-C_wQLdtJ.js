@@ -1,1 +1,0 @@
-import{j as e}from"./index-B1mp_Glf.js";import{N as t,a}from"./index-RUv6asQt.js";import"./chevron-down-BvgJ1chB.js";function s(){return e.jsxs(t,{"aria-label":"Idioma",defaultValue:"pt",children:[e.jsx(a,{value:"pt",children:"Português"}),e.jsx(a,{value:"en",children:"English"}),e.jsx(a,{value:"es",children:"Español"})]})}export{s as default};

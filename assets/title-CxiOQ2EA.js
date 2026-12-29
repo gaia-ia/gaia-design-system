@@ -1,1 +1,0 @@
-import{j as t}from"./index-B1mp_Glf.js";import{T as a}from"./index-ClaF8OnJ.js";function e(){return t.jsxs("div",{style:{display:"grid",gap:12},children:[t.jsx(a,{as:"h2",variant:"headline",children:"Título da página"}),t.jsx(a,{as:"h3",variant:"title",children:"Título da seção"}),t.jsx(a,{as:"h4",variant:"subtitle",tone:"soft",children:"Subtítulo"})]})}export{e as default};
