@@ -588,16 +588,22 @@ const SidebarMenuButton = React.forwardRef<
 
   const tooltipProps =
     typeof tooltip === "string" ? { children: tooltip } : tooltip;
+  // Fora disso o conteúdo nem é montado: só escondido, ele ainda ficaria com o
+  // Esc que deveria fechar o painel do celular. O Tooltip continua em volta
+  // para o botão não ser remontado (e perder o foco) ao recolher ou expandir.
+  const showTooltip =
+    state === "collapsed" && collapsible === "icon" && !isMobile;
 
   return (
     <Tooltip>
       <TooltipTrigger asChild>{button}</TooltipTrigger>
-      <TooltipContent
-        side={side === "right" ? "left" : "right"}
-        align="center"
-        hidden={state !== "collapsed" || collapsible !== "icon" || isMobile}
-        {...tooltipProps}
-      />
+      {showTooltip && (
+        <TooltipContent
+          side={side === "right" ? "left" : "right"}
+          align="center"
+          {...tooltipProps}
+        />
+      )}
     </Tooltip>
   );
 });
