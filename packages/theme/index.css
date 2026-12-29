@@ -14,7 +14,8 @@
  * forte ao mais fraco.
  *
  * Paleta de partida: "bronze" (tinta #1C2230, fundo
- * #F6F7F9, bronze #9C4A22). É ponto de partida para o time de design.
+ * #F6F7F9, bronze #9C4A22). No escuro, os neutros são grafite
+ * (fundo #131211), sem azul. É ponto de partida para o time de design.
  */
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap");
 
@@ -26,56 +27,56 @@
   /* ---------------------------------------------------------------- */
 
   /* Fundo da página. */
-  --background: light-dark(#f6f7f9, #151a25);
+  --background: light-dark(#f6f7f9, #131211);
 
   /* Texto, do mais forte ao mais fraco. Contraste sobre `--background` no
      claro / escuro. Os quatro primeiros servem para qualquer texto (≥4,5:1
      também sobre card e muted). */
-  /* Títulos, item ativo, número em destaque. 14,8:1 / 16,8:1. */
-  --foreground-strong: light-dark(#1c2230, #fafbfd);
-  /* Texto corrido, valor de campo, botão. 10:1 / 12,4:1. */
-  --foreground: light-dark(#363e50, #d5dae3);
+  /* Títulos, item ativo, número em destaque. 14,8:1 / 17,8:1. */
+  --foreground-strong: light-dark(#1c2230, #faf9f7);
+  /* Texto corrido, valor de campo, botão. 10:1 / 12,9:1. */
+  --foreground: light-dark(#363e50, #d9d6d1);
   /* Descrição e subtítulo, logo abaixo de um título. 7,3:1 / 9,6:1. */
-  --foreground-soft: light-dark(#4a5264, #bac1cd);
-  /* Legenda, dica, placeholder, cabeçalho de tabela. 5,5:1 / 7,5:1. */
-  --muted-foreground: light-dark(#5c6475, #a3abba);
+  --foreground-soft: light-dark(#4a5264, #bdb9b3);
+  /* Legenda, dica, placeholder, cabeçalho de tabela. 5,5:1 / 7,2:1. */
+  --muted-foreground: light-dark(#5c6475, #a5a09a);
   /* Só ícone decorativo e separador (≥3:1). Não use em texto para ler. */
-  --foreground-subtle: light-dark(#788192, #7f889b);
+  --foreground-subtle: light-dark(#788192, #857f78);
 
   /* Superfícies elevadas: card, painel. */
-  --card: light-dark(#fdfdfc, #1c2230);
+  --card: light-dark(#fdfdfc, #1c1b19);
   --card-foreground: var(--foreground);
 
   /* Camadas flutuantes: popover, menu, select, dialog. */
-  --popover: light-dark(#fdfdfc, #1c2230);
+  --popover: light-dark(#fdfdfc, #211f1d);
   --popover-foreground: var(--foreground);
 
-  /* Ação principal (bronze). 6:1 com o texto no claro, 7,7:1 no escuro. */
+  /* Ação principal (bronze). 6:1 com o texto no claro, 8,3:1 no escuro. */
   --primary: light-dark(#9c4a22, #e8a57c);
   --primary-hover: light-dark(#833d1b, #f0b994);
-  --primary-foreground: light-dark(#fdfdfc, #1c2230);
+  --primary-foreground: light-dark(#fdfdfc, #1c1a18);
   /* Versão suave: item selecionado, badge, destaque leve. */
   --primary-soft: light-dark(#f6e7de, #3a2419);
   --primary-soft-foreground: light-dark(#7a3818, #f0b994);
 
   /* Ação secundária e controles neutros (botão secundário, tabs, chips). */
-  --secondary: light-dark(#e9ecf1, #273042);
-  --secondary-hover: light-dark(#dde2ea, #313b4f);
+  --secondary: light-dark(#e9ecf1, #2b2926);
+  --secondary-hover: light-dark(#dde2ea, #383531);
   --secondary-foreground: var(--foreground);
 
   /* Fundos discretos. O texto de apoio é `--muted-foreground`, lá em cima. */
-  --muted: light-dark(#e9ecf1, #273042);
+  --muted: light-dark(#e9ecf1, #2b2926);
 
   /* Hover e item em foco de listas, menus e linhas de tabela. O texto sobe
      um degrau, para o item se destacar dos outros. */
-  --accent: light-dark(#e9ecf1, #273042);
+  --accent: light-dark(#e9ecf1, #2f2c29);
   --accent-foreground: var(--foreground-strong);
 
   /* Bordas. `--border` é decorativa; `--input` contorna campos e precisa
      de 3:1 sobre card e background (WCAG 1.4.11). */
-  --border: light-dark(#d8dce4, #3a4356);
-  --input: light-dark(#858e9e, #6b7489);
-  --input-hover: light-dark(#5c6475, #8790a3);
+  --border: light-dark(#d8dce4, #33302c);
+  --input: light-dark(#858e9e, #7a746d);
+  --input-hover: light-dark(#5c6475, #958f87);
 
   /* Anel de foco. */
   --ring: light-dark(#9c4a22, #e8a57c);
@@ -90,22 +91,22 @@
 
   --destructive: light-dark(#96183c, #f08da5);
   --destructive-hover: light-dark(#7d1432, #f5a8ba);
-  --destructive-foreground: light-dark(#fdfdfc, #1c2230);
+  --destructive-foreground: light-dark(#fdfdfc, #1c1a18);
   --destructive-soft: light-dark(#fbdce4, #3d1a26);
   --destructive-soft-foreground: light-dark(#96183c, #f5a8ba);
 
   --success: light-dark(#176b45, #6fd4a1);
-  --success-foreground: light-dark(#fdfdfc, #1c2230);
+  --success-foreground: light-dark(#fdfdfc, #1c1a18);
   --success-soft: light-dark(#d9f2e4, #15352a);
   --success-soft-foreground: light-dark(#176b45, #8fe0b6);
 
   --warning: light-dark(#5f4b00, #f2cf5b);
-  --warning-foreground: light-dark(#fdfdfc, #1c2230);
+  --warning-foreground: light-dark(#fdfdfc, #1c1a18);
   --warning-soft: light-dark(#fff0b3, #3a3214);
   --warning-soft-foreground: light-dark(#5f4b00, #f5d97c);
 
   --info: light-dark(#1e4fb8, #8db0ff);
-  --info-foreground: light-dark(#fdfdfc, #1c2230);
+  --info-foreground: light-dark(#fdfdfc, #1c1a18);
   --info-soft: light-dark(#dce7ff, #1b2a4d);
   --info-soft-foreground: light-dark(#1e4fb8, #a9c3ff);
 
@@ -117,19 +118,19 @@
   --chart-2: light-dark(#1e4fb8, #8db0ff);
   --chart-3: light-dark(#176b45, #6fd4a1);
   --chart-4: light-dark(#b8860b, #f2cf5b);
-  --chart-5: light-dark(#5c6475, #a3abba);
+  --chart-5: light-dark(#5c6475, #a5a09a);
 
   /* ---------------------------------------------------------------- */
   /* Sidebar                                                          */
   /* ---------------------------------------------------------------- */
 
-  --sidebar: light-dark(#f0f2f5, #1c2230);
+  --sidebar: light-dark(#f0f2f5, #0c0b0b);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: light-dark(#9c4a22, #e8a57c);
-  --sidebar-primary-foreground: light-dark(#fdfdfc, #1c2230);
-  --sidebar-accent: light-dark(#dde2ea, #273042);
+  --sidebar-primary-foreground: light-dark(#fdfdfc, #1c1a18);
+  --sidebar-accent: light-dark(#dde2ea, #232120);
   --sidebar-accent-foreground: var(--foreground-strong);
-  --sidebar-border: light-dark(#d8dce4, #3a4356);
+  --sidebar-border: light-dark(#d8dce4, #2b2926);
   --sidebar-ring: light-dark(#9c4a22, #e8a57c);
 
   /* ---------------------------------------------------------------- */

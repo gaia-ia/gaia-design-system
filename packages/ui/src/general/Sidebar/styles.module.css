@@ -88,6 +88,21 @@
   width: 100%;
 }
 
+.mobile[data-mobile-size="full"] {
+  width: 100%;
+  max-width: none;
+  border: 0;
+}
+
+/* Espaço do botão de fechar, no canto do painel. */
+.mobile[data-mobile-size="full"] .header {
+  padding-right: 3.5rem;
+}
+
+.mobile[data-mobile-size="full"] .inner:not(:has(> .header)) {
+  padding-top: 3rem;
+}
+
 /* -------------------- Partes -------------------- */
 
 .header,
@@ -103,9 +118,14 @@
 }
 
 .separator {
-  width: auto;
   margin-inline: 8px;
   background-color: var(--sidebar-border);
+}
+
+/* [data-slot] para vencer o width: 100% do Separator, que somado à margem
+   passaria da borda. */
+.separator[data-slot][data-orientation="horizontal"] {
+  width: auto;
 }
 
 .content {

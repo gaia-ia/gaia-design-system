@@ -99,7 +99,7 @@ const logoStyle: CSSProperties = {
 
 /** O que dá para mudar no painel Controls. */
 type StoryArgs = Required<Pick<SidebarProps, "side" | "collapsible">> &
-  Pick<SidebarProps, "mobileTitle"> & {
+  Pick<SidebarProps, "mobileTitle" | "mobileSize" | "mobileCloseLabel"> & {
     open: boolean;
     mobile: boolean;
     showHeader: boolean;
@@ -227,6 +227,8 @@ const App = ({
         side={args.side}
         collapsible={args.collapsible}
         mobileTitle={args.mobileTitle}
+        mobileSize={args.mobileSize}
+        mobileCloseLabel={args.mobileCloseLabel}
       >
         {show.header && (
           <SidebarHeader>
@@ -415,6 +417,21 @@ const meta: Meta<StoryArgs> = {
       table: { category: "Sidebar" },
       if: { arg: "mobile" },
     },
+    mobileSize: {
+      control: { type: "inline-radio" },
+      options: ["panel", "full"],
+      description:
+        "Tamanho no celular: `panel` cobre parte da tela, `full` cobre a tela inteira e mostra um botão de fechar",
+      table: { category: "Sidebar" },
+      if: { arg: "mobile" },
+    },
+    mobileCloseLabel: {
+      control: { type: "text" },
+      description:
+        "Nome do botão de fechar do `full`, lido pelo leitor de tela",
+      table: { category: "Sidebar" },
+      if: { arg: "mobileSize", eq: "full" },
+    },
     mobile: {
       control: { type: "boolean" },
       description:
@@ -489,6 +506,12 @@ export const Recolhida: Story = {
 /** Abaixo de `mobileBreakpoint`, abre como painel pelo `SidebarTrigger`. */
 export const Celular: Story = {
   args: { mobile: true },
+};
+
+/** Com `mobileSize="full"`, o menu do celular cobre a tela inteira. */
+export const CelularTelaInteira: Story = {
+  name: "Celular em tela inteira",
+  args: { mobile: true, mobileSize: "full" },
 };
 
 /** O mínimo: uma lista de links, sem rodapé; recolhida, some da tela. */
