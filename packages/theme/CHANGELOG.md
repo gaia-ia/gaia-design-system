@@ -1,5 +1,11 @@
 # @gaia-dev/theme
 
+## 3.1.0
+
+### Minor Changes
+
+- ed8c5ff: Modo escuro em grafite: fundos, bordas e textos neutros deixam de ser azulados e combinam com o bronze. A sidebar passa a ser mais escura que o fundo da página. Os nomes dos tokens, o modo claro e as cores de destaque não mudam.
+
 ## 3.0.2
 
 ### Patch Changes

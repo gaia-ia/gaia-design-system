@@ -1,5 +1,16 @@
 # @gaia-dev/ui
 
+## 6.1.0
+
+### Minor Changes
+
+- f916edf: `Sidebar`: `mobileSize="full"` abre o menu do celular na tela inteira, com um botão de fechar (`mobileCloseLabel`). O padrão continua sendo o painel que cobre parte da tela.
+
+### Patch Changes
+
+- 6b32113: `Sidebar`: no celular, um único Esc fecha o painel mesmo com o foco em um item com `tooltip`.
+- 55f78ae: `Sidebar`: o `SidebarSeparator` não passa mais da borda direita, e fechar o painel do celular devolve o foco ao `SidebarTrigger` que o abriu.
+
 ## 6.0.2
 
 ### Patch Changes
