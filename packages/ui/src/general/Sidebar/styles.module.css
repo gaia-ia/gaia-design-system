@@ -88,6 +88,21 @@
   width: 100%;
 }
 
+.mobile[data-mobile-size="full"] {
+  width: 100%;
+  max-width: none;
+  border: 0;
+}
+
+/* Espaço do botão de fechar, no canto do painel. */
+.mobile[data-mobile-size="full"] .header {
+  padding-right: 3.5rem;
+}
+
+.mobile[data-mobile-size="full"] .inner:not(:has(> .header)) {
+  padding-top: 3rem;
+}
+
 /* -------------------- Partes -------------------- */
 
 .header,

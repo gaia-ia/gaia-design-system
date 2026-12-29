@@ -181,7 +181,8 @@ function SidebarProvider({
 /**
  * A barra lateral. No desktop ocupa a altura da tela e recolhe conforme
  * `collapsible`; abaixo do `mobileBreakpoint` vira um painel (Sheet) que abre
- * pelo `SidebarTrigger`. O conteúdo é livre: monte com `SidebarHeader`,
+ * pelo `SidebarTrigger`, em parte da tela ou, com `mobileSize="full"`, na tela
+ * inteira. O conteúdo é livre: monte com `SidebarHeader`,
  * `SidebarContent`, `SidebarFooter` e as partes de menu.
  *
  * @component
@@ -199,6 +200,8 @@ function Sidebar({
   side = "left",
   collapsible = "icon",
   mobileTitle = "Menu",
+  mobileSize = "panel",
+  mobileCloseLabel = "Fechar menu",
   className,
   children,
   ...props
@@ -222,10 +225,13 @@ function Sidebar({
       <Sheet open={openMobile} onOpenChange={setOpenMobile}>
         <SheetContent
           side={side}
-          showCloseButton={false}
+          // Em tela inteira não sobra fundo para tocar e fechar.
+          showCloseButton={mobileSize === "full"}
+          closeLabel={mobileCloseLabel}
           aria-describedby={undefined}
           data-slot="sidebar"
           data-mobile="true"
+          data-mobile-size={mobileSize}
           className={clsx(styles.mobile, className)}
           onOpenAutoFocus={() => {
             // Aberto sem o SidebarTrigger (atalho, setOpenMobile): volta para

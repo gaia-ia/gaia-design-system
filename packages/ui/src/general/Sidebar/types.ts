@@ -43,6 +43,13 @@ export type SidebarProps = React.ComponentProps<"div"> & {
   collapsible?: "icon" | "offcanvas" | "none";
   /** Nome acessível do painel no celular. Padrão: "Menu". */
   mobileTitle?: string;
+  /**
+   * Tamanho no celular: "panel" cobre parte da tela, "full" cobre a tela
+   * inteira e mostra um botão de fechar. Padrão: "panel".
+   */
+  mobileSize?: "panel" | "full";
+  /** Nome acessível do botão de fechar do "full". Padrão: "Fechar menu". */
+  mobileCloseLabel?: string;
 };
 
 export type SidebarGroupLabelProps = React.ComponentProps<"div"> & {
