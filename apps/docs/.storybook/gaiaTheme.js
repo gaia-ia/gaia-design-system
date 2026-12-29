@@ -50,23 +50,23 @@ export const gaiaDark = create({
   base: "dark",
   brandImage: "./gaia-logo-light.svg",
 
-  appBg: "#1c2230",
-  appContentBg: "#151a25",
-  appPreviewBg: "#151a25",
-  appBorderColor: "#3a4356",
+  appBg: "#0c0b0b",
+  appContentBg: "#131211",
+  appPreviewBg: "#131211",
+  appBorderColor: "#33302c",
 
-  textColor: "#fafbfd",
-  textInverseColor: "#1c2230",
-  textMutedColor: "#a3abba",
+  textColor: "#faf9f7",
+  textInverseColor: "#1c1a18",
+  textMutedColor: "#a5a09a",
 
-  barBg: "#1c2230",
-  barTextColor: "#a3abba",
+  barBg: "#1c1b19",
+  barTextColor: "#a5a09a",
   barSelectedColor: "#e8a57c",
   barHoverColor: "#e8a57c",
 
-  inputBg: "#1c2230",
-  inputBorder: "#6b7489",
-  inputTextColor: "#fafbfd",
+  inputBg: "#1c1b19",
+  inputBorder: "#7a746d",
+  inputTextColor: "#faf9f7",
 });
 
 /** "Lado a lado" mostra os dois temas; a moldura fica no claro. */

@@ -148,7 +148,7 @@ const ComponentDecorator = (Story: StoryFn, context: StoryContext) => {
   - Shape/type/motion: `--radius` (derived `--radius-xs..2xl`, `--radius-full`), `--shadow-xs..xl`, `--font-sans|heading|mono`, `--text-xs..5xl`, `--font-weight-*`, `--ring-width`, `--ring-offset`, `--duration-*`, `--ease-*`
 - Focus: `outline: var(--ring-width) solid var(--ring); outline-offset: var(--ring-offset)`. Invalid field: `[aria-invalid="true"] { border-color: var(--destructive) }`.
 - Light/dark via CSS `light-dark()`; `.light` / `.dark` classes force a mode.
-- Starting palette: "bronze" (ink `#1C2230`, background `#F6F7F9`, bronze `#9C4A22`); fonts Inter + JetBrains Mono.
+- Starting palette: "bronze" (ink `#1C2230`, background `#F6F7F9`, bronze `#9C4A22`; dark neutrals are graphite, background `#131211`); fonts Inter + JetBrains Mono.
 - Old `--color-*` tokens (v5) → see `packages/theme/MIGRATION.md`; `@gaia-dev/theme/legacy.css` aliases them for apps mid-migration. Never use them inside `packages/ui`.
 
 ## Versioning & Release

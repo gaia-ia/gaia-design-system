@@ -60,10 +60,10 @@ export const palettes: Palette[] = [
   {
     id: "grafite",
     label: "Grafite",
-    primary: ["#1c2230", "#fafbfd"],
-    hover: ["#363e50", "#d5dae3"],
-    soft: ["#e9ecf1", "#273042"],
-    softForeground: ["#1c2230", "#fafbfd"],
+    primary: ["#1c2230", "#faf9f7"],
+    hover: ["#363e50", "#d9d6d1"],
+    soft: ["#e9ecf1", "#2b2926"],
+    softForeground: ["#1c2230", "#faf9f7"],
   },
 ];
 
