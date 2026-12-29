@@ -103,9 +103,14 @@
 }
 
 .separator {
-  width: auto;
   margin-inline: 8px;
   background-color: var(--sidebar-border);
+}
+
+/* [data-slot] para vencer o width: 100% do Separator, que somado à margem
+   passaria da borda. */
+.separator[data-slot][data-orientation="horizontal"] {
+  width: auto;
 }
 
 .content {

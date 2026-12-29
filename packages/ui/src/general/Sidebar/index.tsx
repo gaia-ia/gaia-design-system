@@ -41,6 +41,13 @@ const SidebarLayoutContext = React.createContext<
 >({ side: "left", collapsible: "icon" });
 
 /**
+ * Quem abriu o painel do celular, para o foco voltar a ele ao fechar. Interno:
+ * o painel é controlado e não tem um `Trigger` do Radix para cuidar disso.
+ */
+const SidebarOpenerContext =
+  React.createContext<React.MutableRefObject<HTMLElement | null> | null>(null);
+
+/**
  * Estado da sidebar (aberta, recolhida, celular) e a função de alternar.
  * Só funciona dentro de um `SidebarProvider`.
  *
@@ -96,6 +103,7 @@ function SidebarProvider({
   const { width } = useWindowSize();
   const isMobile = Boolean(width && width < mobileBreakpoint);
   const [openMobile, setOpenMobile] = React.useState(false);
+  const openerRef = React.useRef<HTMLElement | null>(null);
   const [openState, setOpenState] = React.useState(
     () => readStored(storageKey) ?? defaultOpen,
   );
@@ -155,15 +163,17 @@ function SidebarProvider({
 
   return (
     <SidebarContext.Provider value={value}>
-      <TooltipProvider delayDuration={0}>
-        <div
-          data-slot="sidebar-wrapper"
-          className={clsx(styles.wrapper, className)}
-          {...props}
-        >
-          {children}
-        </div>
-      </TooltipProvider>
+      <SidebarOpenerContext.Provider value={openerRef}>
+        <TooltipProvider delayDuration={0}>
+          <div
+            data-slot="sidebar-wrapper"
+            className={clsx(styles.wrapper, className)}
+            {...props}
+          >
+            {children}
+          </div>
+        </TooltipProvider>
+      </SidebarOpenerContext.Provider>
     </SidebarContext.Provider>
   );
 }
@@ -194,6 +204,7 @@ function Sidebar({
   ...props
 }: SidebarProps) {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
+  const openerRef = React.useContext(SidebarOpenerContext);
   const layout = React.useMemo(
     () => ({ side, collapsible }),
     [side, collapsible],
@@ -216,6 +227,22 @@ function Sidebar({
           data-slot="sidebar"
           data-mobile="true"
           className={clsx(styles.mobile, className)}
+          onOpenAutoFocus={() => {
+            // Aberto sem o SidebarTrigger (atalho, setOpenMobile): volta para
+            // onde o foco estava.
+            if (openerRef && !openerRef.current) {
+              openerRef.current = document.activeElement as HTMLElement | null;
+            }
+          }}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            // Se a página já levou o foco para outro lugar (ex.: um diálogo
+            // aberto por um item do menu), não o toma de volta.
+            const active = document.activeElement;
+            if (!openerRef || (active && active !== document.body)) return;
+            openerRef.current?.focus();
+            openerRef.current = null;
+          }}
           {...props}
         >
           <SheetTitle className={styles.srOnly}>{mobileTitle}</SheetTitle>
@@ -256,7 +283,8 @@ function SidebarTrigger({
   "aria-label": ariaLabel = "Alternar menu lateral",
   ...props
 }: React.ComponentProps<typeof Button>) {
-  const { toggleSidebar } = useSidebar();
+  const { isMobile, openMobile, toggleSidebar } = useSidebar();
+  const openerRef = React.useContext(SidebarOpenerContext);
 
   return (
     <Button
@@ -267,6 +295,11 @@ function SidebarTrigger({
       aria-label={ariaLabel}
       onClick={(event) => {
         onClick?.(event);
+        // Pelo evento, e não por document.activeElement: o Safari não foca
+        // botões ao clicar.
+        if (openerRef && isMobile && !openMobile) {
+          openerRef.current = event.currentTarget;
+        }
         toggleSidebar();
       }}
       {...props}
