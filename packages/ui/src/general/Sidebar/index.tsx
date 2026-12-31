@@ -4,7 +4,7 @@ import * as React from "react";
 
 import { Button } from "../../buttons/Button";
 import clsx from "../../utils/clsx";
-import { useMediaQuery } from "../../utils/useMediaQuery";
+import { useIsNarrow } from "../../utils/useIsNarrow";
 import { Avatar, AvatarFallback, AvatarImage } from "../Avatar";
 import {
   DropdownMenu,
@@ -100,7 +100,7 @@ function SidebarProvider({
   children,
   ...props
 }: SidebarProviderProps) {
-  const isMobile = useMediaQuery(`(max-width: ${mobileBreakpoint - 0.02}px)`);
+  const isMobile = useIsNarrow(mobileBreakpoint);
   const [openMobile, setOpenMobile] = React.useState(false);
   const openerRef = React.useRef<HTMLElement | null>(null);
   const [openState, setOpenState] = React.useState(
