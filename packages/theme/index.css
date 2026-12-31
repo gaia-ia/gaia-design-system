@@ -17,7 +17,7 @@
  * #F6F7F9, bronze #9C4A22). No escuro, os neutros são grafite
  * (fundo #131211), sem azul. É ponto de partida para o time de design.
  */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap");
+@import "./fonts.css";
 
 :root {
   color-scheme: light dark;
@@ -48,38 +48,46 @@
   --card-foreground: var(--foreground);
 
   /* Camadas flutuantes: popover, menu, select, dialog. */
-  --popover: light-dark(#fdfdfc, #211f1d);
+  --popover: light-dark(#fdfdfc, #262421);
   --popover-foreground: var(--foreground);
 
-  /* Ação principal (bronze). 6:1 com o texto no claro, 8,3:1 no escuro. */
+  /* Ação principal (bronze). Troque só `--primary` e `--primary-hover`: a
+     versão suave, o foco, a sidebar e o primeiro gráfico derivam daqui.
+     6:1 com o texto no claro, 8,3:1 no escuro. */
   --primary: light-dark(#9c4a22, #e8a57c);
   --primary-hover: light-dark(#833d1b, #f0b994);
   --primary-foreground: light-dark(#fdfdfc, #1c1a18);
-  /* Versão suave: item selecionado, badge, destaque leve. */
-  --primary-soft: light-dark(#f6e7de, #3a2419);
-  --primary-soft-foreground: light-dark(#7a3818, #f0b994);
+  /* Versão suave: item selecionado, botão ligado, badge, destaque leve. */
+  --primary-soft: light-dark(
+    color-mix(in oklab, var(--primary) 12%, #fdfdfc),
+    color-mix(in oklab, var(--primary) 20%, #131211)
+  );
+  --primary-soft-foreground: light-dark(
+    color-mix(in oklab, var(--primary) 85%, #000000),
+    color-mix(in oklab, var(--primary) 80%, #ffffff)
+  );
 
   /* Ação secundária e controles neutros (botão secundário, tabs, chips). */
-  --secondary: light-dark(#e9ecf1, #2b2926);
-  --secondary-hover: light-dark(#dde2ea, #383531);
+  --secondary: light-dark(#e9ecf1, #302d2a);
+  --secondary-hover: light-dark(#dde2ea, #3e3a36);
   --secondary-foreground: var(--foreground);
 
   /* Fundos discretos. O texto de apoio é `--muted-foreground`, lá em cima. */
-  --muted: light-dark(#e9ecf1, #2b2926);
+  --muted: light-dark(#e9ecf1, #302d2a);
 
   /* Hover e item em foco de listas, menus e linhas de tabela. O texto sobe
      um degrau, para o item se destacar dos outros. */
-  --accent: light-dark(#e9ecf1, #2f2c29);
+  --accent: light-dark(#e0e4eb, #393531);
   --accent-foreground: var(--foreground-strong);
 
   /* Bordas. `--border` é decorativa; `--input` contorna campos e precisa
-     de 3:1 sobre card e background (WCAG 1.4.11). */
-  --border: light-dark(#d8dce4, #33302c);
-  --input: light-dark(#858e9e, #7a746d);
-  --input-hover: light-dark(#5c6475, #958f87);
+     de 3:1 sobre background, card, popover e muted (WCAG 1.4.11). */
+  --border: light-dark(#d8dce4, #383531);
+  --input: light-dark(#7d8696, #867f77);
+  --input-hover: light-dark(#5c6475, #a5a09a);
 
   /* Anel de foco. */
-  --ring: light-dark(#9c4a22, #e8a57c);
+  --ring: var(--primary);
 
   /* Fundo de overlay de dialog, sheet e drawer. */
   --overlay: light-dark(rgb(28 34 48 / 0.5), rgb(0 0 0 / 0.6));
@@ -89,11 +97,11 @@
   /* Forte (texto, ícone, preenchimento) + suave (fundo de alerta).   */
   /* ---------------------------------------------------------------- */
 
-  --destructive: light-dark(#96183c, #f08da5);
-  --destructive-hover: light-dark(#7d1432, #f5a8ba);
+  --destructive: light-dark(#c80f42, #ff6e80);
+  --destructive-hover: light-dark(#a80b36, #ff8f9c);
   --destructive-foreground: light-dark(#fdfdfc, #1c1a18);
-  --destructive-soft: light-dark(#fbdce4, #3d1a26);
-  --destructive-soft-foreground: light-dark(#96183c, #f5a8ba);
+  --destructive-soft: light-dark(#fde3e8, #3d1a22);
+  --destructive-soft-foreground: light-dark(#a80b36, #ff9aa6);
 
   --success: light-dark(#176b45, #6fd4a1);
   --success-foreground: light-dark(#fdfdfc, #1c1a18);
@@ -114,10 +122,10 @@
   /* Gráficos                                                         */
   /* ---------------------------------------------------------------- */
 
-  --chart-1: light-dark(#9c4a22, #e8a57c);
+  --chart-1: var(--primary);
   --chart-2: light-dark(#1e4fb8, #8db0ff);
   --chart-3: light-dark(#176b45, #6fd4a1);
-  --chart-4: light-dark(#b8860b, #f2cf5b);
+  --chart-4: light-dark(#a87a0a, #f2cf5b);
   --chart-5: light-dark(#5c6475, #a5a09a);
 
   /* ---------------------------------------------------------------- */
@@ -126,12 +134,12 @@
 
   --sidebar: light-dark(#f0f2f5, #0c0b0b);
   --sidebar-foreground: var(--foreground);
-  --sidebar-primary: light-dark(#9c4a22, #e8a57c);
-  --sidebar-primary-foreground: light-dark(#fdfdfc, #1c1a18);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
   --sidebar-accent: light-dark(#dde2ea, #232120);
   --sidebar-accent-foreground: var(--foreground-strong);
   --sidebar-border: light-dark(#d8dce4, #2b2926);
-  --sidebar-ring: light-dark(#9c4a22, #e8a57c);
+  --sidebar-ring: var(--ring);
 
   /* ---------------------------------------------------------------- */
   /* Tipografia                                                       */
@@ -175,17 +183,49 @@
   --radius-full: 9999px;
 
   /* ---------------------------------------------------------------- */
+  /* Tamanho e espaço                                                 */
+  /* ---------------------------------------------------------------- */
+
+  /* Altura dos controles: botão, campo, select e toggle do mesmo tamanho
+     ficam alinhados lado a lado. */
+  --control-xs: 1.5rem;
+  --control-sm: 2rem;
+  --control: 2.25rem;
+  --control-lg: 2.5rem;
+
+  /* Texto digitado nos campos. Vira 1rem em tela de toque, porque abaixo
+     disso o iOS dá zoom ao focar. */
+  --text-field: var(--text-sm);
+
+  /* Ícone dentro de controles e menus. */
+  --icon-sm: 0.875rem;
+  --icon: 1rem;
+
+  /* Espaços: distância entre itens e respiro interno. */
+  --space-0-5: 0.125rem;
+  --space-1: 0.25rem;
+  --space-1-5: 0.375rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+
+  /* ---------------------------------------------------------------- */
   /* Elevação                                                         */
   /* ---------------------------------------------------------------- */
 
   --shadow-xs: 0 1px 2px rgb(28 34 48 / 0.05);
   --shadow-sm: 0 1px 3px rgb(28 34 48 / 0.1), 0 1px 2px rgb(28 34 48 / 0.06);
-  --shadow-md: 0 4px 6px -1px rgb(28 34 48 / 0.1),
-    0 2px 4px -2px rgb(28 34 48 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(28 34 48 / 0.1),
-    0 4px 6px -4px rgb(28 34 48 / 0.1);
-  --shadow-xl: 0 20px 25px -5px rgb(28 34 48 / 0.1),
-    0 8px 10px -6px rgb(28 34 48 / 0.1);
+  --shadow-md:
+    0 4px 6px -1px rgb(28 34 48 / 0.1), 0 2px 4px -2px rgb(28 34 48 / 0.1);
+  --shadow-lg:
+    0 10px 15px -3px rgb(28 34 48 / 0.1), 0 4px 6px -4px rgb(28 34 48 / 0.1);
+  --shadow-xl:
+    0 20px 25px -5px rgb(28 34 48 / 0.1), 0 8px 10px -6px rgb(28 34 48 / 0.1);
+
+  /* Camada de tudo que flutua: dialog, menu, popover e tooltip. O valor é um
+     só de propósito: quem abre por último fica por cima. */
+  --z-overlay: 50;
 
   /* ---------------------------------------------------------------- */
   /* Foco e movimento                                                 */
@@ -197,8 +237,27 @@
   --duration-fast: 120ms;
   --duration-normal: 160ms;
   --duration-slow: 240ms;
+  /* Uma volta do Spinner. Indica espera, então não zera com movimento
+     reduzido. */
+  --duration-loop: 960ms;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Movimento reduzido: as transições e entradas terminam na hora. 1ms, e não
+   0, para os eventos de fim de animação continuarem disparando. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 1ms;
+    --duration-normal: 1ms;
+    --duration-slow: 1ms;
+  }
+}
+
+@media (pointer: coarse) {
+  :root {
+    --text-field: 1rem;
+  }
 }
 
 /* Força um modo num trecho da página (ou no <html>). */
