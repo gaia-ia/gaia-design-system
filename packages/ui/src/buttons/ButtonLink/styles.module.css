@@ -103,8 +103,8 @@
 
 .button.extra_large,
 .button.large {
-  padding: 8px 16px;
-  gap: 12px;
+  padding: var(--space-2) var(--space-4);
+  gap: var(--space-3);
 }
 
 .button.extra_large svg {
@@ -118,7 +118,7 @@
 }
 
 .button.small {
-  padding: 6px 16px;
+  padding: var(--space-1-5) var(--space-4);
   gap: 10px;
 }
 

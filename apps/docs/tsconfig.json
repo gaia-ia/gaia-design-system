@@ -1,5 +1,8 @@
 {
   "extends": "@gaia-dev/typescript-config/react-app.json",
+  "compilerOptions": {
+    "paths": { "@gaia-dev/ui": ["../../packages/ui/src/index.ts"] }
+  },
   "include": ["."],
   "exclude": ["dist", "build", "node_modules"]
 }

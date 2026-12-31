@@ -21,7 +21,7 @@ export default function Example() {
         <TableRow>
           <TableHead>Fatura</TableHead>
           <TableHead>Situação</TableHead>
-          <TableHead style={{ textAlign: "right" }}>Total</TableHead>
+          <TableHead numeric>Total</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -31,7 +31,7 @@ export default function Example() {
             <TableCell>
               <Badge variant={row.variant}>{row.status}</Badge>
             </TableCell>
-            <TableCell style={{ textAlign: "right" }}>{row.total}</TableCell>
+            <TableCell numeric>{row.total}</TableCell>
           </TableRow>
         ))}
       </TableBody>

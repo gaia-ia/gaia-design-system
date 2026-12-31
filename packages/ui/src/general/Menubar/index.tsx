@@ -3,6 +3,7 @@ import { Menubar as MenubarPrimitive } from "radix-ui";
 import * as React from "react";
 
 import clsx from "../../utils/clsx";
+import menuStyles from "../../utils/menu.module.css";
 import { usePortalContainer } from "../../utils/portalContainer";
 import styles from "./styles.module.css";
 import {
@@ -175,7 +176,7 @@ function MenubarContent({
         align={align}
         alignOffset={alignOffset}
         sideOffset={sideOffset}
-        className={clsx(styles.content, className)}
+        className={clsx(menuStyles.content, styles.content, className)}
         {...props}
       />
     </MenubarPortal>
@@ -205,7 +206,7 @@ function MenubarItem({
       data-slot="menubar-item"
       data-inset={inset}
       data-variant={variant}
-      className={clsx(styles.item, className)}
+      className={clsx(menuStyles.item, className)}
       {...props}
     />
   );
@@ -233,11 +234,11 @@ function MenubarCheckboxItem({
   return (
     <MenubarPrimitive.CheckboxItem
       data-slot="menubar-checkbox-item"
-      className={clsx(styles.item, styles.indicatorItem, className)}
+      className={clsx(menuStyles.item, menuStyles.indicatorItem, className)}
       checked={checked}
       {...props}
     >
-      <span className={styles.indicator}>
+      <span className={menuStyles.indicator}>
         <MenubarPrimitive.ItemIndicator>
           <CheckIcon />
         </MenubarPrimitive.ItemIndicator>
@@ -266,12 +267,12 @@ function MenubarRadioItem({
   return (
     <MenubarPrimitive.RadioItem
       data-slot="menubar-radio-item"
-      className={clsx(styles.item, styles.indicatorItem, className)}
+      className={clsx(menuStyles.item, menuStyles.indicatorItem, className)}
       {...props}
     >
-      <span className={styles.indicator}>
+      <span className={menuStyles.indicator}>
         <MenubarPrimitive.ItemIndicator>
-          <CircleIcon className={styles.radioDot} />
+          <CircleIcon className={menuStyles.radioDot} />
         </MenubarPrimitive.ItemIndicator>
       </span>
       {children}
@@ -295,7 +296,7 @@ function MenubarLabel({ className, inset, ...props }: MenubarLabelProps) {
     <MenubarPrimitive.Label
       data-slot="menubar-label"
       data-inset={inset}
-      className={clsx(styles.label, className)}
+      className={clsx(menuStyles.label, className)}
       {...props}
     />
   );
@@ -315,7 +316,7 @@ function MenubarSeparator({ className, ...props }: MenubarSeparatorProps) {
   return (
     <MenubarPrimitive.Separator
       data-slot="menubar-separator"
-      className={clsx(styles.separator, className)}
+      className={clsx(menuStyles.separator, className)}
       {...props}
     />
   );
@@ -335,7 +336,7 @@ function MenubarShortcut({ className, ...props }: MenubarShortcutProps) {
   return (
     <span
       data-slot="menubar-shortcut"
-      className={clsx(styles.shortcut, className)}
+      className={clsx(menuStyles.shortcut, className)}
       {...props}
     />
   );
@@ -379,11 +380,11 @@ function MenubarSubTrigger({
     <MenubarPrimitive.SubTrigger
       data-slot="menubar-sub-trigger"
       data-inset={inset}
-      className={clsx(styles.item, styles.subTrigger, className)}
+      className={clsx(menuStyles.item, menuStyles.subTrigger, className)}
       {...props}
     >
       {children}
-      <ChevronRightIcon className={styles.chevron} />
+      <ChevronRightIcon className={menuStyles.chevron} />
     </MenubarPrimitive.SubTrigger>
   );
 }
@@ -405,7 +406,7 @@ function MenubarSubContent({ className, ...props }: MenubarSubContentProps) {
     <MenubarPortal>
       <MenubarPrimitive.SubContent
         data-slot="menubar-sub-content"
-        className={clsx(styles.content, styles.subContent, className)}
+        className={clsx(menuStyles.content, menuStyles.subContent, className)}
         {...props}
       />
     </MenubarPortal>

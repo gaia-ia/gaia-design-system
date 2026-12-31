@@ -1,10 +1,10 @@
-import { CheckIcon, ChevronRightIcon } from "lucide-react";
+import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react";
 import { ContextMenu as ContextMenuPrimitive } from "radix-ui";
 import * as React from "react";
 
 import clsx from "../../utils/clsx";
+import styles from "../../utils/menu.module.css";
 import { usePortalContainer } from "../../utils/portalContainer";
-import styles from "./styles.module.css";
 
 /**
  * Root component for the context menu system.
@@ -195,12 +195,12 @@ function ContextMenuCheckboxItem({
     <ContextMenuPrimitive.CheckboxItem
       data-slot="context-menu-checkbox-item"
       data-inset={inset}
-      className={clsx(styles.checkboxItem, className)}
+      className={clsx(styles.item, styles.indicatorItem, className)}
       checked={checked}
       {...props}
     >
       <span
-        className={styles.indicatorWrapper}
+        className={styles.indicator}
         data-slot="context-menu-checkbox-item-indicator"
       >
         <ContextMenuPrimitive.ItemIndicator>
@@ -239,7 +239,7 @@ function ContextMenuRadioGroup({
 /**
  * A radio-style menu item that belongs to a `ContextMenuRadioGroup`.
  *
- * Displays a `CheckIcon` indicator when selected.
+ * Displays a filled `CircleIcon` indicator (left side) when selected.
  *
  * @component
  * @param {React.ComponentProps<typeof ContextMenuPrimitive.RadioItem>} props - RadioItem props.
@@ -262,15 +262,15 @@ function ContextMenuRadioItem({
     <ContextMenuPrimitive.RadioItem
       data-slot="context-menu-radio-item"
       data-inset={inset}
-      className={clsx(styles.radioItem, className)}
+      className={clsx(styles.item, styles.indicatorItem, className)}
       {...props}
     >
       <span
-        className={styles.indicatorWrapper}
+        className={styles.indicator}
         data-slot="context-menu-radio-item-indicator"
       >
         <ContextMenuPrimitive.ItemIndicator>
-          <CheckIcon />
+          <CircleIcon className={styles.radioDot} />
         </ContextMenuPrimitive.ItemIndicator>
       </span>
       {children}
@@ -411,7 +411,7 @@ function ContextMenuSubTrigger({
     <ContextMenuPrimitive.SubTrigger
       data-slot="context-menu-sub-trigger"
       data-inset={inset}
-      className={clsx(styles.subTrigger, className)}
+      className={clsx(styles.item, styles.subTrigger, className)}
       {...props}
     >
       {children}
@@ -440,7 +440,7 @@ function ContextMenuSubContent({
   return (
     <ContextMenuPrimitive.SubContent
       data-slot="context-menu-sub-content"
-      className={clsx(styles.subContent, className)}
+      className={clsx(styles.content, styles.subContent, className)}
       {...props}
     />
   );

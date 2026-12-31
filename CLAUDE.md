@@ -51,7 +51,7 @@ apps/
     src/catalog.ts       # One line per component: name, description, story id
     src/examples/        # One runnable example per component; the file is also the code shown
 packages/
-  ui/                    # @gaia-dev/ui — React components (tsup → ESM + CJS)
+  ui/                    # @gaia-dev/ui — React components (published from `dist`, ESM; `site` and `docs` read `src`)
   theme/                 # @gaia-dev/theme — CSS tokens (index.css, no build)
   eslint-config/         # Shared ESLint config (private)
   typescript-config/     # Shared TypeScript configs (private)
@@ -76,7 +76,7 @@ packages/ui/src/<category>/ComponentName/
 - `React.FC<ComponentNameProps>` for component definitions
 - Radix UI `Slot` + `asChild` prop for render delegation
 - `clsx` utility (local, at `src/utils/clsx.ts`) for conditional class names
-- CSS Modules with design tokens: `var(--color-primary-400)`, `var(--color-background-100)`, etc.
+- CSS Modules with design tokens: `var(--primary)`, `var(--muted)`, etc.
 - JSDoc on every component with `@component`, `@param`, `@returns`, `@example`
 - All components and types re-exported from `packages/ui/src/index.ts`
 
@@ -146,6 +146,11 @@ const ComponentDecorator = (Story: StoryFn, context: StoryContext) => {
   - Status: `--destructive`, `--success`, `--warning`, `--info` (each with `-foreground`, `-soft`, `-soft-foreground`; destructive also `-hover`)
   - Charts `--chart-1..5`; sidebar `--sidebar-*`
   - Shape/type/motion: `--radius` (derived `--radius-xs..2xl`, `--radius-full`), `--shadow-xs..xl`, `--font-sans|heading|mono`, `--text-xs..5xl`, `--font-weight-*`, `--ring-width`, `--ring-offset`, `--duration-*`, `--ease-*`
+  - Size/space: `--control` (field and button height; `-xs`, `-sm`, `-lg`), `--space-*`, `--icon`, `--icon-sm`, `--text-field` (1rem on touch, so iOS does not zoom), `--z-overlay`
+  - `--ring`, `--chart-1`, `--sidebar-primary*`, `--sidebar-ring` and `--primary-soft*` derive from `--primary`: rebranding is changing `--primary`, `--primary-hover` and `--primary-foreground`
+- `DropdownMenu`, `ContextMenu` and `Menubar` share `packages/ui/src/utils/menu.module.css`.
+- Fonts ship inside `packages/theme/fonts/` (declared in `fonts.css`); nothing loads from Google.
+- Built-in texts default to Portuguese and can be overridden by props.
 - Focus: `outline: var(--ring-width) solid var(--ring); outline-offset: var(--ring-offset)`. Invalid field: `[aria-invalid="true"] { border-color: var(--destructive) }`.
 - Light/dark via CSS `light-dark()`; `.light` / `.dark` classes force a mode.
 - Starting palette: "bronze" (ink `#1C2230`, background `#F6F7F9`, bronze `#9C4A22`; dark neutrals are graphite, background `#131211`); fonts Inter + JetBrains Mono.
@@ -163,4 +168,4 @@ Uses [Changesets](https://github.com/changesets/changesets):
 
 - **React 19**, **Radix UI** (headless primitives), **Lucide React** (icons)
 - **cmdk** (command menu), **Embla Carousel**, **React Day Picker**, **Recharts**, **Vaul** (drawer)
-- **Tsup** (bundler), **Storybook 8**, **Vite 5**, **TypeScript 5.5**
+- **Vite** (builds `packages/ui`: one JS and CSS file per module, `"use client"` added), **Tsup** (its types), **Storybook 8**, **Vite 5**, **TypeScript 5.5**

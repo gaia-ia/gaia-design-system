@@ -9,6 +9,7 @@ import {
   TableRow,
 } from "@gaia-dev/ui";
 import type { Meta, StoryObj } from "@storybook/react";
+import { useState } from "react";
 
 const meta: Meta<typeof Table> = {
   title: "Components/general/Table",
@@ -19,6 +20,11 @@ const meta: Meta<typeof Table> = {
       control: { type: "text" },
       description:
         'Nome acessível do contêiner com rolagem (`role="region"`). Padrão: "Tabela".',
+    },
+    density: {
+      control: { type: "radio" },
+      options: ["default", "compact"],
+      description: "Altura das linhas",
     },
   },
 };
@@ -43,7 +49,7 @@ export const Default: Story = {
           <TableHead>Fatura</TableHead>
           <TableHead>Status</TableHead>
           <TableHead>Método</TableHead>
-          <TableHead style={{ textAlign: "right" }}>Valor</TableHead>
+          <TableHead numeric>Valor</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -54,16 +60,14 @@ export const Default: Story = {
             </TableCell>
             <TableCell>{invoice.status}</TableCell>
             <TableCell>{invoice.method}</TableCell>
-            <TableCell style={{ textAlign: "right" }}>
-              {invoice.amount}
-            </TableCell>
+            <TableCell numeric>{invoice.amount}</TableCell>
           </TableRow>
         ))}
       </TableBody>
       <TableFooter>
         <TableRow>
           <TableCell colSpan={3}>Total</TableCell>
-          <TableCell style={{ textAlign: "right" }}>R$ 1.200,00</TableCell>
+          <TableCell numeric>R$ 1.200,00</TableCell>
         </TableRow>
       </TableFooter>
     </Table>
@@ -78,7 +82,7 @@ export const SelectedRow: Story = {
         <TableRow>
           <TableHead>Fatura</TableHead>
           <TableHead>Status</TableHead>
-          <TableHead style={{ textAlign: "right" }}>Valor</TableHead>
+          <TableHead numeric>Valor</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -89,12 +93,55 @@ export const SelectedRow: Story = {
           >
             <TableCell>{invoice.id}</TableCell>
             <TableCell>{invoice.status}</TableCell>
-            <TableCell style={{ textAlign: "right" }}>
-              {invoice.amount}
-            </TableCell>
+            <TableCell numeric>{invoice.amount}</TableCell>
           </TableRow>
         ))}
       </TableBody>
     </Table>
   ),
+};
+
+const files = [
+  { name: "Capa", size: 48 },
+  { name: "Banner", size: 1250 },
+  { name: "Vitrine", size: 310 },
+];
+
+const SortableFiles = () => {
+  const [sort, setSort] = useState<"ascending" | "descending">("descending");
+  const sign = sort === "ascending" ? 1 : -1;
+
+  return (
+    <Table density="compact" containerLabel="Arquivos">
+      <TableHeader>
+        <TableRow>
+          <TableHead>Arquivo</TableHead>
+          <TableHead
+            numeric
+            sort={sort}
+            onSort={() =>
+              setSort(sort === "ascending" ? "descending" : "ascending")
+            }
+          >
+            Tamanho (KB)
+          </TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {[...files]
+          .sort((a, b) => (a.size - b.size) * sign)
+          .map((file) => (
+            <TableRow key={file.name}>
+              <TableCell>{file.name}</TableCell>
+              <TableCell numeric>{file.size.toLocaleString("pt-BR")}</TableCell>
+            </TableRow>
+          ))}
+      </TableBody>
+    </Table>
+  );
+};
+
+/** Linhas baixas e coluna de número ordenável. Quem ordena os dados é o app. */
+export const CompactAndSortable: Story = {
+  render: () => <SortableFiles />,
 };

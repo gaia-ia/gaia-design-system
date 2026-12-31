@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react";
 
-import type { FileWithState } from "./types";
+import type { FileUploadLabels, FileWithState } from "./types";
 
 export interface FileUploadContextValue {
   files: FileWithState[];
@@ -11,6 +11,7 @@ export interface FileUploadContextValue {
   maxSize?: number;
   maxFiles?: number;
   invalid: boolean;
+  labels: FileUploadLabels;
   openFileDialog: () => void;
   addFiles: (files: File[]) => void;
   removeFile: (id: string) => void;

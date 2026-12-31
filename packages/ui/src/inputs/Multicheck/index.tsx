@@ -10,160 +10,92 @@ import {
   CommandItem,
   CommandList,
 } from "../../general/Command";
-import { Popover, PopoverContent, PopoverTrigger } from "../../general/Popover";
+import {
+  Popover,
+  PopoverAnchor,
+  PopoverContent,
+  PopoverTrigger,
+} from "../../general/Popover";
 import { Body } from "../../typography/Body";
+import clsx from "../../utils/clsx";
 import styles from "./styles.module.css";
 import { MulticheckProps } from "./types";
 
 /**
- * A searchable multi-select combobox component that lets users pick multiple options
- * and displays the current selections as removable badges.
+ * Campo de seleção múltipla com busca. O que foi escolhido aparece como
+ * etiquetas removíveis dentro do campo.
  *
- * Selections are controlled externally via `selectedValues` and `setSelectedValues`.
- * The dropdown is implemented with a `Popover`, and the searchable list is powered by
- * `Command` components.
- *
- * The trigger shows up to `maxShownItems` selected badges. When there are more selected
- * values than can be shown, an additional badge appears that toggles an expanded view
- * (show all) / collapsed view (show fewer).
+ * O campo é um botão que abre a lista; os X das etiquetas ficam ao lado dele, e
+ * não dentro, para cada um ser um controle próprio no teclado e no leitor de
+ * tela.
  *
  * @component
- *
- * @param {MulticheckProps} props - Props for the Multicheck component.
- * @param {string} props.id
- * Base identifier used to generate the combobox trigger element id (`${id}commbobox`)
- * and link the optional label via `htmlFor`.
- *
- * @param {string[]} props.selectedValues
- * Currently selected option values (controlled).
- *
- * @param {React.Dispatch<React.SetStateAction<string[]>>} props.setSelectedValues
- * State setter used to update `selectedValues` (controlled).
- * Internally, the component uses a functional update to add/remove values.
- *
- * @param {number} [props.maxShownItems=8]
- * Maximum number of selected badges shown when the selection display is collapsed.
- *
- * @param {string} [props.label]
- * Optional label text rendered above the combobox. When provided, it is linked to the
- * trigger element via `htmlFor`.
- *
- * @param {{ value: string; label: string }[]} props.options
- * Available options to select from. `value` is stored in `selectedValues` and `label`
- * is displayed in the list and badges.
- *
- * @param {string} [props.searchPlaceholder="Search..."]
- * Placeholder text for the search input inside the dropdown.
- *
- * @param {string} [props.selectPlaceholder="Select option"]
- * Placeholder text shown in the trigger when there are no selections.
- *
- * @param {string} [props.showLessText="Show Less"]
- * Text shown on the toggle badge when expanded (used to collapse back).
- *
- * @param {string} [props.moreText="more"]
- * Suffix text used in the collapsed toggle badge (e.g., `+3 more`).
- *
- * @param {string} [props.noOptionFoundText="No option found"]
- * Text shown when the search yields no results.
- *
- * @param {number} [props.maxSelectedItems=8]
- * Maximum number of selected items shown in the badge list.
- *
- * @returns {JSX.Element} A multi-select combobox with searchable options and removable badges.
+ * @param {MulticheckProps} props - Ver `MulticheckProps`.
+ * @returns {React.ReactElement} O campo com a lista.
  *
  * @example
- * // Basic usage with controlled state
- * import { useState } from "react";
+ * const [times, setTimes] = useState<string[]>([]);
  *
- * const options = [
- *   { value: "react", label: "React" },
- *   { value: "vue", label: "Vue" },
- *   { value: "svelte", label: "Svelte" },
- * ];
- *
- * export function Example() {
- *   const [selectedValues, setSelectedValues] = useState<string[]>(["react"]);
- *
- *   return (
- *     <Multicheck
- *       id="frameworks"
- *       label="Frameworks"
- *       options={options}
- *       selectedValues={selectedValues}
- *       setSelectedValues={setSelectedValues}
- *       maxSelectedItems={2}
- *     />
- *   );
- * }
- *
- * @example
- * // Customizing placeholders and the "more" badge text
- * export function ExampleCustomText() {
- *   const [selectedValues, setSelectedValues] = useState<string[]>([]);
- *
- *   return (
- *     <Multicheck
- *       id="tags"
- *       options={[
- *         { value: "design", label: "Design" },
- *         { value: "frontend", label: "Frontend" },
- *         { value: "backend", label: "Backend" },
- *       ]}
- *       selectedValues={selectedValues}
- *       setSelectedValues={setSelectedValues}
- *       selectPlaceholder="Select tags"
- *       searchPlaceholder="Type to search..."
- *       moreText="selected"
- *       showLessText="Collapse"
- *       noOptionFoundText="Nothing matches your search"
- *       maxShownItems={2}
- *     />
- *   );
- * }
- *
- * @remarks
- * - This component is **controlled**: it does not own the selected values state.
- * - Clicking the remove icon on a badge stops event propagation so it won’t toggle the popover.
- * - The trigger uses `role="combobox"` and `aria-expanded` to reflect the popover state.
- *   It is focusable and opens with Enter, Space or ArrowDown; its accessible name
- *   combines the label with the current selection.
- * - Badge remove and expand/collapse controls are real buttons reachable by keyboard.
+ * <Multicheck
+ *   id="times"
+ *   label="Times"
+ *   options={[
+ *     { value: "design", label: "Design" },
+ *     { value: "suporte", label: "Suporte" },
+ *   ]}
+ *   value={times}
+ *   onValueChange={setTimes}
+ *   maxSelectedItems={3}
+ * />
  */
 const Multicheck: React.FC<MulticheckProps> = ({
   id,
-  selectedValues,
+  value,
+  onValueChange,
+  selectedValues: selectedValuesProp,
   setSelectedValues,
   maxShownItems = 8,
   maxSelectedItems,
   label,
+  error,
+  hint,
+  required = false,
+  disabled = false,
   options,
-  searchPlaceholder = "Search...",
-  selectPlaceholder = "Select option",
-  showLessText = "Show Less",
-  moreText = "more",
-  noOptionFoundText = "No option found",
+  searchPlaceholder = "Buscar…",
+  selectPlaceholder = "Selecione opções",
+  showLessText = "Mostrar menos",
+  moreText = "mais",
+  noOptionFoundText = "Nenhuma opção encontrada",
+  maxReachedText = `Máximo de ${maxSelectedItems}`,
+  removeLabel = "Remover",
+  className,
 }) => {
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const baseId = useId();
-  const triggerId = `${id}commbobox`;
   const labelId = `${baseId}-label`;
   const summaryId = `${baseId}-summary`;
   const contentId = `${baseId}-content`;
+  const hintId = hint ? `${baseId}-hint` : undefined;
+  const errorId = error ? `${baseId}-error` : undefined;
+  const describedBy = [errorId, hintId].filter(Boolean).join(" ") || undefined;
 
-  const toggleSelection = (value: string) => {
-    setSelectedValues((prev) => {
-      if (prev.includes(value)) return prev.filter((v) => v !== value);
+  const selectedValues = value ?? selectedValuesProp ?? [];
+  const isFull =
+    maxSelectedItems !== undefined && selectedValues.length >= maxSelectedItems;
 
-      if (maxSelectedItems && prev.length >= maxSelectedItems) return prev;
-
-      return [...prev, value];
-    });
+  const commit = (next: string[]) => {
+    setSelectedValues?.(next);
+    onValueChange?.(next);
   };
 
-  const removeSelection = (value: string) => {
-    setSelectedValues((prev) => prev.filter((v) => v !== value));
+  const removeSelection = (item: string) =>
+    commit(selectedValues.filter((v) => v !== item));
+
+  const toggleSelection = (item: string) => {
+    if (selectedValues.includes(item)) removeSelection(item);
+    else if (!isFull) commit([...selectedValues, item]);
   };
 
   const visibleItems = expanded
@@ -176,110 +108,102 @@ const Multicheck: React.FC<MulticheckProps> = ({
     .filter(Boolean)
     .join(", ");
 
-  const handleTriggerKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    // Ignora teclas vindas dos botões internos (remover / expandir).
-    if (e.target !== e.currentTarget) return;
-    if (e.key === "Enter" || e.key === " " || e.key === "ArrowDown") {
-      e.preventDefault();
-      setOpen(true);
-    }
-  };
-
   return (
-    <div className={styles.wrapper}>
+    <div className={clsx(styles.wrapper, className)}>
       {label && (
         <Body
           id={labelId}
-          htmlFor={triggerId}
+          htmlFor={id}
           as="label"
           variant="label"
           className={styles.label}
         >
           {label}
+          {required && (
+            <span className={styles.required} aria-hidden="true">
+              *
+            </span>
+          )}
         </Body>
       )}
 
       <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger asChild>
-          <div
-            id={triggerId}
-            role="combobox"
-            tabIndex={0}
-            aria-haspopup="listbox"
-            aria-expanded={open}
-            aria-controls={contentId}
-            aria-labelledby={label ? `${labelId} ${summaryId}` : summaryId}
-            onKeyDown={handleTriggerKeyDown}
-            data-slot="multicheck-trigger"
-            className={styles.trigger}
-          >
-            <span id={summaryId} className={styles.srOnly}>
-              {selectedLabels || selectPlaceholder}
-            </span>
+        <PopoverAnchor asChild>
+          <div className={styles.field} data-slot="multicheck">
+            {/* Cobre o campo inteiro; as etiquetas são desenhadas por cima. */}
+            <PopoverTrigger
+              id={id}
+              role="combobox"
+              disabled={disabled}
+              aria-haspopup="listbox"
+              aria-controls={contentId}
+              aria-labelledby={label ? `${labelId} ${summaryId}` : summaryId}
+              aria-describedby={describedBy}
+              aria-required={required || undefined}
+              aria-invalid={!!error || undefined}
+              onKeyDown={(event) => {
+                if (event.key !== "ArrowDown") return;
+                event.preventDefault();
+                setOpen(true);
+              }}
+              data-slot="multicheck-trigger"
+              className={styles.trigger}
+            >
+              <span id={summaryId} className={styles.srOnly}>
+                {selectedLabels || selectPlaceholder}
+              </span>
+            </PopoverTrigger>
             <div className={styles.values}>
-              {selectedValues.length > 0 ? (
-                <>
-                  {visibleItems.map((val) => {
-                    const framework = options.find((c) => c.value === val);
-                    if (!framework) return null;
-
-                    return (
-                      <Badge key={val} className={styles.badge}>
-                        <span className={styles.badgeLabel}>
-                          {framework.label}
-                        </span>
-                        <button
-                          type="button"
-                          className={styles.badgeRemoveBtn}
-                          aria-label={`Remover ${framework.label}`}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            removeSelection(val);
-                          }}
-                        >
-                          <div>
-                            <XIcon
-                              className={styles.badgeRemoveIcon}
-                              aria-hidden="true"
-                            />
-                          </div>
-                        </button>
-                      </Badge>
-                    );
-                  })}
-
-                  {hiddenCount > 0 || expanded ? (
-                    <Badge variant="outline" className={styles.badge} asChild>
-                      <button
-                        type="button"
-                        className={styles.badgeToggle}
-                        aria-expanded={expanded}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setExpanded((prev) => !prev);
-                        }}
-                      >
-                        {expanded
-                          ? showLessText
-                          : `+${hiddenCount} ${moreText}`}
-                      </button>
-                    </Badge>
-                  ) : null}
-                </>
-              ) : (
+              {selectedValues.length === 0 && (
                 <span className={styles.placeholder} aria-hidden="true">
                   {selectPlaceholder}
                 </span>
               )}
-            </div>
+              {visibleItems.map((val) => {
+                const option = options.find((o) => o.value === val);
+                if (!option) return null;
 
+                return (
+                  <Badge key={val} className={styles.badge}>
+                    <span className={styles.badgeLabel} aria-hidden="true">
+                      {option.label}
+                    </span>
+                    {!disabled && (
+                      <button
+                        type="button"
+                        className={styles.badgeRemoveBtn}
+                        aria-label={`${removeLabel} ${option.label}`}
+                        onClick={() => removeSelection(val)}
+                      >
+                        <XIcon
+                          className={styles.badgeRemoveIcon}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    )}
+                  </Badge>
+                );
+              })}
+              {(hiddenCount > 0 || expanded) && (
+                <Badge variant="outline" className={styles.badge} asChild>
+                  <button
+                    type="button"
+                    className={styles.badgeToggle}
+                    aria-expanded={expanded}
+                    onClick={() => setExpanded((prev) => !prev)}
+                  >
+                    {expanded ? showLessText : `+${hiddenCount} ${moreText}`}
+                  </button>
+                </Badge>
+              )}
+            </div>
             <ChevronsUpDownIcon
               className={styles.chevron}
               size={16}
               aria-hidden="true"
             />
           </div>
-        </PopoverTrigger>
+        </PopoverAnchor>
 
         <PopoverContent
           id={contentId}
@@ -293,23 +217,22 @@ const Multicheck: React.FC<MulticheckProps> = ({
             <CommandList>
               <CommandEmpty>{noOptionFoundText}</CommandEmpty>
               <CommandGroup>
-                {options.map((framework) => {
-                  const isSelected = selectedValues.includes(framework.value);
+                {options.map((option) => {
+                  const isSelected = selectedValues.includes(option.value);
                   return (
                     <CommandItem
-                      key={framework.value}
-                      value={framework.value}
+                      key={option.value}
+                      value={option.value}
                       // A busca do cmdk usa `value` + `keywords`: inclui o rótulo
                       // visível para que digitar o texto exibido encontre a opção.
-                      keywords={[framework.label]}
+                      keywords={[option.label]}
+                      disabled={isFull && !isSelected}
                       // `aria-selected` do cmdk indica o destaque; a seleção real
                       // fica em `aria-checked` (suportado em role="option").
                       aria-checked={isSelected}
-                      onSelect={() => toggleSelection(framework.value)}
+                      onSelect={() => toggleSelection(option.value)}
                     >
-                      <span className={styles.itemLabel}>
-                        {framework.label}
-                      </span>
+                      <span className={styles.itemLabel}>{option.label}</span>
                       {isSelected && (
                         <CheckIcon
                           size={16}
@@ -322,9 +245,28 @@ const Multicheck: React.FC<MulticheckProps> = ({
                 })}
               </CommandGroup>
             </CommandList>
+            {/* Sempre no DOM, para o leitor de tela anunciar quando encher. */}
+            <div role="status" className={styles.limit}>
+              {isFull && maxReachedText}
+            </div>
           </Command>
         </PopoverContent>
       </Popover>
+      {hint && (
+        <Body id={hintId} variant="caption" className={styles.hint}>
+          {hint}
+        </Body>
+      )}
+      {error && (
+        <Body
+          id={errorId}
+          variant="caption"
+          className={styles.error}
+          role="alert"
+        >
+          {error}
+        </Body>
+      )}
     </div>
   );
 };

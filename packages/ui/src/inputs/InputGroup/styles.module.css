@@ -5,7 +5,7 @@
   align-items: center;
   width: 100%;
   min-width: 0;
-  height: 36px;
+  height: var(--control);
   border: 1px solid var(--input);
   border-radius: var(--radius-md);
   background-color: transparent;
@@ -27,11 +27,11 @@
 /* -------------------- Layout conforme o alinhamento -------------------- */
 
 .inputGroup:has(> [data-align="inline-start"]) > input {
-  padding-inline-start: 8px;
+  padding-inline-start: var(--space-2);
 }
 
 .inputGroup:has(> [data-align="inline-end"]) > input {
-  padding-inline-end: 8px;
+  padding-inline-end: var(--space-2);
 }
 
 .inputGroup:has(> [data-align="block-start"]),
@@ -42,11 +42,11 @@
 }
 
 .inputGroup:has(> [data-align="block-start"]) > input {
-  padding-bottom: 12px;
+  padding-bottom: var(--space-3);
 }
 
 .inputGroup:has(> [data-align="block-end"]) > input {
-  padding-top: 12px;
+  padding-top: var(--space-3);
 }
 
 /* -------------------- Estados -------------------- */
@@ -85,7 +85,7 @@
   box-shadow: none;
   color: var(--foreground);
   font-family: var(--font-sans);
-  font-size: var(--text-sm);
+  font-size: var(--text-field);
   line-height: 20px;
 }
 
@@ -99,12 +99,12 @@
 
 .input {
   height: 100%;
-  padding: 7px 12px;
+  padding: 7px var(--space-3);
 }
 
 .textarea {
   min-height: 64px;
-  padding: 12px;
+  padding: var(--space-3);
   resize: none;
   field-sizing: content;
 }
@@ -116,9 +116,9 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   height: auto;
-  padding-block: 6px;
+  padding-block: var(--space-1-5);
   color: var(--muted-foreground);
   font-size: var(--text-sm);
   font-weight: var(--font-weight-medium);
@@ -127,8 +127,8 @@
 }
 
 .addon > svg:not([class*="size-"]) {
-  width: 16px;
-  height: 16px;
+  width: var(--icon);
+  height: var(--icon);
 }
 
 .addon > kbd {
@@ -137,7 +137,7 @@
 
 .addon[data-align="inline-start"] {
   order: -1;
-  padding-inline-start: 12px;
+  padding-inline-start: var(--space-3);
 }
 
 .addon[data-align="inline-start"]:has(> button) {
@@ -145,12 +145,12 @@
 }
 
 .addon[data-align="inline-start"]:has(> kbd) {
-  margin-inline-start: -6px;
+  margin-inline-start: calc(var(--space-1-5) * -1);
 }
 
 .addon[data-align="inline-end"] {
   order: 1;
-  padding-inline-end: 12px;
+  padding-inline-end: var(--space-3);
 }
 
 .addon[data-align="inline-end"]:has(> button) {
@@ -158,14 +158,14 @@
 }
 
 .addon[data-align="inline-end"]:has(> kbd) {
-  margin-inline-end: -6px;
+  margin-inline-end: calc(var(--space-1-5) * -1);
 }
 
 .addon[data-align="block-start"] {
   order: -1;
   justify-content: flex-start;
   width: 100%;
-  padding: 12px 12px 0;
+  padding: var(--space-3) var(--space-3) 0;
 }
 
 .inputGroup:has(> input) > .addon[data-align="block-start"] {
@@ -176,7 +176,7 @@
   order: 1;
   justify-content: flex-start;
   width: 100%;
-  padding: 0 12px 12px;
+  padding: 0 var(--space-3) var(--space-3);
 }
 
 .inputGroup:has(> input) > .addon[data-align="block-end"] {
@@ -192,7 +192,7 @@
 .text {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   color: var(--muted-foreground);
   font-size: var(--text-sm);
 }
@@ -202,6 +202,6 @@
 }
 
 .text svg:not([class*="size-"]) {
-  width: 16px;
-  height: 16px;
+  width: var(--icon);
+  height: var(--icon);
 }

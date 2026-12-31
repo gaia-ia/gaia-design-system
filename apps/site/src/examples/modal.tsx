@@ -10,7 +10,7 @@ export default function Example() {
         Abrir modal
       </Button>
       {open && (
-        <ModalContent title="Sair sem salvar?" setOpen={setOpen}>
+        <ModalContent title="Sair sem salvar?" onOpenChange={setOpen}>
           <p>As alterações desta página serão perdidas.</p>
           <ModalButtons>
             <Button variant="outline" onClick={() => setOpen(false)}>

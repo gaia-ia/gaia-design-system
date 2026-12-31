@@ -39,10 +39,11 @@ Toda cor de fundo tem um par `-foreground`, para o texto que vai em cima dela.
 | Linhas e foco            | `--border`, `--input`, `--ring`                                                                         |
 | Gráficos                 | `--chart-1` a `--chart-5`                                                                               |
 | Forma e letra            | `--radius-*`, `--shadow-*`, `--font-*`, `--text-*`                                                      |
+| Tamanho e espaço         | `--control`, `--control-xs`, `-sm`, `-lg`, `--space-*`, `--icon`                                        |
 
 ## Mudar o visual
 
-Troque os valores depois do import. `light-dark()` leva o valor do claro e o do escuro, e `--radius` ajusta os outros cantos.
+Troque os valores depois do import. De `--primary` saem a versão suave, o anel de foco, a sidebar e o primeiro gráfico. `light-dark()` leva o valor do claro e o do escuro, e `--radius` ajusta os outros cantos.
 
 ```css
 @import "@gaia-dev/theme/index.css";
@@ -50,7 +51,6 @@ Troque os valores depois do import. `light-dark()` leva o valor do claro e o do 
 :root {
   --primary: light-dark(#1e4fb8, #8db0ff);
   --primary-hover: light-dark(#183f94, #a9c3ff);
-  --ring: var(--primary);
   --radius: 0.75rem;
 }
 ```
@@ -65,7 +65,7 @@ A página segue o sistema da pessoa. Para forçar um modo, use a classe `.light`
 
 ## Bom saber
 
-- **Fontes:** o tema carrega Inter e JetBrains Mono do Google Fonts. Se o seu app limita domínios externos (CSP), libere `fonts.googleapis.com` e `fonts.gstatic.com`.
+- **Fontes:** Inter e JetBrains Mono vêm no pacote, nada é pedido ao Google. Para usar outra, troque `--font-sans` ou `--font-mono`; o navegador só baixa a fonte que a página usa.
 - **Navegadores:** `light-dark()` pede Chrome 123, Firefox 120 ou Safari 17.5, ou mais novos.
 - **Vindo da versão 2:** os tokens `--color-*` saíram. `@gaia-dev/theme/legacy.css` recria os nomes antigos enquanto você migra; a [tabela de equivalência](https://github.com/gaia-ia/gaia-design-system/blob/main/packages/theme/MIGRATION.md) mostra o nome novo de cada um.
 

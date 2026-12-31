@@ -56,7 +56,15 @@ const meta: Meta<typeof DatePicker> = {
     },
     disabled: {
       control: { type: "boolean" },
-      description: "Desabilita a seleção de datas",
+      description: "Desliga o campo. Para bloquear dias, use `disabledDates`",
+    },
+    disabledDates: {
+      control: { type: "object" },
+      description: "Dias que não podem ser escolhidos",
+    },
+    clearable: {
+      control: { type: "boolean" },
+      description: "Mostra um X para apagar a data",
     },
     id: {
       control: { type: "text" },
@@ -107,6 +115,25 @@ export const Required: Story = {
     label: "Required date",
     id: "datepicker-required",
     required: true,
+  },
+};
+
+export const Disabled: Story = {
+  args: {
+    mode: "single",
+    label: "Data",
+    id: "datepicker-disabled",
+    disabled: true,
+  },
+};
+
+export const Clearable: Story = {
+  args: {
+    mode: "single",
+    label: "Data",
+    id: "datepicker-clearable",
+    clearable: true,
+    disabledDates: { dayOfWeek: [0, 6] },
   },
 };
 

@@ -5,8 +5,8 @@
   width: fit-content;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 8px 12px;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
   border: 1px solid var(--input);
   border-radius: var(--radius-md);
   background-color: transparent;
@@ -24,11 +24,11 @@
 }
 
 .trigger[data-size="default"] {
-  height: 36px;
+  height: var(--control);
 }
 
 .trigger[data-size="sm"] {
-  height: 32px;
+  height: var(--control-sm);
 }
 
 .trigger:hover {
@@ -62,7 +62,7 @@
 .trigger > [data-slot="select-value"] {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -73,8 +73,8 @@
 }
 
 .trigger svg:not([class*="size-"]) {
-  width: 16px;
-  height: 16px;
+  width: var(--icon);
+  height: var(--icon);
 }
 
 .triggerIcon {
@@ -85,7 +85,7 @@
 
 .content {
   position: relative;
-  z-index: 50;
+  z-index: var(--z-overlay);
   min-width: 8rem;
   max-height: var(--radix-select-content-available-height);
   overflow-x: hidden;
@@ -123,7 +123,7 @@
 }
 
 .viewport {
-  padding: 4px;
+  padding: var(--space-1);
 }
 
 /* No modo popper a lista tem pelo menos a largura do gatilho. */
@@ -134,7 +134,7 @@
 }
 
 .label {
-  padding: 6px 8px;
+  padding: var(--space-1-5) var(--space-2);
   color: var(--muted-foreground);
   font-size: var(--text-xs);
 }
@@ -144,8 +144,8 @@
   display: flex;
   width: 100%;
   align-items: center;
-  gap: 8px;
-  padding: 6px 32px 6px 8px;
+  gap: var(--space-2);
+  padding: var(--space-1-5) 32px var(--space-1-5) var(--space-2);
   border-radius: var(--radius-sm);
   font-size: var(--text-sm);
   outline: none;
@@ -156,6 +156,11 @@
 .item[data-highlighted] {
   background-color: var(--accent);
   color: var(--accent-foreground);
+}
+
+.item:focus-visible {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: calc(var(--ring-width) * -1);
 }
 
 .item[data-disabled] {
@@ -169,8 +174,8 @@
 }
 
 .item svg:not([class*="size-"]) {
-  width: 16px;
-  height: 16px;
+  width: var(--icon);
+  height: var(--icon);
 }
 
 .itemIndicator {
@@ -185,7 +190,7 @@
 
 .separator {
   height: 1px;
-  margin: 4px -4px;
+  margin: var(--space-1) calc(var(--space-1) * -1);
   background-color: var(--border);
   pointer-events: none;
 }
@@ -194,7 +199,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-block: 4px;
+  padding-block: var(--space-1);
   cursor: default;
 }
 
@@ -222,7 +227,7 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-1-5);
   width: 100%;
 }
 
@@ -233,14 +238,14 @@
 }
 
 .required {
-  margin-left: 4px;
+  margin-left: var(--space-1);
   color: var(--destructive);
 }
 
 .input_container_wrapper {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-1);
   width: 100%;
 }
 
@@ -289,8 +294,8 @@
   width: 100%;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 7px 12px;
+  gap: var(--space-2);
+  padding: 7px var(--space-3);
   border: none;
   border-radius: var(--radius-md);
   background-color: transparent;
@@ -300,6 +305,15 @@
   line-height: 20px;
   cursor: pointer;
   outline: none;
+}
+
+/* Valor longo: uma linha, com reticências. */
+.select_trigger > [data-slot="select-value"] {
+  min-width: 0;
+  overflow: hidden;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .select_trigger[data-disabled] {

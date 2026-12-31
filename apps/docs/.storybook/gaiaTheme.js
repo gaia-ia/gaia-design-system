@@ -41,7 +41,7 @@ export const gaiaLight = create({
   barHoverColor: "#9c4a22",
 
   inputBg: "#fdfdfc",
-  inputBorder: "#858e9e",
+  inputBorder: "#7d8696",
   inputTextColor: "#1c2230",
 });
 
@@ -53,7 +53,7 @@ export const gaiaDark = create({
   appBg: "#0c0b0b",
   appContentBg: "#131211",
   appPreviewBg: "#131211",
-  appBorderColor: "#33302c",
+  appBorderColor: "#383531",
 
   textColor: "#faf9f7",
   textInverseColor: "#1c1a18",
@@ -65,7 +65,7 @@ export const gaiaDark = create({
   barHoverColor: "#e8a57c",
 
   inputBg: "#1c1b19",
-  inputBorder: "#7a746d",
+  inputBorder: "#867f77",
   inputTextColor: "#faf9f7",
 });
 

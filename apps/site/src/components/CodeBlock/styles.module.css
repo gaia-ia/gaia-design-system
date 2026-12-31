@@ -1,5 +1,7 @@
+/* O botão tem coluna própria: nunca cobre o código. */
 .block {
-  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--border);
@@ -9,7 +11,6 @@
 
 .file {
   padding: 0.625rem 1rem;
-  border-bottom: 1px solid var(--border);
   color: var(--muted-foreground);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
@@ -17,6 +18,7 @@
 }
 
 .pre {
+  min-width: 0;
   max-height: 32rem;
   margin: 0;
   padding: 1rem;
@@ -24,6 +26,11 @@
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   line-height: 1.65;
+}
+
+.file ~ .pre {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--border);
 }
 
 .pre:focus-visible {
@@ -35,8 +42,7 @@
 }
 
 .copy {
-  position: absolute;
-  top: 0.3125rem;
-  right: 0.3125rem;
-  background: var(--card);
+  grid-row: 1;
+  grid-column: 2;
+  margin: 0.3125rem;
 }

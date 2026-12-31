@@ -9,5 +9,8 @@ export type PaginationLinkProps = ButtonProps & {
 export type PaginationAllProps = React.ComponentProps<"nav"> & {
   page: number;
   totalPages: number;
-  setPage: React.Dispatch<React.SetStateAction<number>>;
+  /** Chamado com o número da página escolhida. */
+  onPageChange?: (page: number) => void;
+  /** Nome antigo de `onPageChange`; continua funcionando. */
+  setPage?: React.Dispatch<React.SetStateAction<number>>;
 };

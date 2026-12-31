@@ -17,7 +17,7 @@ const slide = {
 export default function Example() {
   return (
     <div style={{ width: "100%", maxWidth: 400, paddingInline: 48 }}>
-      <Carousel>
+      <Carousel aria-label="Destaques">
         <CarouselContent>
           {[1, 2, 3].map((item) => (
             <CarouselItem key={item}>

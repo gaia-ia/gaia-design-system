@@ -58,7 +58,12 @@ export default defineConfig(({ command }) => ({
   base: command === "build" ? "/gaia-design-system/" : "/",
   plugins: [react(), staticPages()],
   resolve: {
-    // O @gaia-dev/ui vem do código-fonte: sem isto, cada um usaria o seu.
+    // Aqui o @gaia-dev/ui vem do código-fonte (o pacote publicado usa `dist`),
+    // então mudar um componente aparece na hora. Sem o dedupe, cada um usaria
+    // a própria cópia do React.
+    alias: {
+      "@gaia-dev/ui": resolve(__dirname, "../../packages/ui/src/index.ts"),
+    },
     dedupe: ["react", "react-dom", "react-router-dom", "recharts"],
   },
   server: { port: 3003 },

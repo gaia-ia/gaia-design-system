@@ -26,7 +26,7 @@ export default function Example() {
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancelar</AlertDialogCancel>
-          <AlertDialogAction>Excluir</AlertDialogAction>
+          <AlertDialogAction variant="destructive">Excluir</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

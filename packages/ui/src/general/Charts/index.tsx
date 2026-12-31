@@ -10,7 +10,7 @@ import {
 import * as RechartsPrimitive from "recharts";
 
 import clsx from "../../utils/clsx";
-import { CHART_COLOR_COUNT, THEMES } from "./constants";
+import { CHART_COLOR_COUNT } from "./constants";
 import styles from "./styles.module.css";
 import {
   ChartConfig,
@@ -119,7 +119,10 @@ function ChartContainer({
           </p>
         ) : null}
         <ChartStyle id={chartId} config={config} />
-        <RechartsPrimitive.ResponsiveContainer>
+        <RechartsPrimitive.ResponsiveContainer
+          // Antes de medir a tela: sem isto o Recharts avisa largura -1.
+          initialDimension={{ width: 320, height: 180 }}
+        >
           {children}
         </RechartsPrimitive.ResponsiveContainer>
       </div>
@@ -151,26 +154,17 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
       defaultColors.set(key, `var(--chart-${(index % CHART_COLOR_COUNT) + 1})`);
     });
 
-  const css = Object.entries(THEMES)
-    .map(([theme, prefix]) => {
-      const lines = entries
-        .map(([key, itemConfig]) => {
-          const themed =
-            "theme" in itemConfig
-              ? itemConfig.theme?.[theme as keyof typeof THEMES]
-              : undefined;
-          const color =
-            themed ??
-            ("color" in itemConfig ? itemConfig.color : undefined) ??
-            defaultColors.get(key);
-          return color ? `  --color-${key}: ${color};` : null;
-        })
-        .filter((x): x is string => Boolean(x))
-        .join("\n");
-
-      return `${prefix} [data-chart=${id}] {\n${lines}\n}\n`;
+  // `light-dark()`, como nos tokens: segue o sistema e as classes .light/.dark.
+  const lines = entries
+    .map(([key, { theme, color }]) => {
+      const value = theme
+        ? `light-dark(${theme.light}, ${theme.dark})`
+        : (color ?? defaultColors.get(key));
+      return value ? `  --color-${key}: ${value};` : null;
     })
+    .filter(Boolean)
     .join("\n");
+  const css = `[data-chart=${id}] {\n${lines}\n}\n`;
 
   return <style dangerouslySetInnerHTML={{ __html: css }} />;
 };

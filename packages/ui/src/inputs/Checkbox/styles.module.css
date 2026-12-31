@@ -2,9 +2,11 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   width: 100%;
   color: var(--foreground);
+  /* Linha com pelo menos 24px de altura para o toque. */
+  min-height: var(--control-xs);
   cursor: pointer;
 
   /* Visualmente oculto, mas focável e exposto à tecnologia assistiva. */
@@ -49,6 +51,15 @@
 }
 
 .container:has(input:checked) .checkbox_box {
+  border-color: var(--primary);
+  background-color: var(--primary);
+
+  svg {
+    display: block;
+  }
+}
+
+.container:has(input:indeterminate) .checkbox_box {
   border-color: var(--primary);
   background-color: var(--primary);
 

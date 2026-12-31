@@ -3,7 +3,7 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: var(--space-1-5);
   border: 1px solid transparent;
   border-radius: var(--radius-md);
   background-clip: padding-box;
@@ -21,7 +21,7 @@
     color var(--duration-normal) var(--ease-out),
     border-color var(--duration-normal) var(--ease-out),
     box-shadow var(--duration-normal) var(--ease-out),
-    transform var(--duration-fast) var(--ease-out),
+    translate var(--duration-fast) var(--ease-out),
     opacity var(--duration-normal) var(--ease-out);
 }
 
@@ -31,8 +31,8 @@
 }
 
 .button svg:not([class*="size-"]) {
-  width: 16px;
-  height: 16px;
+  width: var(--icon);
+  height: var(--icon);
 }
 
 .button:focus-visible {
@@ -41,7 +41,9 @@
 }
 
 .button:active:not([aria-haspopup]) {
-  transform: translateY(1px);
+  /* `translate`, e não `transform`: não apaga o transform de quem posiciona
+     o botão (ex.: setas do Carousel). */
+  translate: 0 1px;
 }
 
 .button:disabled {
@@ -51,6 +53,26 @@
 
 .button[aria-invalid="true"] {
   border-color: var(--destructive);
+}
+
+.button[aria-invalid="true"]:focus-visible {
+  outline-color: var(--destructive);
+}
+
+/* Carregando: o texto some mas continua ocupando a largura (e sendo lido pelo
+   leitor de tela); o Spinner fica no centro. */
+.button[data-loading] {
+  position: relative;
+  -webkit-text-fill-color: transparent;
+  cursor: progress;
+}
+
+.button[data-loading] > :not(.spinner) {
+  opacity: 0;
+}
+
+.button > .spinner {
+  position: absolute;
 }
 
 /* -------------------- Variantes -------------------- */
@@ -128,15 +150,15 @@
 /* -------------------- Tamanhos -------------------- */
 
 .sizeDefault {
-  height: 32px;
+  height: var(--control);
   padding-inline: 10px;
-  gap: 6px;
+  gap: var(--space-1-5);
 }
 
 .sizeXs {
-  height: 24px;
-  padding-inline: 8px;
-  gap: 4px;
+  height: var(--control-xs);
+  padding-inline: var(--space-2);
+  gap: var(--space-1);
   font-size: var(--text-xs);
 }
 
@@ -146,32 +168,32 @@
 }
 
 .sizeSm {
-  height: 28px;
+  height: var(--control-sm);
   padding-inline: 10px;
-  gap: 4px;
+  gap: var(--space-1);
   font-size: var(--text-sm);
 }
 
 .sizeSm svg:not([class*="size-"]) {
-  width: 14px;
-  height: 14px;
+  width: var(--icon-sm);
+  height: var(--icon-sm);
 }
 
 .sizeLg {
-  height: 36px;
-  padding-inline: 12px;
-  gap: 6px;
+  height: var(--control-lg);
+  padding-inline: var(--space-3);
+  gap: var(--space-1-5);
 }
 
 .sizeIcon {
-  width: 32px;
-  height: 32px;
+  width: var(--control);
+  height: var(--control);
   padding: 0;
 }
 
 .sizeIconXs {
-  width: 24px;
-  height: 24px;
+  width: var(--control-xs);
+  height: var(--control-xs);
   padding: 0;
 }
 
@@ -181,35 +203,35 @@
 }
 
 .sizeIconSm {
-  width: 28px;
-  height: 28px;
+  width: var(--control-sm);
+  height: var(--control-sm);
   padding: 0;
 }
 
 .sizeIconLg {
-  width: 36px;
-  height: 36px;
+  width: var(--control-lg);
+  height: var(--control-lg);
   padding: 0;
 }
 
 /* -------------------- Padding com ícone -------------------- */
 
 .button[data-size="default"]:has(> [data-icon="inline-start"]) {
-  padding-inline-start: 8px;
+  padding-inline-start: var(--space-2);
 }
 
 .button[data-size="default"]:has(> [data-icon="inline-end"]) {
-  padding-inline-end: 8px;
+  padding-inline-end: var(--space-2);
 }
 
 .button[data-size="xs"]:has(> [data-icon="inline-start"]),
 .button[data-size="sm"]:has(> [data-icon="inline-start"]) {
-  padding-inline-start: 6px;
+  padding-inline-start: var(--space-1-5);
 }
 
 .button[data-size="xs"]:has(> [data-icon="inline-end"]),
 .button[data-size="sm"]:has(> [data-icon="inline-end"]) {
-  padding-inline-end: 6px;
+  padding-inline-end: var(--space-1-5);
 }
 
 .button[data-size="lg"]:has(> [data-icon="inline-start"]) {

@@ -16,6 +16,14 @@
   font-size: var(--text-sm);
   color: var(--foreground);
   border-collapse: collapse;
+  --table-head-height: 3rem;
+  --table-row-height: 4.0625rem;
+}
+
+/* Mais linhas por tela, para listas longas. */
+.table[data-density="compact"] {
+  --table-head-height: var(--control);
+  --table-row-height: var(--control-lg);
 }
 
 .tableHeader tr {
@@ -62,23 +70,66 @@
 
 .tableHead {
   color: var(--muted-foreground);
-  height: 48px;
-  padding: 4px 16px;
+  height: var(--table-head-height);
+  padding: var(--space-1) var(--space-4);
   text-align: left;
   vertical-align: middle;
   font-weight: var(--font-weight-medium);
   white-space: nowrap;
 }
+
+/* Coluna de número: alinhada à direita, algarismos da mesma largura. */
+.tableHead[data-numeric],
+.tableCell[data-numeric] {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.sortButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--control-sm);
+  margin-inline: calc(var(--space-2) * -1);
+  padding-inline: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sortButton:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.sortButton:focus-visible {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: calc(var(--ring-width) * -1);
+}
+
+.sortButton svg {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+
+.tableHead[aria-sort="ascending"],
+.tableHead[aria-sort="descending"] {
+  color: var(--foreground-strong);
+}
+
 .tableHead [role="checkbox"] {
   padding-right: 0;
   transform: translateY(2px);
 }
 
 .tableCell {
-  padding: 4px 16px;
+  padding: var(--space-1) var(--space-4);
   vertical-align: middle;
   white-space: nowrap;
-  height: 65px;
+  height: var(--table-row-height);
 }
 .tableCell [role="checkbox"] {
   padding-right: 0;
@@ -86,7 +137,7 @@
 }
 
 .tableCaption {
-  margin-top: 1rem;
+  margin-top: var(--space-4);
   font-size: var(--text-sm);
   color: var(--muted-foreground);
 }

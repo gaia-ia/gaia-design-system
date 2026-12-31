@@ -105,7 +105,7 @@ const Example = (args: React.ComponentProps<typeof NavigationMenu>) => (
               display: "grid",
               gridTemplateColumns: "0.75fr 1fr",
               gap: 8,
-              width: 460,
+              width: "min(460px, 100vw - 60px)",
             }}
           >
             <li style={{ gridRow: "span 3" }}>
@@ -147,7 +147,7 @@ const Example = (args: React.ComponentProps<typeof NavigationMenu>) => (
               display: "grid",
               gridTemplateColumns: "1fr 1fr",
               gap: 8,
-              width: 520,
+              width: "min(520px, 100vw - 60px)",
             }}
           >
             {products.map((product) => (
@@ -165,7 +165,13 @@ const Example = (args: React.ComponentProps<typeof NavigationMenu>) => (
       <NavigationMenuItem>
         <NavigationMenuTrigger>Status</NavigationMenuTrigger>
         <NavigationMenuContent>
-          <ul style={{ display: "grid", gap: 4, width: 200 }}>
+          <ul
+            style={{
+              display: "grid",
+              gap: 4,
+              width: "min(200px, 100vw - 60px)",
+            }}
+          >
             <li>
               <NavigationMenuLink
                 href="#backlog"

@@ -18,7 +18,7 @@
     "react-day-picker": "^9.13.2",
     "react-dom": "19.1.0",
     "react-router-dom": "^7.6.0",
-    "recharts": "^3.4.1",
+    "recharts": "^3.8.0",
     "sugar-high": "^2.9.1"
   },
   "devDependencies": {

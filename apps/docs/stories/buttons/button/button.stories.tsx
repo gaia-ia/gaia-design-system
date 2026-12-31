@@ -55,6 +55,10 @@ const meta: Meta<typeof Button> & { argTypes: Record<string, unknown> } = {
   tags: ["autodocs"],
   decorators: [ButtonDecorator],
   argTypes: {
+    loading: {
+      control: { type: "boolean" },
+      description: "Mostra um Spinner no lugar do texto e ignora cliques",
+    },
     variant: {
       options: [
         "default",
@@ -212,5 +216,12 @@ export const AsChildLink: Story = {
         Navigate to Google
       </RouterLink>
     ),
+  },
+};
+
+export const Loading: Story = {
+  args: {
+    children: "Salvar",
+    loading: true,
   },
 };

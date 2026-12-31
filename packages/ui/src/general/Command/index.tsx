@@ -1,8 +1,9 @@
-import { Command as CommandPrimitive } from "cmdk";
+import { Command as CommandPrimitive, defaultFilter } from "cmdk";
 import { SearchIcon } from "lucide-react";
 import * as React from "react";
 
 import clsx from "../../utils/clsx";
+import { normalizeText } from "../../utils/normalizeText";
 import {
   Dialog,
   DialogContent,
@@ -11,6 +12,14 @@ import {
   DialogTitle,
 } from "../Dialog";
 import styles from "./styles.module.css";
+
+// A busca padrão do cmdk, sem diferenciar acentos: "acao" encontra "Ação".
+const filterIgnoringAccents: typeof defaultFilter = (value, search, keywords) =>
+  defaultFilter(
+    normalizeText(value),
+    normalizeText(search),
+    keywords?.map(normalizeText),
+  );
 
 /**
  * A styled wrapper around `cmdk.Command`, providing base styling and a data attribute for targeting.
@@ -36,6 +45,7 @@ function Command({
   return (
     <CommandPrimitive
       data-slot="command"
+      filter={filterIgnoringAccents}
       className={clsx(styles.command, className)}
       {...props}
     />
@@ -134,15 +144,18 @@ function CommandInput({
  *
  * @component
  * @param {React.ComponentProps<typeof CommandPrimitive.List>} props - Props passed to the list container.
+ * @param {string} [props.label="Sugestões"] - Accessible name of the list.
  * @returns {JSX.Element} List container for command results.
  */
 function CommandList({
   className,
+  label = "Sugestões",
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.List>) {
   return (
     <CommandPrimitive.List
       data-slot="command-list"
+      label={label}
       className={clsx(styles.commandList, className)}
       {...props}
     />
@@ -211,6 +224,8 @@ function CommandSeparator({
   return (
     <CommandPrimitive.Separator
       data-slot="command-separator"
+      // Só visual: `separator` não é permitido dentro de `listbox`.
+      aria-hidden
       className={clsx(styles.commandSeparator, className)}
       {...props}
     />

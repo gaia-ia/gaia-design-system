@@ -4,10 +4,10 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.5rem;
+  gap: var(--space-6);
   width: 100%;
   min-width: 0;
-  padding: 1.5rem;
+  padding: var(--space-6);
   border: 1px dashed var(--border);
   border-radius: var(--radius-lg);
   font-family: var(--font-sans);
@@ -25,7 +25,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-2);
   max-width: 24rem;
 }
 
@@ -34,7 +34,7 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--space-2);
 }
 
 .media svg {
@@ -88,7 +88,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  gap: var(--space-4);
   width: 100%;
   max-width: 24rem;
   min-width: 0;

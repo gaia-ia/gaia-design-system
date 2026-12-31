@@ -11,7 +11,7 @@ import type { BreadcrumbLinkProps } from "./types";
  *
  * @component
  * @param props - Props passed to the underlying `<nav>` element.
- * @returns A `<nav aria-label="breadcrumb">` wrapper.
+ * @returns A `<nav aria-label="Trilha de navegação">` wrapper.
  *
  * @example
  * <Breadcrumb>
@@ -23,7 +23,9 @@ import type { BreadcrumbLinkProps } from "./types";
  * </Breadcrumb>
  */
 function Breadcrumb({ ...props }: React.ComponentProps<"nav">) {
-  return <nav aria-label="breadcrumb" data-slot="breadcrumb" {...props} />;
+  return (
+    <nav aria-label="Trilha de navegação" data-slot="breadcrumb" {...props} />
+  );
 }
 
 /**
@@ -85,7 +87,7 @@ function BreadcrumbLink({ asChild, className, ...props }: BreadcrumbLinkProps) {
   return (
     <Comp
       data-slot="breadcrumb-link"
-      className={clsx(!asChild && styles.link, className)}
+      className={clsx(styles.link, className)}
       {...props}
     />
   );

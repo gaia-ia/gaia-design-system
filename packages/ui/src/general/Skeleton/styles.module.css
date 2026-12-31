@@ -1,8 +1,8 @@
 .skeleton {
   border-radius: var(--radius-md);
   background-color: var(--accent);
-  /* Pulso lento: 8× a duração "slow" do tema. */
-  animation: pulse calc(var(--duration-slow) * 8) var(--ease-in-out) infinite;
+  /* Pulso lento: 2× a volta do Spinner do tema. */
+  animation: pulse calc(var(--duration-loop) * 2) var(--ease-in-out) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

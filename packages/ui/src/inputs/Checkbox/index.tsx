@@ -1,4 +1,5 @@
-import { Check } from "lucide-react";
+import { Check, Minus } from "lucide-react";
+import { useEffect, useRef } from "react";
 
 import { Body } from "../../typography/Body";
 import clsx from "../../utils/clsx";
@@ -34,8 +35,20 @@ export const Checkbox: React.FC<CheckboxProps> = ({
   value,
   checked,
   className,
+  indeterminate = false,
   ...props
 }) => {
+  const boxRef = useRef<HTMLDivElement>(null);
+  const Icon = indeterminate ? Minus : Check;
+
+  // `indeterminate` só existe como propriedade do DOM, e o navegador a apaga a
+  // cada clique: reaplica em todo render. Pelo vizinho, para não ocupar o `ref`
+  // que chega nas props (ex.: react-hook-form).
+  useEffect(() => {
+    const input = boxRef.current?.nextElementSibling as HTMLInputElement | null;
+    if (input) input.indeterminate = indeterminate;
+  });
+
   return (
     <Body
       className={clsx(styles.container, className)}
@@ -43,8 +56,8 @@ export const Checkbox: React.FC<CheckboxProps> = ({
       as="label"
       htmlFor={id}
     >
-      <div className={styles.checkbox_box} aria-hidden="true">
-        <Check size={12} strokeWidth={3} />
+      <div ref={boxRef} className={styles.checkbox_box} aria-hidden="true">
+        <Icon size={12} strokeWidth={3} />
       </div>
 
       <input

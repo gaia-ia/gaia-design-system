@@ -1,5 +1,5 @@
-import * as PopoverPrimitive from "@radix-ui/react-popover";
 import { Pipette } from "lucide-react";
+import { Popover as PopoverPrimitive } from "radix-ui";
 import * as React from "react";
 import {
   type RgbaColor,
@@ -20,11 +20,22 @@ import {
 import styles from "./styles.module.css";
 import type {
   ColorFormat,
+  ColorPickerLabels,
   ColorPickerProps,
   ColorPickerSwatchProps,
 } from "./types";
 
 const DEFAULT_COLOR: RgbaColor = { r: 255, g: 123, b: 0, a: 1 };
+const DEFAULT_LABELS: ColorPickerLabels = {
+  area: "Cor",
+  saturation: "Saturação",
+  brightness: "Brilho",
+  hue: "Matiz",
+  alpha: "Opacidade",
+  eyeDropper: "Escolher cor da tela",
+  format: "Formato da cor",
+  value: "Valor da cor",
+};
 const ALL_FORMATS: ColorFormat[] = ["hex", "rgb", "hsl"];
 
 interface EyeDropperResult {
@@ -93,15 +104,38 @@ interface ColorPickerSurfaceProps {
   color: RgbaColor;
   onChange: (color: RgbaColor) => void;
   withoutAlpha: boolean;
+  labels: ColorPickerLabels;
 }
 
 function ColorPickerSurface({
   color,
   onChange,
   withoutAlpha,
+  labels,
 }: ColorPickerSurfaceProps) {
+  const surfaceRef = React.useRef<HTMLDivElement>(null);
+
+  // O react-colorful escreve estes nomes em inglês e não aceita trocá-los por
+  // props. Sem lista de dependências: ele reescreve o texto a cada cor.
+  React.useEffect(() => {
+    const slider = (part: string) =>
+      surfaceRef.current?.querySelector(
+        `.react-colorful__${part} [role="slider"]`,
+      );
+    const area = slider("saturation");
+    area?.setAttribute("aria-label", labels.area);
+    area?.setAttribute(
+      "aria-valuetext",
+      (area.getAttribute("aria-valuetext") ?? "")
+        .replace("Saturation", labels.saturation)
+        .replace("Brightness", labels.brightness),
+    );
+    slider("hue")?.setAttribute("aria-label", labels.hue);
+    slider("alpha")?.setAttribute("aria-label", labels.alpha);
+  });
+
   return (
-    <div className={styles.surface}>
+    <div ref={surfaceRef} className={styles.surface}>
       {withoutAlpha ? (
         <RgbColorPicker
           color={{ r: color.r, g: color.g, b: color.b }}
@@ -123,6 +157,7 @@ interface ColorPickerToolbarProps {
   withFormatSelect: boolean;
   withInput: boolean;
   disabled?: boolean;
+  labels: ColorPickerLabels;
   onFormatChange: (format: ColorFormat) => void;
   onColorChange: (color: RgbaColor) => void;
 }
@@ -136,6 +171,7 @@ function ColorPickerToolbar({
   withFormatSelect,
   withInput,
   disabled,
+  labels,
   onFormatChange,
   onColorChange,
 }: ColorPickerToolbarProps) {
@@ -183,7 +219,7 @@ function ColorPickerToolbar({
       {showEyeDropper && (
         <button
           type="button"
-          aria-label="Pick color from screen"
+          aria-label={labels.eyeDropper}
           className={styles.eyeDropper}
           onClick={handleEyeDropper}
           disabled={disabled}
@@ -197,7 +233,7 @@ function ColorPickerToolbar({
           value={format}
           onChange={(e) => onFormatChange(e.target.value as ColorFormat)}
           disabled={disabled}
-          aria-label="Color format"
+          aria-label={labels.format}
         >
           {formats.map((f) => (
             <option key={f} value={f}>
@@ -220,7 +256,7 @@ function ColorPickerToolbar({
               (e.target as HTMLInputElement).blur();
             }
           }}
-          aria-label="Valor da cor"
+          aria-label={labels.value}
           aria-invalid={invalid || undefined}
           disabled={disabled}
         />
@@ -238,6 +274,7 @@ interface ColorPickerBodyProps {
   withFormatSelect: boolean;
   withInput: boolean;
   disabled?: boolean;
+  labels: ColorPickerLabels;
   onColorChange: (color: RgbaColor) => void;
   onFormatChange: (format: ColorFormat) => void;
 }
@@ -249,6 +286,7 @@ function ColorPickerBody(props: ColorPickerBodyProps) {
         color={props.color}
         onChange={props.onColorChange}
         withoutAlpha={props.withoutAlpha}
+        labels={props.labels}
       />
       <ColorPickerToolbar
         color={props.color}
@@ -259,6 +297,7 @@ function ColorPickerBody(props: ColorPickerBodyProps) {
         withFormatSelect={props.withFormatSelect}
         withInput={props.withInput}
         disabled={props.disabled}
+        labels={props.labels}
         onColorChange={props.onColorChange}
         onFormatChange={props.onFormatChange}
       />
@@ -295,6 +334,7 @@ const ColorPicker: React.FC<ColorPickerProps> = ({
   value,
   defaultValue,
   onChange,
+  onValueChange,
   inline = false,
   withoutAlpha = false,
   withEyeDropper = true,
@@ -307,6 +347,7 @@ const ColorPicker: React.FC<ColorPickerProps> = ({
   error,
   required = false,
   id,
+  labels,
   disabled = false,
   className,
 }) => {
@@ -341,6 +382,7 @@ const ColorPicker: React.FC<ColorPickerProps> = ({
     const formatted = formatColor(next, format, withoutAlpha);
     lastEmittedRef.current = formatted;
     onChange?.(formatted);
+    onValueChange?.(formatted);
   };
 
   const handleFormatChange = (next: ColorFormat) => {
@@ -348,6 +390,7 @@ const ColorPicker: React.FC<ColorPickerProps> = ({
     const formatted = formatColor(internalColor, next, withoutAlpha);
     lastEmittedRef.current = formatted;
     onChange?.(formatted);
+    onValueChange?.(formatted);
   };
 
   const displayValue = formatColor(internalColor, format, withoutAlpha);
@@ -356,7 +399,7 @@ const ColorPicker: React.FC<ColorPickerProps> = ({
   const fallbackId = React.useId();
   const baseId = id ?? fallbackId;
   const labelId = `${baseId}-label`;
-  const hintId = hint && !error ? `${baseId}-hint` : undefined;
+  const hintId = hint ? `${baseId}-hint` : undefined;
   const errorId = error ? `${baseId}-error` : undefined;
   const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
 
@@ -370,6 +413,7 @@ const ColorPicker: React.FC<ColorPickerProps> = ({
       withFormatSelect={withFormatSelect}
       withInput={withInput}
       disabled={disabled}
+      labels={{ ...DEFAULT_LABELS, ...labels }}
       onColorChange={handleColorChange}
       onFormatChange={handleFormatChange}
     />
@@ -388,7 +432,11 @@ const ColorPicker: React.FC<ColorPickerProps> = ({
           variant="label"
         >
           {label}
-          {required && <span className={styles.required}>*</span>}
+          {required && (
+            <span className={styles.required} aria-hidden="true">
+              *
+            </span>
+          )}
         </Body>
       )}
       {inline ? (
@@ -436,13 +484,18 @@ const ColorPicker: React.FC<ColorPickerProps> = ({
           </PopoverPrimitive.Portal>
         </PopoverPrimitive.Root>
       )}
-      {hint && !error && (
+      {hint && (
         <Body id={hintId} variant="caption" className={styles.hint}>
           {hint}
         </Body>
       )}
       {error && (
-        <Body id={errorId} variant="caption" className={styles.error}>
+        <Body
+          id={errorId}
+          variant="caption"
+          className={styles.error}
+          role="alert"
+        >
           {error}
         </Body>
       )}

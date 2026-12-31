@@ -81,7 +81,12 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
             </Body>
           )}
           {error && (
-            <Body variant="caption" className={styles.error} id={errorId}>
+            <Body
+              variant="caption"
+              className={styles.error}
+              id={errorId}
+              role="alert"
+            >
               {error}
             </Body>
           )}

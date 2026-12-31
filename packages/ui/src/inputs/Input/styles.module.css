@@ -1,7 +1,7 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-1-5);
   width: 100%;
 }
 
@@ -12,14 +12,14 @@
 }
 
 .required {
-  margin-left: 4px;
+  margin-left: var(--space-1);
   color: var(--destructive);
 }
 
 .input_container_wrapper {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-1);
   width: 100%;
 }
 
@@ -62,13 +62,15 @@
 .input_container input {
   width: 100%;
   min-width: 0;
-  padding: 7px 12px;
+  /* A borda fica no contêiner: 2px a menos aqui. */
+  height: calc(var(--control) - 2px);
+  padding: 7px var(--space-3);
   border: none;
   outline: none;
   background-color: transparent;
   color: var(--foreground);
   font-family: var(--font-sans);
-  font-size: var(--text-sm);
+  font-size: var(--text-field);
   line-height: 20px;
 }
 
@@ -81,7 +83,7 @@
 }
 
 .input_container input::file-selector-button {
-  margin-right: 8px;
+  margin-right: var(--space-2);
   border: 0;
   background: transparent;
   color: var(--foreground);
@@ -92,7 +94,7 @@
 .input_container input[type="color"] {
   appearance: none;
   height: 40px;
-  padding: 8px;
+  padding: var(--space-2);
   border: none;
   border-radius: var(--radius-sm);
   background: none;

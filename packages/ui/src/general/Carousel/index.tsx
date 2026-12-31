@@ -80,12 +80,13 @@ function useCarousel() {
  * @param {CarouselOptions} [props.opts] - Embla carousel options (passed directly to `useEmblaCarousel`).
  * @param {CarouselPlugin} [props.plugins] - Optional Embla plugins to extend functionality.
  * @param {(api: CarouselApi) => void} [props.setApi] - Callback to expose the Embla API instance externally.
+ * @param {string} [props.aria-label] - Name of the carousel for screen readers (e.g. "Depoimentos"). Required unless `aria-labelledby` is set.
  * @param {string} [props.className] - Optional additional class names.
  * @param {React.ReactNode} props.children - Nested components (usually `CarouselContent`, `CarouselItem`, and nav buttons).
  * @returns {JSX.Element} The carousel container wrapped in context.
  *
  * @example
- * <Carousel opts={{ loop: true }}>
+ * <Carousel aria-label="Depoimentos" opts={{ loop: true }}>
  *   <CarouselContent>
  *     <CarouselItem>Slide 1</CarouselItem>
  *     <CarouselItem>Slide 2</CarouselItem>
@@ -105,7 +106,15 @@ function Carousel({
   ...props
 }: ComponentProps<"div"> & CarouselProps) {
   const [carouselRef, api] = useEmblaCarousel(
-    { ...opts, axis: orientation === "horizontal" ? "x" : "y" },
+    {
+      ...opts,
+      axis: orientation === "horizontal" ? "x" : "y",
+      breakpoints: {
+        ...opts?.breakpoints,
+        // O Embla anima em JS, onde os tokens de duração não chegam.
+        "(prefers-reduced-motion: reduce)": { duration: 0 },
+      },
+    },
     plugins,
   );
   const [canScrollPrev, setCanScrollPrev] = useState(false);
@@ -172,7 +181,7 @@ function Carousel({
       <div
         className={`${styles.root} ${className}`}
         role="region"
-        aria-roledescription="carousel"
+        aria-roledescription="carrossel"
         data-slot="carousel"
         {...props}
         onKeyDown={handleKeyDown}
@@ -275,6 +284,7 @@ function CarouselPrevious({
 
   return (
     <Button
+      type={props.asChild ? undefined : "button"}
       data-slot="carousel-previous"
       variant={variant}
       size={size}
@@ -317,6 +327,7 @@ function CarouselNext({
 
   return (
     <Button
+      type={props.asChild ? undefined : "button"}
       data-slot="carousel-next"
       variant={variant}
       size={size}

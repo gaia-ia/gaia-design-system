@@ -2,7 +2,7 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-1-5);
   width: 100%;
 }
 
@@ -21,7 +21,7 @@
 }
 
 .required {
-  margin-left: 4px;
+  margin-left: var(--space-1);
   color: var(--destructive);
 }
 
@@ -39,9 +39,10 @@
 .trigger {
   display: inline-flex;
   width: fit-content;
+  height: var(--control);
   align-items: center;
-  gap: 8px;
-  padding: 6px 10px 6px 6px;
+  gap: var(--space-2);
+  padding: var(--space-1-5) 10px var(--space-1-5) var(--space-1-5);
   border: 1px solid var(--input);
   border-radius: var(--radius-md);
   background-color: transparent;
@@ -134,9 +135,9 @@
 
 /* Popover e superfície inline */
 .popoverContent {
-  z-index: 50;
+  z-index: var(--z-overlay);
   width: 260px;
-  padding: 12px;
+  padding: var(--space-3);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background-color: var(--popover);
@@ -147,9 +148,9 @@
 .inlineContent {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
   width: 260px;
-  padding: 12px;
+  padding: var(--space-3);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background-color: var(--card);
@@ -168,7 +169,7 @@
 .surface :global(.react-colorful) {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-3);
   width: 100%;
   height: auto;
   user-select: none;
@@ -188,6 +189,12 @@
   position: relative;
   height: 12px;
   border-radius: var(--radius-full);
+}
+
+/* A trilha tem 12px; a área clicável passa de 24px. */
+.surface :global(.react-colorful__hue .react-colorful__interactive),
+.surface :global(.react-colorful__alpha .react-colorful__interactive) {
+  inset-block: -6px;
 }
 
 .surface :global(.react-colorful__last-control) {
@@ -248,7 +255,7 @@
 .toolbar {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-1-5);
   width: 100%;
 }
 
@@ -257,8 +264,8 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: var(--control-sm);
+  height: var(--control-sm);
   border: 1px solid var(--input);
   border-radius: var(--radius-md);
   background-color: transparent;
@@ -279,8 +286,8 @@
 
 .formatSelect {
   flex-shrink: 0;
-  height: 28px;
-  padding: 0 22px 0 8px;
+  height: var(--control-sm);
+  padding: 0 22px 0 var(--space-2);
   border: 1px solid var(--input);
   border-radius: var(--radius-md);
   background-color: transparent;
@@ -312,14 +319,21 @@
 .input {
   flex-grow: 1;
   min-width: 0;
-  height: 28px;
-  padding: 0 8px;
+  height: var(--control-sm);
+  padding: 0 var(--space-2);
   border: 1px solid var(--input);
   border-radius: var(--radius-md);
   background-color: transparent;
   color: var(--foreground);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
+}
+
+.input,
+.formatSelect {
+  @media (pointer: coarse) {
+    font-size: var(--text-field);
+  }
 }
 
 .input:focus-visible,

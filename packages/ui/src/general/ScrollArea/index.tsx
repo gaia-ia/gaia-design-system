@@ -10,14 +10,23 @@ import type { ScrollAreaProps, ScrollBarProps } from "./types";
  *
  * @component
  * @param className - Additional class names applied to the root element.
+ * @param aria-label - Name of the scrollable area. With it (or `aria-labelledby`), the area becomes a `region`.
+ * @param tabIndex - Defaults to `0`, so the keyboard can scroll it in every browser (WCAG 2.1.1). Pass `-1` when the content already has focusable items.
  * @param children - Content to be made scrollable.
  * @returns A positioned container with a styled viewport and scrollbars.
  * @example
- * <ScrollArea className="h-72 w-48">
+ * <ScrollArea aria-label="Histórico" style={{ height: 288 }}>
  *   <div>Long content here...</div>
  * </ScrollArea>
  */
-function ScrollArea({ className, children, ...props }: ScrollAreaProps) {
+function ScrollArea({
+  className,
+  children,
+  tabIndex = 0,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
+  ...props
+}: ScrollAreaProps) {
   return (
     <ScrollAreaPrimitive.Root
       data-slot="scroll-area"
@@ -27,6 +36,10 @@ function ScrollArea({ className, children, ...props }: ScrollAreaProps) {
       <ScrollAreaPrimitive.Viewport
         data-slot="scroll-area-viewport"
         className={styles.viewport}
+        tabIndex={tabIndex}
+        role={ariaLabel || ariaLabelledBy ? "region" : undefined}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledBy}
       >
         {children}
       </ScrollAreaPrimitive.Viewport>

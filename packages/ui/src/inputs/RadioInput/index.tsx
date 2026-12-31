@@ -73,11 +73,6 @@ export const RadioInput: React.FC<RadioInputProps> = ({
         </Body>
       )}
       <div className={styles.input_container_wrapper}>
-        {error && (
-          <Body variant="caption" className={styles.error} id={errorId}>
-            {error}
-          </Body>
-        )}
         <div className={styles.input_container}>
           {options?.map(({ label: optionLabel, ...inputProps }, index) => {
             const optionId = inputProps.id ?? `${baseId}-option-${index}`;
@@ -102,6 +97,16 @@ export const RadioInput: React.FC<RadioInputProps> = ({
         {hint && (
           <Body variant="caption" className={styles.hint} id={hintId}>
             {hint}
+          </Body>
+        )}
+        {error && (
+          <Body
+            variant="caption"
+            className={styles.error}
+            id={errorId}
+            role="alert"
+          >
+            {error}
           </Body>
         )}
       </div>

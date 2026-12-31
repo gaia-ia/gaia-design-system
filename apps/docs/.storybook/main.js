@@ -30,6 +30,11 @@ const config = {
       esbuild: { ...config.esbuild, keepNames: true },
       resolve: {
         alias: [
+          // Código-fonte, e não o `dist` publicado: a mudança aparece na hora.
+          {
+            find: "@gaia-dev/ui",
+            replacement: resolve(__dirname, "../../../packages/ui/src/index.ts"),
+          },
           {
             find: "ui",
             replacement: resolve(__dirname, "../../../packages/ui/"),

@@ -3,4 +3,6 @@ export interface CheckboxProps
   label: string;
   id: string;
   value: string;
+  /** Marcado em parte (ex.: "selecionar todos" com só alguns). */
+  indeterminate?: boolean;
 }

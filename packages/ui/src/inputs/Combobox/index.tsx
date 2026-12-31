@@ -1,9 +1,11 @@
-import * as PopoverPrimitive from "@radix-ui/react-popover";
 import { CheckIcon, ChevronDownIcon, XIcon } from "lucide-react";
+import { Popover as PopoverPrimitive } from "radix-ui";
 import * as React from "react";
 
 import { Body } from "../../typography/Body";
 import clsx from "../../utils/clsx";
+import { normalizeText } from "../../utils/normalizeText";
+import { usePortalContainer } from "../../utils/portalContainer";
 import styles from "./styles.module.css";
 import type {
   ComboboxMultiProps,
@@ -25,6 +27,18 @@ function flattenOptions(
     return options.flatMap((g) => g.options);
   }
   return options as ComboboxOption[];
+}
+
+/** Próxima opção habilitada na direção dada; sem nenhuma, fica onde está. */
+function nextEnabled(items: ComboboxOption[], from: number, step: 1 | -1) {
+  let next = from + step;
+  while (items[next]?.disabled) next += step;
+  return items[next] ? next : from;
+}
+
+/** Mantém visível a opção ativa quando a lista rola pelo teclado. */
+function revealOption(id: string) {
+  document.getElementById(id)?.scrollIntoView({ block: "nearest" });
 }
 
 /**
@@ -57,18 +71,24 @@ const Combobox: React.FC<ComboboxProps> = ({
   error,
   hint,
   placeholder = "Selecione uma opção",
+  searchPlaceholder,
   emptyText = "Nenhuma opção encontrada",
   options,
   value,
   onChange,
+  onValueChange,
   disabled = false,
   required = false,
   clearable = false,
+  clearLabel = "Limpar seleção",
   className,
   "aria-label": ariaLabel,
 }) => {
+  const container = usePortalContainer();
   const [open, setOpen] = React.useState(false);
-  const [searchText, setSearchText] = React.useState("");
+  // `null`: a pessoa ainda não digitou, e o campo mostra o valor escolhido.
+  const [typedText, setTypedText] = React.useState<string | null>(null);
+  const searchText = typedText ?? "";
   const [activeIndex, setActiveIndex] = React.useState(-1);
   const inputRef = React.useRef<HTMLInputElement>(null);
   const anchorRef = React.useRef<HTMLDivElement>(null);
@@ -84,15 +104,21 @@ const Combobox: React.FC<ComboboxProps> = ({
   const selectedLabel = allFlat.find((o) => o.value === value)?.label ?? "";
   const hasValue = value !== undefined && value !== null;
 
-  // When closed, input shows the selected label; when open, shows the search text
-  const displayValue = open ? searchText : selectedLabel;
+  // O valor escolhido continua no campo com a lista aberta; só a digitação o
+  // substitui.
+  const displayValue = open ? (typedText ?? selectedLabel) : selectedLabel;
+
+  const commit = (next: string | number | null) => {
+    onChange?.(next);
+    onValueChange?.(next);
+  };
 
   // Memoizado: só refiltra quando opções ou busca mudam. Não zera ao fechar,
   // senão o texto de vazio pisca durante a animação de saída.
   const filteredData = React.useMemo(() => {
+    const search = normalizeText(searchText);
     const filterFn = (o: ComboboxOption) =>
-      searchText.length === 0 ||
-      o.label.toLowerCase().includes(searchText.toLowerCase());
+      normalizeText(o.label).includes(search);
 
     return isGrouped(options)
       ? (options as ComboboxOptionGroup[])
@@ -108,30 +134,35 @@ const Combobox: React.FC<ComboboxProps> = ({
 
   const handleOpen = () => {
     if (disabled) return;
-    setSearchText("");
+    setTypedText(null);
     setActiveIndex(-1);
     setOpen(true);
   };
 
   const handleClose = () => {
     setOpen(false);
-    setSearchText("");
+    setTypedText(null);
     setActiveIndex(-1);
   };
 
   const handleSelect = (optValue: string | number) => {
-    onChange?.(optValue);
+    commit(optValue);
     handleClose();
   };
 
   const handleClear = (e: React.MouseEvent) => {
     e.stopPropagation();
-    onChange?.(null);
-    setSearchText("");
-    setOpen(false);
+    commit(null);
+    handleClose();
     skipOpenOnFocusRef.current = true;
     inputRef.current?.focus();
     skipOpenOnFocusRef.current = false;
+  };
+
+  const moveActive = (step: 1 | -1) => {
+    const next = nextEnabled(visibleItems, activeIndex, step);
+    setActiveIndex(next);
+    if (next >= 0) revealOption(optionId(next));
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -142,20 +173,11 @@ const Combobox: React.FC<ComboboxProps> = ({
           setOpen(true);
           return;
         }
-        setActiveIndex((i) => {
-          let next = i + 1;
-          while (next < visibleItems.length && visibleItems[next]?.disabled)
-            next++;
-          return next < visibleItems.length ? next : i;
-        });
+        moveActive(1);
         break;
       case "ArrowUp":
         e.preventDefault();
-        setActiveIndex((i) => {
-          let prev = i - 1;
-          while (prev >= 0 && visibleItems[prev]?.disabled) prev--;
-          return prev >= 0 ? prev : i;
-        });
+        moveActive(-1);
         break;
       case "Enter":
         e.preventDefault();
@@ -271,15 +293,25 @@ const Combobox: React.FC<ComboboxProps> = ({
                 className={styles.input}
                 value={displayValue}
                 onChange={(e) => {
-                  setSearchText(e.target.value);
+                  setTypedText(e.target.value);
                   setActiveIndex(-1);
                   if (!open) setOpen(true);
                 }}
-                onFocus={() => {
-                  if (!skipOpenOnFocusRef.current) handleOpen();
+                onFocus={(e) => {
+                  if (skipOpenOnFocusRef.current) return;
+                  e.currentTarget.select();
+                  handleOpen();
+                }}
+                onClick={(e) => {
+                  // Já com foco e fechado (ex.: depois do Esc), o clique reabre.
+                  if (!open) handleOpen();
+                  // O clique desfaz a seleção feita no foco.
+                  if (typedText === null) e.currentTarget.select();
                 }}
                 onKeyDown={handleKeyDown}
-                placeholder={placeholder}
+                placeholder={
+                  open ? (searchPlaceholder ?? placeholder) : placeholder
+                }
                 disabled={disabled}
                 autoComplete="off"
                 role="combobox"
@@ -302,7 +334,7 @@ const Combobox: React.FC<ComboboxProps> = ({
                     className={styles.clear_button}
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={handleClear}
-                    aria-label="Limpar seleção"
+                    aria-label={clearLabel}
                   >
                     <XIcon size={14} />
                   </button>
@@ -314,7 +346,7 @@ const Combobox: React.FC<ComboboxProps> = ({
               </div>
             </div>
           </PopoverPrimitive.Anchor>
-          <PopoverPrimitive.Portal>
+          <PopoverPrimitive.Portal container={container ?? undefined}>
             <PopoverPrimitive.Content
               className={styles.popup}
               side="bottom"
@@ -389,15 +421,19 @@ const ComboboxMulti: React.FC<ComboboxMultiProps> = ({
   error,
   hint,
   placeholder = "Selecione opções",
+  searchPlaceholder,
   emptyText = "Nenhuma opção encontrada",
   options,
   value = [],
   onChange,
+  onValueChange,
   disabled = false,
   required = false,
+  removeLabel = "Remover",
   className,
   "aria-label": ariaLabel,
 }) => {
+  const container = usePortalContainer();
   const [open, setOpen] = React.useState(false);
   const [searchText, setSearchText] = React.useState("");
   const [activeIndex, setActiveIndex] = React.useState(-1);
@@ -419,9 +455,9 @@ const ComboboxMulti: React.FC<ComboboxMultiProps> = ({
   // Memoizado: só refiltra quando opções ou busca mudam. Não zera ao fechar,
   // senão o texto de vazio pisca durante a animação de saída.
   const filteredData = React.useMemo(() => {
+    const search = normalizeText(searchText);
     const filterFn = (o: ComboboxOption) =>
-      searchText.length === 0 ||
-      o.label.toLowerCase().includes(searchText.toLowerCase());
+      normalizeText(o.label).includes(search);
 
     return isGrouped(options)
       ? (options as ComboboxOptionGroup[])
@@ -434,11 +470,16 @@ const ComboboxMulti: React.FC<ComboboxMultiProps> = ({
     ? (filteredData as ComboboxOptionGroup[]).flatMap((g) => g.options)
     : (filteredData as ComboboxOption[]);
 
+  const commit = (next: (string | number)[]) => {
+    onChange?.(next);
+    onValueChange?.(next);
+  };
+
   const handleToggle = (optValue: string | number) => {
     const next = value.includes(optValue)
       ? value.filter((v) => v !== optValue)
       : [...value, optValue];
-    onChange?.(next);
+    commit(next);
     setSearchText("");
     setActiveIndex(-1);
     inputRef.current?.focus();
@@ -446,14 +487,20 @@ const ComboboxMulti: React.FC<ComboboxMultiProps> = ({
 
   const handleRemove = (optValue: string | number, e: React.MouseEvent) => {
     e.stopPropagation();
-    onChange?.(value.filter((v) => v !== optValue));
+    commit(value.filter((v) => v !== optValue));
+  };
+
+  const moveActive = (step: 1 | -1) => {
+    const next = nextEnabled(visibleItems, activeIndex, step);
+    setActiveIndex(next);
+    if (next >= 0) revealOption(optionId(next));
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     switch (e.key) {
       case "Backspace":
         if (searchText === "" && value.length > 0) {
-          onChange?.(value.slice(0, -1));
+          commit(value.slice(0, -1));
         }
         break;
       case "ArrowDown":
@@ -462,20 +509,11 @@ const ComboboxMulti: React.FC<ComboboxMultiProps> = ({
           setOpen(true);
           return;
         }
-        setActiveIndex((i) => {
-          let next = i + 1;
-          while (next < visibleItems.length && visibleItems[next]?.disabled)
-            next++;
-          return next < visibleItems.length ? next : i;
-        });
+        moveActive(1);
         break;
       case "ArrowUp":
         e.preventDefault();
-        setActiveIndex((i) => {
-          let prev = i - 1;
-          while (prev >= 0 && visibleItems[prev]?.disabled) prev--;
-          return prev >= 0 ? prev : i;
-        });
+        moveActive(-1);
         break;
       case "Enter":
         e.preventDefault();
@@ -597,10 +635,10 @@ const ComboboxMulti: React.FC<ComboboxMultiProps> = ({
                       className={styles.chip_remove}
                       onMouseDown={(e) => e.preventDefault()}
                       onClick={(e) => handleRemove(v, e)}
-                      aria-label={`Remover ${labelMap[String(v)]}`}
+                      aria-label={`${removeLabel} ${labelMap[String(v)] ?? v}`}
                       tabIndex={-1}
                     >
-                      <XIcon size={10} />
+                      <XIcon size={12} />
                     </button>
                   )}
                 </span>
@@ -609,7 +647,13 @@ const ComboboxMulti: React.FC<ComboboxMultiProps> = ({
                 ref={inputRef}
                 id={id}
                 className={styles.chips_input}
-                placeholder={value.length === 0 ? placeholder : undefined}
+                placeholder={
+                  open && searchPlaceholder
+                    ? searchPlaceholder
+                    : value.length === 0
+                      ? placeholder
+                      : undefined
+                }
                 value={searchText}
                 onChange={(e) => {
                   setSearchText(e.target.value);
@@ -635,7 +679,7 @@ const ComboboxMulti: React.FC<ComboboxMultiProps> = ({
               />
             </div>
           </PopoverPrimitive.Anchor>
-          <PopoverPrimitive.Portal>
+          <PopoverPrimitive.Portal container={container ?? undefined}>
             <PopoverPrimitive.Content
               className={styles.popup}
               side="bottom"

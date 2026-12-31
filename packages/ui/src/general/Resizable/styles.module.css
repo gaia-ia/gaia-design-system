@@ -15,6 +15,8 @@
   align-items: center;
   justify-content: center;
   background-color: var(--border);
+  /* A área de arrasto fica por cima dos painéis vizinhos. */
+  z-index: 1;
 }
 
 .handle:focus-visible {
@@ -28,7 +30,8 @@
   top: 0;
   bottom: 0;
   left: 50%;
-  width: 4px;
+  /* Área de arrasto maior que a linha (WCAG 2.5.8). */
+  width: 1.5rem;
   transform: translateX(-50%);
 }
 
@@ -42,7 +45,7 @@
   top: 50%;
   bottom: auto;
   left: 0;
-  height: 4px;
+  height: 1.5rem;
   width: 100%;
   transform: translateY(-50%);
 }

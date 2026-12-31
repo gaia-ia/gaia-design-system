@@ -9,11 +9,10 @@ export default function Example() {
       <DatePicker
         id="entrega"
         mode="single"
-        language="pt"
         label="Data de entrega"
-        placeholder="Escolha uma data"
-        date={date}
-        setDate={setDate}
+        value={date}
+        onValueChange={setDate}
+        clearable
       />
     </div>
   );

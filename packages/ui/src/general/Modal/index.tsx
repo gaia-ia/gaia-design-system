@@ -1,35 +1,29 @@
-import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { X } from "lucide-react";
 import { useState } from "react";
 
-import { Button } from "../../buttons/Button";
-import { Title } from "../../typography/Title";
 import clsx from "../../utils/clsx";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "../Dialog";
 import styles from "./styles.module.css";
 import { ModalButtonsProps, ModalContentProps } from "./types";
 
 /**
- * A modal dialog container component with a title, close button, and backdrop
- * (overlay `--overlay`, surface `--popover`).
+ * A ready-made `Dialog`: title, close button and wider body in one component.
+ * For anything more custom, compose the `Dialog` parts directly.
  *
- * Built on the Radix Dialog primitive, so it is an accessible modal dialog: `role="dialog"`,
- * `aria-modal`, named by its title, closes on Escape, backdrop click or the top-right icon button,
- * keeps Tab focus inside, and returns focus to the element that was focused before it opened.
- * The title is rendered using the `Title` component with a `subtitle` variant.
- *
- * Render it only while open (e.g. `{open && <ModalContent ... />}`); closing calls `setOpen(false)`.
+ * Render it only while open (e.g. `{open && <ModalContent ... />}`); closing calls
+ * `onOpenChange(false)` and returns focus to the element that had it before.
  *
  * @component
  * @param {ModalContentProps} props - Props for configuring the modal content.
  * @param {React.ReactNode} props.children - Content to render inside the modal body.
- * @param {React.Dispatch<React.SetStateAction<boolean>>} props.setOpen - State setter to control open/close behavior.
+ * @param {(open: boolean) => void} [props.onOpenChange] - Called with `false` when the user closes it.
+ * @param {React.Dispatch<React.SetStateAction<boolean>>} [props.setOpen] - Former name of `onOpenChange`; still works.
  * @param {string} props.title - Title text displayed in the modal header.
  * @param {string} [props.className] - Optional custom class name for the modal container.
  * @param {string} [props.closeLabel="Fechar"] - Accessible name of the close icon button.
  * @returns {JSX.Element} A modal structure with header, content area, and backdrop.
  *
  * @example
- * <ModalContent title="Confirm Delete" setOpen={setOpen}>
+ * <ModalContent title="Confirm Delete" onOpenChange={setOpen}>
  *   <p>Are you sure you want to delete this item?</p>
  *   <ModalButtons>
  *     <Button onClick={() => setOpen(false)}>Cancel</Button>
@@ -40,6 +34,7 @@ import { ModalButtonsProps, ModalContentProps } from "./types";
 export const ModalContent: React.FC<ModalContentProps> = ({
   children,
   setOpen,
+  onOpenChange,
   title,
   className,
   closeLabel = "Fechar",
@@ -53,40 +48,28 @@ export const ModalContent: React.FC<ModalContentProps> = ({
   );
 
   return (
-    <DialogPrimitive.Root
+    <Dialog
       open
       onOpenChange={(open) => {
-        if (!open) setOpen(false);
+        setOpen?.(open);
+        onOpenChange?.(open);
       }}
     >
-      <DialogPrimitive.Overlay className={styles.background} />
-      <DialogPrimitive.Content
+      <DialogContent
         className={clsx(styles.modal, className)}
-        aria-modal="true"
+        closeLabel={closeLabel}
         aria-describedby={undefined}
         onCloseAutoFocus={(event) => {
           event.preventDefault();
           returnFocusTo?.focus();
         }}
       >
-        <div className={styles.header}>
-          <DialogPrimitive.Title asChild>
-            <Title variant="subtitle">{title}</Title>
-          </DialogPrimitive.Title>
-          <DialogPrimitive.Close asChild>
-            <Button
-              size="icon"
-              variant="ghost"
-              className={styles.close_button}
-              aria-label={closeLabel}
-            >
-              <X size={16} />
-            </Button>
-          </DialogPrimitive.Close>
-        </div>
+        <DialogHeader>
+          <DialogTitle>{title}</DialogTitle>
+        </DialogHeader>
         <div className={styles.content}>{children}</div>
-      </DialogPrimitive.Content>
-    </DialogPrimitive.Root>
+      </DialogContent>
+    </Dialog>
   );
 };
 
