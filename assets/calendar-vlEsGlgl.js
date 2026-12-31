@@ -1,0 +1,1 @@
+import{r as a,j as o}from"./index-CI7GP4pU.js";import{C as r,p as s}from"./pt-BR-DtzLNRm8.js";import"./chevron-left-CI7HeL2L.js";import"./chevron-right-Dyk1Oztd.js";import"./chevron-down-u-uOh-F3.js";function c(){const[t,e]=a.useState(new Date);return o.jsx(r,{mode:"single",locale:s,selected:t,onSelect:e})}export{c as default};

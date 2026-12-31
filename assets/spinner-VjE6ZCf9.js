@@ -1,0 +1,1 @@
+import{j as e,D as s,B as n}from"./index-CI7GP4pU.js";function a(){return e.jsxs("div",{style:{display:"flex",alignItems:"center",gap:16},children:[e.jsx(s,{}),e.jsxs(n,{disabled:!0,children:[e.jsx(s,{"aria-hidden":!0}),"Enviando"]})]})}export{a as default};

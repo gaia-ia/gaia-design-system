@@ -1,0 +1,1 @@
+var r=Object.defineProperty;var a=(e,o)=>r(e,"name",{value:o,configurable:!0});const t=a(e=>e.normalize("NFD").replace(new RegExp("\\p{Diacritic}","gu"),"").toLowerCase(),"normalizeText");export{t as n};

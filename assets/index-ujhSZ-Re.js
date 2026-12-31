@@ -1,0 +1,1 @@
+import{j as d,m as n,k as g}from"./index-CI7GP4pU.js";const l="_badge_k1e6g_1",r={badge:l},m=({className:a,variant:s="default",asChild:t=!1,...e})=>{const o=t?n:"span";return d.jsx(o,{"data-slot":"badge","data-variant":s,className:g(r.badge,a),...e})};export{m as B};

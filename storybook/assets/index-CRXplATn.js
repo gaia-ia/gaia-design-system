@@ -1,1 +1,0 @@
-var s=Object.defineProperty;var a=(t,r)=>s(t,"name",{value:r,configurable:!0});import{r as u,a as c}from"./index-BTKtewIM.js";import{u as i}from"./index-LmH21IaA.js";var n=c[" useId ".trim().toString()]||(()=>{}),d=0;function v(t){const[r,o]=u.useState(n());return i(()=>{o(e=>e??String(d++))},[t]),t||(r?`radix-${r}`:"")}a(v,"useId");export{v as u};

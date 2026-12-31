@@ -1,1 +1,0 @@
-var a=Object.defineProperty;var t=(e,n)=>a(e,"name",{value:n,configurable:!0});import{r}from"./index-BTKtewIM.js";const o=r.createContext(null),u=o.Provider;function C(){return r.useContext(o)}t(C,"usePortalContainer");export{u as P,C as u};

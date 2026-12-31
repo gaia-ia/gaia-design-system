@@ -1,1 +1,0 @@
-var n=Object.defineProperty;var s=(r,e)=>n(r,"name",{value:e,configurable:!0});import{r as t}from"./index-BTKtewIM.js";function m(r){const e=t.useRef(r);return t.useEffect(()=>{e.current=r}),t.useMemo(()=>(...o)=>{var u;return(u=e.current)==null?void 0:u.call(e,...o)},[])}s(m,"useCallbackRef");export{m as u};

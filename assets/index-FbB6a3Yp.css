@@ -1,1 +1,0 @@
-._label_yu236_1{display:flex;align-items:center;gap:8px;font-size:var(--text-sm);font-weight:var(--font-weight-medium);line-height:1;-webkit-user-select:none;user-select:none}._label_yu236_1:has(:disabled),._label_yu236_1:has(+:disabled),:disabled+._label_yu236_1{cursor:not-allowed;opacity:.5}[data-disabled=true] ._label_yu236_1{pointer-events:none;opacity:.5}

@@ -1,0 +1,1 @@
+import{j as e}from"./index-CI7GP4pU.js";import{N as t,a}from"./index-CrCeDXPV.js";import"./chevron-down-u-uOh-F3.js";function s(){return e.jsxs(t,{"aria-label":"Idioma",defaultValue:"pt",children:[e.jsx(a,{value:"pt",children:"Português"}),e.jsx(a,{value:"en",children:"English"}),e.jsx(a,{value:"es",children:"Español"})]})}export{s as default};

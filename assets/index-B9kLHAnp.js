@@ -1,0 +1,1 @@
+import{j as e,k as o}from"./index-CI7GP4pU.js";const n="_skeleton_nqrt4_1",l={skeleton:n};function k({className:s,...t}){return e.jsx("div",{"data-slot":"skeleton",className:o(l.skeleton,s),...t})}export{k as S};

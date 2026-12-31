@@ -1,1 +1,0 @@
-var o=Object.defineProperty;var u=(r,e)=>o(r,"name",{value:e,configurable:!0});import{r as t}from"./index-BTKtewIM.js";function c(r){const e=t.useRef({value:r,previous:r});return t.useMemo(()=>(e.current.value!==r&&(e.current.previous=e.current.value,e.current.value=r),e.current.previous),[r])}u(c,"usePrevious");export{c as u};

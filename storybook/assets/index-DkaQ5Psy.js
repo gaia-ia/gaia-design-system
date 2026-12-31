@@ -1,1 +1,0 @@
-var h=Object.defineProperty;var p=(f,c)=>h(f,"name",{value:c,configurable:!0});function P(f,c,{checkForDefaultPrevented:u=!0}={}){return p(function(s){if(f==null||f(s),u===!1||!s.defaultPrevented)return c==null?void 0:c(s)},"handleEvent")}p(P,"composeEventHandlers");export{P as c};

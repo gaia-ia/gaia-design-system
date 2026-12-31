@@ -1,0 +1,1 @@
+._skeleton_nqrt4_1{border-radius:var(--radius-md);background-color:var(--accent);animation:_pulse_nqrt4_1 calc(var(--duration-loop) * 2) var(--ease-in-out) infinite}@media (prefers-reduced-motion: reduce){._skeleton_nqrt4_1{animation:none}}@keyframes _pulse_nqrt4_1{50%{opacity:.5}}
