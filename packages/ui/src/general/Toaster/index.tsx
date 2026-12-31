@@ -62,6 +62,7 @@ function Toaster({
   style,
   toastOptions,
   icons,
+  containerAriaLabel = "Notificações",
   ...props
 }: ToasterProps) {
   const classNames = toastOptions?.classNames;
@@ -69,6 +70,7 @@ function Toaster({
   return (
     <Sonner
       theme={theme}
+      containerAriaLabel={containerAriaLabel}
       className={clsx(styles.toaster, className)}
       icons={{
         success: <CircleCheckIcon />,
@@ -80,6 +82,7 @@ function Toaster({
       }}
       style={{ ...tokenStyle, ...style }}
       toastOptions={{
+        closeButtonAriaLabel: "Fechar aviso",
         ...toastOptions,
         classNames: {
           ...classNames,

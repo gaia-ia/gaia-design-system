@@ -1,7 +1,5 @@
 import { ComponentProps, ComponentType, ReactNode } from "react";
 
-import { THEMES } from "./constants";
-
 export type RName = string | number;
 export type RValue = number | string | Array<number | string>;
 
@@ -38,7 +36,7 @@ export type ChartConfig = {
     icon?: ComponentType;
   } & (
     | { color?: string; theme?: never }
-    | { color?: never; theme: Record<keyof typeof THEMES, string> }
+    | { color?: never; theme: Record<"light" | "dark", string> }
   );
 };
 

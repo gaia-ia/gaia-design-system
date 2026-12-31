@@ -37,7 +37,7 @@ export const Default: Story = {
     orientation: "horizontal",
   },
   render: (args) => (
-    <Carousel {...args}>
+    <Carousel aria-label="Exemplo" {...args}>
       <CarouselContent>
         {Array.from({ length: 5 }, (_, i) => (
           <CarouselItem key={i}>
@@ -56,7 +56,7 @@ export const Vertical: Story = {
     orientation: "vertical",
   },
   render: (args) => (
-    <Carousel {...args}>
+    <Carousel aria-label="Exemplo" {...args}>
       <CarouselContent height="200px">
         {Array.from({ length: 5 }, (_, i) => (
           <CarouselItem key={i}>
@@ -76,7 +76,7 @@ export const Loop: Story = {
     opts: { loop: true },
   },
   render: (args) => (
-    <Carousel {...args}>
+    <Carousel aria-label="Exemplo" {...args}>
       <CarouselContent>
         {Array.from({ length: 5 }, (_, i) => (
           <CarouselItem key={i}>
@@ -96,7 +96,7 @@ export const MultipleSlidesPerView: Story = {
     opts: { align: "start" },
   },
   render: (args) => (
-    <Carousel {...args}>
+    <Carousel aria-label="Exemplo" {...args}>
       <CarouselContent>
         {Array.from({ length: 8 }, (_, i) => (
           <CarouselItem key={i} style={{ flexBasis: "33.333%" }}>
@@ -115,7 +115,7 @@ export const WithoutNavigation: Story = {
     orientation: "horizontal",
   },
   render: (args) => (
-    <Carousel {...args}>
+    <Carousel aria-label="Exemplo" {...args}>
       <CarouselContent className={styles.carouselContent}>
         {Array.from({ length: 5 }, (_, i) => (
           <CarouselItem key={i}>

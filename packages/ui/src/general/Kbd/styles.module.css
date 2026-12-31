@@ -2,11 +2,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: var(--space-1);
   width: fit-content;
   min-width: 1.25rem;
   height: 1.25rem;
-  padding-inline: 4px;
+  padding-inline: var(--space-1);
   border-radius: var(--radius-sm);
   background: var(--muted);
   color: var(--muted-foreground);
@@ -32,6 +32,6 @@
 .kbdGroup {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-1);
   font-family: var(--font-sans);
 }

@@ -3,8 +3,8 @@ import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui";
 import * as React from "react";
 
 import clsx from "../../utils/clsx";
+import styles from "../../utils/menu.module.css";
 import { usePortalContainer } from "../../utils/portalContainer";
-import styles from "./styles.module.css";
 
 /**
  * Root component for the dropdown menu system.
@@ -207,12 +207,12 @@ function DropdownMenuCheckboxItem({
     <DropdownMenuPrimitive.CheckboxItem
       data-slot="dropdown-menu-checkbox-item"
       data-inset={inset}
-      className={clsx(styles.checkboxItem, className)}
+      className={clsx(styles.item, styles.indicatorItem, className)}
       checked={checked}
       {...props}
     >
       <span
-        className={styles.indicatorWrapper}
+        className={styles.indicator}
         data-slot="dropdown-menu-checkbox-item-indicator"
       >
         <DropdownMenuPrimitive.ItemIndicator>
@@ -274,11 +274,11 @@ function DropdownMenuRadioItem({
     <DropdownMenuPrimitive.RadioItem
       data-slot="dropdown-menu-radio-item"
       data-inset={inset}
-      className={clsx(styles.radioItem, className)}
+      className={clsx(styles.item, styles.indicatorItem, className)}
       {...props}
     >
       <span
-        className={styles.indicatorWrapper}
+        className={styles.indicator}
         data-slot="dropdown-menu-radio-item-indicator"
       >
         <DropdownMenuPrimitive.ItemIndicator>
@@ -424,7 +424,7 @@ function DropdownMenuSubTrigger({
     <DropdownMenuPrimitive.SubTrigger
       data-slot="dropdown-menu-sub-trigger"
       data-inset={inset}
-      className={clsx(styles.subTrigger, className)}
+      className={clsx(styles.item, styles.subTrigger, className)}
       {...props}
     >
       {children}
@@ -453,7 +453,7 @@ function DropdownMenuSubContent({
   return (
     <DropdownMenuPrimitive.SubContent
       data-slot="dropdown-menu-sub-content"
-      className={clsx(styles.subContent, className)}
+      className={clsx(styles.content, styles.subContent, className)}
       {...props}
     />
   );

@@ -19,8 +19,8 @@ export default function Example() {
         placeholder="Escolha um time"
         searchPlaceholder="Buscar time"
         options={options}
-        value={value ?? undefined}
-        onChange={setValue}
+        value={value}
+        onValueChange={setValue}
         clearable
       />
     </div>

@@ -29,11 +29,26 @@ import type {
   FileUploadItemPreviewProps,
   FileUploadItemProgressProps,
   FileUploadItemProps,
+  FileUploadLabels,
   FileUploadListProps,
   FileUploadProps,
   FileUploadTriggerProps,
   FileWithState,
 } from "./types";
+
+const DEFAULT_LABELS: FileUploadLabels = {
+  dropzone: "Arraste arquivos aqui ou clique para escolher",
+  browse: "Escolher arquivos",
+  clear: "Limpar tudo",
+  remove: (fileName) => `Remover ${fileName}`,
+  progress: (fileName) => `Progresso do envio de ${fileName}`,
+  uploaded: (fileName) => `${fileName} enviado`,
+  uploadFailed: "Falha no envio",
+  invalidType: (accept) => `Tipo de arquivo não aceito. Use: ${accept}`,
+  tooLarge: (maxSize) => `O arquivo passa do limite de ${maxSize}`,
+  tooMany: (maxFiles) =>
+    `Máximo de ${maxFiles} ${maxFiles === 1 ? "arquivo" : "arquivos"}`,
+};
 
 function generateId(): string {
   if (
@@ -98,10 +113,15 @@ export const FileUpload: React.FC<FileUploadProps> = ({
   maxFiles,
   multiple = false,
   disabled = false,
+  labels: labelsProp,
   className,
   children,
   ...props
 }) => {
+  const labels = useMemo(
+    () => ({ ...DEFAULT_LABELS, ...labelsProp }),
+    [labelsProp],
+  );
   const generatedId = useId();
   const inputId = id ?? `file-upload-${generatedId}`;
   const inputRef = useRef<HTMLInputElement>(null);
@@ -109,6 +129,8 @@ export const FileUpload: React.FC<FileUploadProps> = ({
   // Mensagens para as regiões aria-live (status: polite; erros: alert).
   const [statusMessage, setStatusMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
+  // Arquivos recusados não entram na lista: o motivo aparece no fim do campo.
+  const [rejection, setRejection] = useState("");
 
   const [internalFiles, setInternalFiles] = useState<FileWithState[]>(() =>
     (defaultValue ?? []).map((file) => ({
@@ -150,13 +172,14 @@ export const FileUpload: React.FC<FileUploadProps> = ({
   const validateFile = useCallback(
     (file: File, currentCount: number): string | null => {
       if (!fileMatchesAccept(file, accept)) {
-        return `File type not accepted. Allowed: ${accept}`;
+        return labels.invalidType(accept ?? "");
       }
       if (maxSize !== undefined && file.size > maxSize) {
-        return `File exceeds max size of ${convertBytesToReadable(maxSize)}`;
+        return labels.tooLarge(convertBytesToReadable(maxSize));
       }
-      if (maxFiles !== undefined && currentCount >= maxFiles) {
-        return `Maximum of ${maxFiles} file${maxFiles === 1 ? "" : "s"} allowed`;
+      // Com um arquivo só, o novo troca o anterior: não há limite a passar.
+      if (multiple && maxFiles !== undefined && currentCount >= maxFiles) {
+        return labels.tooMany(maxFiles);
       }
       if (onFileValidate) {
         const custom = onFileValidate(file);
@@ -164,7 +187,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
       }
       return null;
     },
-    [accept, maxSize, maxFiles, onFileValidate],
+    [accept, maxSize, maxFiles, multiple, onFileValidate, labels],
   );
 
   const updateFileState = useCallback(
@@ -201,7 +224,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
         if (!multiple) break;
       }
 
-      if (rejections.length > 0) setErrorMessage(rejections.join(". "));
+      setRejection(rejections.join(". "));
       if (accepted.length === 0) return;
 
       const nextFiles = multiple
@@ -237,7 +260,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
                   status: "success",
                   progress: 100,
                 });
-                setStatusMessage(`${file.name} enviado`);
+                setStatusMessage(labels.uploaded(file.name));
               }
             },
             onError: (file, message) => {
@@ -249,7 +272,8 @@ export const FileUpload: React.FC<FileUploadProps> = ({
             },
           }),
         ).catch((err: unknown) => {
-          const message = err instanceof Error ? err.message : "Falha no envio";
+          const message =
+            err instanceof Error ? err.message : labels.uploadFailed;
           accepted.forEach((f) =>
             updateFileState(f.id, { status: "error", error: message }),
           );
@@ -266,6 +290,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
       onUpload,
       notifyChange,
       updateFileState,
+      labels,
     ],
   );
 
@@ -273,6 +298,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
     (fileId: string) => {
       const next = internalFiles.filter((f) => f.id !== fileId);
       setInternalFiles(next);
+      setRejection("");
       notifyChange(next);
     },
     [internalFiles, notifyChange],
@@ -280,6 +306,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
 
   const clearFiles = useCallback(() => {
     setInternalFiles([]);
+    setRejection("");
     notifyChange([]);
   }, [notifyChange]);
 
@@ -288,7 +315,8 @@ export const FileUpload: React.FC<FileUploadProps> = ({
     inputRef.current?.click();
   }, [disabled]);
 
-  const invalid = internalFiles.some((f) => f.status === "error");
+  const invalid =
+    rejection !== "" || internalFiles.some((f) => f.status === "error");
 
   const contextValue = useMemo<FileUploadContextValue>(
     () => ({
@@ -300,6 +328,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
       maxSize,
       maxFiles,
       invalid,
+      labels,
       openFileDialog,
       addFiles,
       removeFile,
@@ -314,6 +343,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
       maxSize,
       maxFiles,
       invalid,
+      labels,
       openFileDialog,
       addFiles,
       removeFile,
@@ -367,6 +397,16 @@ export const FileUpload: React.FC<FileUploadProps> = ({
         >
           {errorMessage}
         </div>
+        {rejection && (
+          <Body
+            variant="caption"
+            role="alert"
+            className={styles.rejection}
+            data-slot="file-upload-rejection"
+          >
+            {rejection}
+          </Body>
+        )}
       </div>
     </FileUploadContext.Provider>
   );
@@ -399,7 +439,7 @@ export const FileUploadDropzone: React.FC<FileUploadDropzoneProps> = ({
   onDrop,
   ...props
 }) => {
-  const { addFiles, openFileDialog, disabled, invalid, multiple } =
+  const { addFiles, openFileDialog, disabled, invalid, multiple, labels } =
     useFileUpload();
   const [isDragging, setIsDragging] = useState(false);
   const dragCounterRef = useRef(0);
@@ -478,7 +518,7 @@ export const FileUploadDropzone: React.FC<FileUploadDropzoneProps> = ({
         <div className={styles.dropzoneContent}>
           <Upload className={styles.dropzoneIcon} aria-hidden="true" />
           <Body variant="small_body_medium" className={styles.dropzoneTitle}>
-            Drag files here or click to browse
+            {labels.dropzone}
           </Body>
         </div>
       )}
@@ -508,7 +548,7 @@ export const FileUploadTrigger: React.FC<FileUploadTriggerProps> = ({
   disabled,
   ...props
 }) => {
-  const { openFileDialog, disabled: ctxDisabled } = useFileUpload();
+  const { openFileDialog, disabled: ctxDisabled, labels } = useFileUpload();
   const isDisabled = disabled || ctxDisabled;
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -527,7 +567,7 @@ export const FileUploadTrigger: React.FC<FileUploadTriggerProps> = ({
       onClick={handleClick}
       {...props}
     >
-      {children ?? "Browse files"}
+      {children ?? labels.browse}
     </button>
   );
 };
@@ -753,6 +793,7 @@ export const FileUploadItemProgress: React.FC<FileUploadItemProgressProps> = ({
   ...props
 }) => {
   const { item } = useItem();
+  const { labels } = useFileUpload();
   if (item.status === "idle" || item.status === "error") return null;
 
   return (
@@ -761,7 +802,7 @@ export const FileUploadItemProgress: React.FC<FileUploadItemProgressProps> = ({
       data-state={item.status}
       className={clsx(styles.itemProgress, className)}
       role="progressbar"
-      aria-label={`Progresso do envio de ${item.file.name}`}
+      aria-label={labels.progress(item.file.name)}
       aria-valuenow={item.progress}
       aria-valuemin={0}
       aria-valuemax={100}
@@ -795,7 +836,7 @@ export const FileUploadItemDelete: React.FC<FileUploadItemDeleteProps> = ({
   ...props
 }) => {
   const { item } = useItem();
-  const { removeFile, disabled: ctxDisabled } = useFileUpload();
+  const { removeFile, disabled: ctxDisabled, labels } = useFileUpload();
   const isDisabled = disabled || ctxDisabled;
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -810,7 +851,7 @@ export const FileUploadItemDelete: React.FC<FileUploadItemDeleteProps> = ({
       data-slot="file-upload-item-delete"
       data-disabled={isDisabled ? "" : undefined}
       disabled={isDisabled}
-      aria-label={`Remove ${item.file.name}`}
+      aria-label={labels.remove(item.file.name)}
       className={clsx(styles.itemDelete, className)}
       onClick={handleClick}
       {...props}
@@ -841,7 +882,7 @@ export const FileUploadClear: React.FC<FileUploadClearProps> = ({
   disabled,
   ...props
 }) => {
-  const { clearFiles, disabled: ctxDisabled, files } = useFileUpload();
+  const { clearFiles, disabled: ctxDisabled, files, labels } = useFileUpload();
   const isDisabled = disabled || ctxDisabled || files.length === 0;
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -860,7 +901,7 @@ export const FileUploadClear: React.FC<FileUploadClearProps> = ({
       onClick={handleClick}
       {...props}
     >
-      {children ?? "Clear all"}
+      {children ?? labels.clear}
     </button>
   );
 };

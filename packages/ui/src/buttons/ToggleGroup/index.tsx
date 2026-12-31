@@ -87,8 +87,8 @@ function ToggleGroupItem({
   ...props
 }: ToggleGroupItemProps) {
   const context = React.useContext(ToggleGroupContext);
-  const itemVariant = context.variant || variant;
-  const itemSize = context.size || size;
+  const itemVariant = variant || context.variant;
+  const itemSize = size || context.size;
 
   return (
     <ToggleGroupPrimitive.Item

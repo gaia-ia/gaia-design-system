@@ -2,7 +2,7 @@
 .overlay {
   position: fixed;
   inset: 0;
-  z-index: 50;
+  z-index: var(--z-overlay);
   background: var(--overlay);
 }
 
@@ -17,10 +17,10 @@
 /* Painel que entra pela borda da tela. */
 .content {
   position: fixed;
-  z-index: 50;
+  z-index: var(--z-overlay);
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--space-4);
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
@@ -101,16 +101,20 @@
 .header {
   display: flex;
   flex-direction: column;
-  gap: 0.375rem;
-  padding: 1rem;
+  gap: var(--space-1-5);
+  padding: var(--space-4);
+}
+
+.content:has(> .closeButton) > .header {
+  padding-right: calc(var(--control-sm) + var(--space-4));
 }
 
 .footer {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--space-2);
   margin-top: auto;
-  padding: 1rem;
+  padding: var(--space-4);
 }
 
 .title {

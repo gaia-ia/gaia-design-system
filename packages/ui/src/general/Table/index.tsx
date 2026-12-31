@@ -1,3 +1,5 @@
+import { ArrowDownIcon, ArrowUpIcon, ChevronsUpDownIcon } from "lucide-react";
+
 import clsx from "../../utils/clsx";
 import styles from "./styles.module.css";
 import {
@@ -42,6 +44,7 @@ import {
 export function Table({
   className,
   containerLabel = "Tabela",
+  density = "default",
   ...props
 }: TableProps) {
   return (
@@ -55,6 +58,7 @@ export function Table({
     >
       <table
         data-slot="table"
+        data-density={density}
         className={clsx(styles.table, className)}
         {...props}
       />
@@ -147,13 +151,38 @@ export function TableRow({ className, ...props }: TRProps) {
  * @param {THProps} props - Props for the `<th>` element.
  * @returns {JSX.Element}
  */
-export function TableHead({ className, ...props }: THProps) {
+export function TableHead({
+  className,
+  numeric,
+  sort,
+  onSort,
+  children,
+  ...props
+}: THProps) {
+  const SortIcon =
+    sort === "ascending"
+      ? ArrowUpIcon
+      : sort === "descending"
+        ? ArrowDownIcon
+        : ChevronsUpDownIcon;
+
   return (
     <th
       data-slot="table-head"
+      data-numeric={numeric ? "" : undefined}
+      aria-sort={onSort ? (sort ?? "none") : undefined}
       className={clsx(styles.tableHead, className)}
       {...props}
-    />
+    >
+      {onSort ? (
+        <button type="button" className={styles.sortButton} onClick={onSort}>
+          {children}
+          <SortIcon aria-hidden />
+        </button>
+      ) : (
+        children
+      )}
+    </th>
   );
 }
 
@@ -164,10 +193,11 @@ export function TableHead({ className, ...props }: THProps) {
  * @param {TDProps} props - Props for the `<td>` element.
  * @returns {JSX.Element}
  */
-export function TableCell({ className, ...props }: TDProps) {
+export function TableCell({ className, numeric, ...props }: TDProps) {
   return (
     <td
       data-slot="table-cell"
+      data-numeric={numeric ? "" : undefined}
       className={clsx(styles.tableCell, className)}
       {...props}
     />

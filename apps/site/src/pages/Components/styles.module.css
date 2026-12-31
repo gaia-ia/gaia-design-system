@@ -14,7 +14,7 @@
   gap: 1.5rem;
 }
 
-.page h1 {
+.top h1 {
   color: var(--foreground-strong);
   font-size: var(--text-4xl);
   font-weight: var(--font-weight-semibold);
@@ -40,7 +40,8 @@
   text-align: right;
 }
 
-.page h2 {
+/* Só o título do grupo: os exemplos também têm h2 (ex.: dialogs). */
+.page > section > h2 {
   margin-bottom: 1.25rem;
   color: var(--foreground-strong);
   font-size: var(--text-xl);

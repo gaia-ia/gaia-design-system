@@ -2,7 +2,7 @@
 
 /* ---------- Root wrapper ---------- */
 .calendar {
-  padding: 8px;
+  padding: var(--space-2);
   border-radius: var(--radius-lg);
   background: var(--background);
   color: var(--foreground);
@@ -10,8 +10,8 @@
 }
 
 /* When rendered inside common container slots, make background transparent */
-:global([data-slot='card-content']) :global([data-slot='calendar']),
-:global([data-slot='popover-content']) :global([data-slot='calendar']) {
+:global([data-slot="card-content"]) :global([data-slot="calendar"]),
+:global([data-slot="popover-content"]) :global([data-slot="calendar"]) {
   background: transparent;
 }
 
@@ -23,7 +23,7 @@
 .months {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-4);
   position: relative;
 }
 
@@ -37,13 +37,13 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .nav {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-1);
   width: 100%;
   position: absolute;
   top: 0;
@@ -68,7 +68,7 @@
   align-items: center;
   justify-content: center;
   height: 28px;
-  gap: 6px;
+  gap: var(--space-1-5);
   font-size: var(--text-sm);
   font-weight: var(--font-weight-medium);
 }
@@ -107,9 +107,9 @@
 .captionLabelDropdown {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-1);
   height: 2rem;
-  padding-inline: 0.5rem 0.25rem;
+  padding-inline: var(--space-2) var(--space-1);
   font-size: var(--text-sm);
   border-radius: var(--radius-md);
 }
@@ -141,7 +141,7 @@
 .week {
   display: flex;
   width: 100%;
-  margin-top: 8px;
+  margin-top: var(--space-2);
 }
 
 .weekNumberHeader {
@@ -182,7 +182,7 @@
 }
 
 .buttonReset:disabled,
-.buttonReset[aria-disabled='true'] {
+.buttonReset[aria-disabled="true"] {
   cursor: not-allowed;
 }
 
@@ -212,7 +212,7 @@
 }
 
 .navButton:disabled,
-.navButton[aria-disabled='true'] {
+.navButton[aria-disabled="true"] {
   opacity: 0.5;
 }
 
@@ -233,25 +233,25 @@
 }
 
 /* When the day cell is selected, DayPicker often expects the button inside to be squared off */
-.day[data-selected='true'] :global(button) {
+.day[data-selected="true"] :global(button) {
   border-radius: 0;
 }
 
 /* Left rounding for selected ranges (no week numbers) */
-.day:first-child[data-selected='true'] :global(button) {
+.day:first-child[data-selected="true"] :global(button) {
   border-top-left-radius: var(--radius-md);
   border-bottom-left-radius: var(--radius-md);
 }
 
 /* Left rounding when week numbers are shown (first day may be 2nd td) */
-:global(.rdp-weeknumber) + .day[data-selected='true'] :global(button),
-.day:nth-child(2)[data-selected='true'] :global(button) {
+:global(.rdp-weeknumber) + .day[data-selected="true"] :global(button),
+.day:nth-child(2)[data-selected="true"] :global(button) {
   border-top-left-radius: var(--radius-md);
   border-bottom-left-radius: var(--radius-md);
 }
 
 /* Right rounding for selected ranges */
-.day:last-child[data-selected='true'] :global(button) {
+.day:last-child[data-selected="true"] :global(button) {
   border-top-right-radius: var(--radius-md);
   border-bottom-right-radius: var(--radius-md);
 }
@@ -267,7 +267,7 @@
 }
 
 .rangeStart::after {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   bottom: 0;
@@ -290,7 +290,7 @@
 }
 
 .rangeEnd::after {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   bottom: 0;
@@ -309,7 +309,7 @@
   color: var(--muted-foreground);
 }
 
-.outside[aria-selected='true'] {
+.outside[aria-selected="true"] {
   color: var(--muted-foreground);
 }
 
@@ -372,13 +372,13 @@
 }
 
 .dayButton:disabled,
-.dayButton[aria-disabled='true'] {
+.dayButton[aria-disabled="true"] {
   cursor: not-allowed;
   opacity: 0.5;
 }
 
 .dayButton:disabled:hover,
-.dayButton[aria-disabled='true'] {
+.dayButton[aria-disabled="true"] {
   background: transparent;
 }
 
@@ -388,32 +388,32 @@
 }
 
 /* Selected single (not range) */
-.dayButton[data-selected-single='true'] {
+.dayButton[data-selected-single="true"] {
   background: var(--primary);
   color: var(--primary-foreground);
   border-radius: var(--radius-md) !important;
 }
 
 /* Range middle */
-.dayButton[data-range-middle='true'] {
+.dayButton[data-range-middle="true"] {
   background: var(--accent);
   color: var(--accent-foreground);
   border-radius: 0;
 }
 
 /* Range start/end */
-.dayButton[data-range-start='true'],
-.dayButton[data-range-end='true'] {
+.dayButton[data-range-start="true"],
+.dayButton[data-range-end="true"] {
   background: var(--primary);
   color: var(--primary-foreground);
 }
 
-.dayButton[data-range-start='true'] {
+.dayButton[data-range-start="true"] {
   border-top-left-radius: var(--radius-md) !important;
   border-bottom-left-radius: var(--radius-md) !important;
 }
 
-.dayButton[data-range-end='true'] {
+.dayButton[data-range-end="true"] {
   border-top-right-radius: var(--radius-md) !important;
   border-bottom-right-radius: var(--radius-md) !important;
 }

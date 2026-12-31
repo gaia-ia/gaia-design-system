@@ -1,9 +1,9 @@
 import { defineConfig } from "tsup";
 
-export default defineConfig((options) => ({
+// Só os tipos: o JS e o CSS saem do `vite build` (vite.config.mts).
+export default defineConfig({
   entryPoints: ["src/index.ts"],
-  format: ["cjs", "esm"],
-  dts: true,
-  external: ["react"],
-  ...options,
-}));
+  format: ["esm"],
+  dts: { only: true },
+  outExtension: () => ({ dts: ".d.ts" }),
+});

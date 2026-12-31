@@ -11,7 +11,7 @@ const frame = {
 
 export default function Example() {
   return (
-    <ScrollArea style={frame}>
+    <ScrollArea aria-label="Lista de itens" style={frame}>
       <ul style={{ padding: 16 }}>
         {items.map((item) => (
           <li key={item} style={{ paddingBlock: 4 }}>

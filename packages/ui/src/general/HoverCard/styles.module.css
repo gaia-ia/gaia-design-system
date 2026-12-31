@@ -1,7 +1,7 @@
 .hoverCardContent {
-  z-index: 50;
+  z-index: var(--z-overlay);
   width: 16rem;
-  padding: 16px;
+  padding: var(--space-4);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--popover);

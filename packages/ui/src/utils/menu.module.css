@@ -1,51 +1,47 @@
-/* Painéis flutuantes: menu e submenu. */
-.content,
-.subContent {
-  z-index: 50;
+/* Visual comum de DropdownMenu, Menubar e ContextMenu: mudou aqui, mudou nos
+   três. */
+
+/* -------------------- Painel -------------------- */
+
+.content {
+  z-index: var(--z-overlay);
   width: fit-content;
   min-width: 8rem;
-  padding: 0.25rem;
+  max-height: var(--radix-popper-available-height);
+  padding: var(--space-1);
   overflow-x: hidden;
+  overflow-y: auto;
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   background-color: var(--popover);
   color: var(--popover-foreground);
   font-family: var(--font-sans);
   box-shadow: var(--shadow-md);
-  transform-origin: var(--radix-dropdown-menu-content-transform-origin);
-}
-
-.content {
-  max-height: var(--radix-dropdown-menu-content-available-height);
-  overflow-y: auto;
+  transform-origin: var(--radix-popper-transform-origin);
 }
 
 .subContent {
   box-shadow: var(--shadow-lg);
 }
 
-.content[data-state="open"],
-.subContent[data-state="open"] {
+.content[data-state="open"] {
   animation: menuIn var(--duration-fast) var(--ease-out);
 }
 
-.content[data-state="closed"],
-.subContent[data-state="closed"] {
+.content[data-state="closed"] {
   overflow: hidden;
   animation: menuOut var(--duration-fast) var(--ease-out);
 }
 
-/* Itens: comum a item, checkbox, radio e subtrigger. */
-.item,
-.checkboxItem,
-.radioItem,
-.subTrigger {
+/* -------------------- Itens -------------------- */
+
+.item {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.375rem 0.5rem;
-  border-radius: var(--radius-sm);
+  gap: var(--space-2);
+  padding: var(--space-1-5) var(--space-2);
+  border-radius: var(--radius-md);
   color: inherit;
   font-size: var(--text-sm);
   line-height: var(--leading-tight);
@@ -57,50 +53,40 @@
 }
 
 .item:focus,
-.checkboxItem:focus,
-.radioItem:focus,
-.subTrigger:focus,
 .subTrigger[data-state="open"] {
   background-color: var(--accent);
   color: var(--accent-foreground);
 }
 
+/* Pelo teclado, o fundo sozinho é sutil demais: entra o anel de foco. */
+.item:focus-visible {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: calc(var(--ring-width) * -1);
+}
+
 .item[data-inset],
-.subTrigger[data-inset],
-.label[data-inset] {
+.label[data-inset],
+.indicatorItem {
   padding-left: 2rem;
 }
 
-/* Checkbox e radio: o indicador fica à esquerda, como no shadcn. */
-.checkboxItem,
-.radioItem {
-  padding-left: 2rem;
-}
-
-.item[data-disabled],
-.checkboxItem[data-disabled],
-.radioItem[data-disabled],
-.subTrigger[data-disabled] {
+.item[data-disabled] {
   pointer-events: none;
   opacity: 0.5;
 }
 
-.item svg,
-.checkboxItem svg,
-.radioItem svg,
-.subTrigger svg {
-  pointer-events: none;
+.item svg {
   flex-shrink: 0;
+  pointer-events: none;
 }
 
-.item svg:not([class*="size-"]),
-.checkboxItem svg:not([class*="size-"]),
-.subTrigger svg:not([class*="size-"]) {
-  width: 1rem;
-  height: 1rem;
+.item svg:not([class*="size-"]) {
+  width: var(--icon);
+  height: var(--icon);
 }
 
-.item:not([data-variant="destructive"]) svg:not([class*="text-"]) {
+/* Ícones diretos do item em tom de apoio (o indicador fica na cor do texto). */
+.item:not([data-variant="destructive"]) > svg:not([class*="text-"]) {
   color: var(--muted-foreground);
 }
 
@@ -114,45 +100,52 @@
   color: var(--destructive-soft-foreground);
 }
 
-.indicatorWrapper {
+.item[data-variant="destructive"]:focus-visible {
+  outline-color: var(--destructive);
+}
+
+/* Checkbox e rádio: o indicador fica à esquerda, como no shadcn. */
+.indicator {
   position: absolute;
-  left: 0.5rem;
+  left: var(--space-2);
   display: flex;
-  width: 0.875rem;
-  height: 0.875rem;
   align-items: center;
   justify-content: center;
+  width: var(--icon-sm);
+  height: var(--icon-sm);
   pointer-events: none;
 }
 
-.radioDot {
+.indicator .radioDot.radioDot {
   width: 0.5rem;
   height: 0.5rem;
   fill: currentColor;
 }
 
-.shortcut {
+.chevron {
   margin-left: auto;
-  font-size: var(--text-xs);
-  letter-spacing: 0.1em;
-  color: var(--muted-foreground);
 }
 
+/* -------------------- Rótulo, separador, atalho -------------------- */
+
 .label {
-  padding: 0.375rem 0.5rem;
+  padding: var(--space-1-5) var(--space-2);
+  color: var(--foreground-strong);
   font-size: var(--text-sm);
   font-weight: var(--font-weight-medium);
-  color: var(--foreground-strong);
 }
 
 .separator {
   height: 1px;
-  margin: 0.25rem -0.25rem;
+  margin: var(--space-1) calc(var(--space-1) * -1);
   background-color: var(--border);
 }
 
-.chevron {
+.shortcut {
   margin-left: auto;
+  color: var(--muted-foreground);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
 }
 
 @keyframes menuIn {
@@ -166,12 +159,5 @@
   to {
     opacity: 0;
     transform: scale(0.95);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .content[data-state],
-  .subContent[data-state] {
-    animation: none;
   }
 }

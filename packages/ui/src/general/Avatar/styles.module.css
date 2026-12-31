@@ -103,7 +103,7 @@
 
 .group > [data-slot="avatar"] + [data-slot="avatar"],
 .group > [data-slot="avatar"] + .groupCount {
-  margin-left: -0.5rem;
+  margin-left: calc(var(--space-2) * -1);
 }
 
 /* O anel separa os avatares sobrepostos com a cor da página. */

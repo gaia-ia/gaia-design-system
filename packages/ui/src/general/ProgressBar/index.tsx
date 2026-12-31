@@ -12,14 +12,17 @@ import type { ProgressBarProps, ProgressProps } from "./types";
  * @param {ProgressProps} props - Props do Radix `Progress.Root`.
  * @param {number | null} [props.value] - Valor atual, de 0 a `max`.
  * @param {number} [props.max=100] - Valor máximo.
+ * @param {string} [props.aria-label] - Nome da barra para leitores de tela. Obrigatório, salvo com `aria-labelledby`.
  * @param {string} [props.className] - Classes extras do trilho.
  * @returns {React.ReactElement} O trilho com o indicador.
  *
  * @example
- * <Progress value={60} />
+ * <Progress aria-label="Envio do arquivo" value={60} />
  */
 function Progress({ className, value, max = 100, ...props }: ProgressProps) {
-  const percentage = max > 0 ? ((value ?? 0) / max) * 100 : 0;
+  // Sem valor, o Radix marca `data-state="indeterminate"` e o CSS anima.
+  const isIndeterminate = value === undefined || value === null;
+  const percentage = max > 0 && !isIndeterminate ? (value / max) * 100 : 0;
 
   return (
     <ProgressPrimitive.Root
@@ -32,7 +35,11 @@ function Progress({ className, value, max = 100, ...props }: ProgressProps) {
       <ProgressPrimitive.Indicator
         data-slot="progress-indicator"
         className={styles.indicator}
-        style={{ transform: `translateX(-${100 - percentage}%)` }}
+        style={
+          isIndeterminate
+            ? undefined
+            : { transform: `translateX(-${100 - percentage}%)` }
+        }
       />
     </ProgressPrimitive.Root>
   );
@@ -47,11 +54,12 @@ function Progress({ className, value, max = 100, ...props }: ProgressProps) {
  * @param {number} props.size - Total de etapas.
  * @param {number} [props.currentStep=1] - Etapa atual.
  * @param {string} [props.color] - Cor do preenchimento. Padrão: `var(--primary)`; uma cor própria precisa de 3:1 sobre o trilho (WCAG 1.4.11).
+ * @param {string} [props.aria-label] - Nome da barra para leitores de tela. Obrigatório, salvo com `aria-labelledby`.
  * @param {string} [props.className] - Classes extras do trilho.
  * @returns {React.ReactElement} A barra de progresso.
  *
  * @example
- * <ProgressBar size={5} currentStep={3} />
+ * <ProgressBar aria-label="Etapas do cadastro" size={5} currentStep={3} />
  */
 function ProgressBar({
   size,
@@ -62,7 +70,9 @@ function ProgressBar({
 }: ProgressBarProps) {
   return (
     <Progress
-      value={Math.min(Math.max(currentStep, 0), size)}
+      value={
+        currentStep === null ? null : Math.min(Math.max(currentStep, 0), size)
+      }
       max={size}
       style={
         color

@@ -112,11 +112,36 @@ const meta: Meta<typeof Multicheck> = {
     maxShownItems: {
       control: { type: "number" },
       description:
-        "Número máximo de badges exibidos antes de mostrar o botão '+N more'",
+        "Número máximo de badges exibidos antes de mostrar o botão '+N mais'",
     },
     maxSelectedItems: {
       control: { type: "number" },
-      description: "Número máximo de itens que podem ser selecionados",
+      description:
+        "Número máximo de itens. Ao chegar nele, as outras opções ficam desabilitadas",
+    },
+    value: {
+      control: { type: "object" },
+      description: "Valores selecionados (nome novo de `selectedValues`)",
+    },
+    onValueChange: {
+      description:
+        "Chamado com a lista nova (nome novo de `setSelectedValues`)",
+    },
+    hint: {
+      control: { type: "text" },
+      description: "Texto de ajuda abaixo do campo",
+    },
+    error: {
+      control: { type: "text" },
+      description: "Mensagem de erro abaixo do campo",
+    },
+    required: {
+      control: { type: "boolean" },
+      description: "Marca o campo como obrigatório",
+    },
+    disabled: {
+      control: { type: "boolean" },
+      description: "Desliga o campo",
     },
     searchPlaceholder: {
       control: { type: "text" },
@@ -132,7 +157,7 @@ const meta: Meta<typeof Multicheck> = {
     },
     moreText: {
       control: { type: "text" },
-      description: 'Sufixo do badge colapsado (ex: "+3 more")',
+      description: 'Sufixo do badge colapsado (ex: "+3 mais")',
     },
     noOptionFoundText: {
       control: { type: "text" },
@@ -177,6 +202,17 @@ export const WithMaxSelectedItems: Story = {
     options: frameworkOptions,
     selectedValues: [],
     maxSelectedItems: 3,
+  },
+};
+
+export const WithError: Story = {
+  args: {
+    id: "multicheck-error",
+    label: "Frameworks",
+    options: frameworkOptions,
+    selectedValues: [],
+    required: true,
+    error: "Escolha pelo menos um",
   },
 };
 

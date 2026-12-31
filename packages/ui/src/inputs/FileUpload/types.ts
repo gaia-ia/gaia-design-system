@@ -16,6 +16,20 @@ export interface FileUploadUploadHelpers {
   onError: (file: File, message: string) => void;
 }
 
+/** Textos que o FileUpload escreve sozinho. */
+export interface FileUploadLabels {
+  dropzone: string;
+  browse: string;
+  clear: string;
+  remove: (fileName: string) => string;
+  progress: (fileName: string) => string;
+  uploaded: (fileName: string) => string;
+  uploadFailed: string;
+  invalidType: (accept: string) => string;
+  tooLarge: (maxSize: string) => string;
+  tooMany: (maxFiles: number) => string;
+}
+
 export interface FileUploadProps
   extends Omit<
     React.HTMLAttributes<HTMLDivElement>,
@@ -36,6 +50,8 @@ export interface FileUploadProps
   maxFiles?: number;
   multiple?: boolean;
   disabled?: boolean;
+  /** Troca os textos padrão, em português. Passe só os que mudarem. */
+  labels?: Partial<FileUploadLabels>;
   className?: string;
 }
 

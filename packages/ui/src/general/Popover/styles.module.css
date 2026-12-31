@@ -1,7 +1,7 @@
 .popoverContent {
-  z-index: 50;
+  z-index: var(--z-overlay);
   width: 18rem;
-  padding: 1rem;
+  padding: var(--space-4);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background-color: var(--popover);

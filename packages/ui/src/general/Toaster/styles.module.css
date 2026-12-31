@@ -45,7 +45,7 @@
 }
 
 .spinner {
-  animation: spin calc(var(--duration-slow) * 4) linear infinite;
+  animation: spin var(--duration-loop) linear infinite;
 }
 
 /* -------------------- Textos -------------------- */

@@ -12,9 +12,11 @@
 .list {
   display: flex;
   flex: 1;
+  /* Em tela estreita os itens descem de linha em vez de sair da tela. */
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: var(--space-1);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -34,8 +36,8 @@
   align-items: center;
   justify-content: center;
   width: max-content;
-  height: 36px;
-  padding: 8px 16px;
+  height: var(--control);
+  padding: var(--space-2) var(--space-4);
   border: 0;
   border-radius: var(--radius-md);
   background-color: var(--background);
@@ -84,7 +86,7 @@
   top: 1px;
   width: 12px;
   height: 12px;
-  margin-left: 4px;
+  margin-left: var(--space-1);
   transition: transform var(--duration-slow) var(--ease-out);
 }
 
@@ -98,7 +100,7 @@
   top: 0;
   left: 0;
   width: 100%;
-  padding: 8px 10px 8px 8px;
+  padding: var(--space-2) 10px var(--space-2) var(--space-2);
 }
 
 @media (min-width: 768px) {
@@ -128,7 +130,7 @@
 /* Sem viewport: cada conteúdo é um popover embaixo do próprio item. */
 .root[data-viewport="false"] .content {
   top: 100%;
-  margin-top: 6px;
+  margin-top: var(--space-1-5);
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -152,18 +154,26 @@
   top: 100%;
   /* Definida pelo NavigationMenuViewport: início do gatilho aberto. */
   left: var(--navigation-menu-viewport-left, 0);
-  z-index: 50;
+  z-index: var(--z-overlay);
   transition: left var(--duration-slow) var(--ease-out);
   isolation: isolate;
   display: flex;
   justify-content: center;
 }
 
+/* Tela estreita: o painel ocupa a largura do menu, e não a do conteúdo. */
+@media (max-width: 767.98px) {
+  .viewportPosition {
+    right: 0;
+    left: 0;
+  }
+}
+
 .viewport {
   position: relative;
   width: 100%;
   height: var(--radix-navigation-menu-viewport-height);
-  margin-top: 6px;
+  margin-top: var(--space-1-5);
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -195,8 +205,8 @@
 .link {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 8px;
+  gap: var(--space-1);
+  padding: var(--space-2);
   border-radius: var(--radius-sm);
   color: inherit;
   font-size: var(--text-sm);
@@ -229,8 +239,8 @@
 }
 
 .link svg:not([class*="size-"]) {
-  width: 16px;
-  height: 16px;
+  width: var(--icon);
+  height: var(--icon);
 }
 
 .link svg:not([class*="text-"]) {

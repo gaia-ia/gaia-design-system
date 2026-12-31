@@ -24,6 +24,10 @@ const meta: Meta<typeof Checkbox> = {
   tags: ["autodocs"],
   decorators: [CheckboxDecorator],
   argTypes: {
+    indeterminate: {
+      control: { type: "boolean" },
+      description: 'Marcado em parte, como um "selecionar todos" com só alguns',
+    },
     label: {
       control: {
         type: "text",
@@ -84,5 +88,15 @@ export const Checked: Story = {
     id: "checkbox-checked",
     value: "checked",
     checked: true,
+  },
+};
+
+export const Indeterminate: Story = {
+  args: {
+    label: "Selecionar todos",
+    id: "checkbox-indeterminate",
+    value: "all",
+    checked: false,
+    indeterminate: true,
   },
 };

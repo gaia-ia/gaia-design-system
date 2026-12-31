@@ -4,10 +4,10 @@
   justify-content: center;
   width: fit-content;
   flex-shrink: 0;
-  gap: 0.25rem;
+  gap: var(--space-1);
   overflow: hidden;
 
-  padding: 0.125rem 0.5rem;
+  padding: var(--space-0-5) var(--space-2);
   border: 1px solid transparent;
   border-radius: var(--radius-md);
 

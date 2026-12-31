@@ -97,6 +97,7 @@ export function PaginationLink({
 }: PaginationLinkProps) {
   return (
     <Button
+      type={props.asChild ? undefined : "button"}
       variant={isActive ? "outline" : "ghost"}
       size={size}
       data-slot="pagination-link"
@@ -128,6 +129,7 @@ export function PaginationPrevious({
 }: ButtonProps) {
   return (
     <Button
+      type={props.asChild ? undefined : "button"}
       aria-label="Ir para a página anterior"
       size="icon"
       variant="ghost"
@@ -156,6 +158,7 @@ export function PaginationPrevious({
 export function PaginationNext({ className, children, ...props }: ButtonProps) {
   return (
     <Button
+      type={props.asChild ? undefined : "button"}
       aria-label="Ir para a próxima página"
       size="icon"
       variant="ghost"
@@ -219,18 +222,24 @@ export function PaginationAll({
   page,
   totalPages,
   setPage,
+  onPageChange,
   ...props
 }: PaginationAllProps) {
   // garante ao menos 1 página e um número inteiro
   const pages = Math.max(1, Math.floor(totalPages));
   let wasEllipsisInserted = false;
 
+  const goTo = (next: number) => {
+    setPage?.(next);
+    onPageChange?.(next);
+  };
+
   return (
     <Pagination {...props}>
       <PaginationContent>
         <PaginationItem>
           <PaginationPrevious
-            onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
+            onClick={() => goTo(Math.max(page - 1, 1))}
             disabled={page <= 1}
           />
         </PaginationItem>
@@ -268,7 +277,7 @@ export function PaginationAll({
             <PaginationItem key={pageNumber}>
               <PaginationLink
                 isActive={page === pageNumber}
-                onClick={() => setPage(pageNumber)}
+                onClick={() => goTo(pageNumber)}
               >
                 {pageNumber}
               </PaginationLink>
@@ -277,7 +286,7 @@ export function PaginationAll({
         })}
         <PaginationItem>
           <PaginationNext
-            onClick={() => setPage((prev) => Math.min(prev + 1, pages))}
+            onClick={() => goTo(Math.min(page + 1, pages))}
             disabled={page >= pages}
           />
         </PaginationItem>

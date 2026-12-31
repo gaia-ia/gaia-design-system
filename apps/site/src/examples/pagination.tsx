@@ -4,5 +4,5 @@ import { useState } from "react";
 export default function Example() {
   const [page, setPage] = useState(3);
 
-  return <PaginationAll page={page} totalPages={10} setPage={setPage} />;
+  return <PaginationAll page={page} totalPages={10} onPageChange={setPage} />;
 }

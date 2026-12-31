@@ -26,14 +26,14 @@ export const Default: Story = {
 export const ComIcone: Story = {
   render: () => (
     <div style={{ display: "flex", gap: 8 }}>
-      <Kbd aria-label="Command">
-        <CommandIcon />
+      <Kbd>
+        <CommandIcon role="img" aria-label="Command" />
       </Kbd>
-      <Kbd aria-label="Shift">
-        <ArrowBigUpIcon />
+      <Kbd>
+        <ArrowBigUpIcon role="img" aria-label="Shift" />
       </Kbd>
-      <Kbd aria-label="Enter">
-        <CornerDownLeftIcon />
+      <Kbd>
+        <CornerDownLeftIcon role="img" aria-label="Enter" />
       </Kbd>
     </div>
   ),

@@ -14,7 +14,7 @@ General Guidance
 - Use React + TypeScript (`.tsx`) in examples. Prefer functional components and hooks.
 - Compose layouts with semantic HTML elements, but leverage Gaia components for typography, buttons, inputs, and interactive surfaces. Avoid raw HTML equivalents unless the system lacks a component.
 - Respect accessibility primitives that ship with Radix-based components (`Dialog`, `Popover`, `Select`, `Command`, etc.). Wrap trigger/content inside the provided namespaces instead of re-implementing logic.
-- Favor the design tokens (`var(--color-*)`, `var(--color-text-*)`, etc.) defined in `@gaia-dev/theme/index.css`. Do not hardcode colors or spacing values when a token exists.
+- Favor the design tokens (`var(--primary)`, `var(--foreground)`, `var(--space-4)`, etc.) defined in `@gaia-dev/theme/index.css`. Do not hardcode colors or spacing values when a token exists.
 - Typography should use `Title` and `Body`. Only fall back to raw tags when a specification explicitly requires it.
 - Keep button labels and body content wrapped in typography components (the components do this internally when necessary, see Button/ButtonLink). Avoid nesting additional typography wrappers unless adjusting variant or semantics.
 - Components expose `className` props; encourage consumers to extend styling via CSS Modules or inline styles that continue to use tokens.
@@ -26,7 +26,7 @@ Tokens live in `packages/theme/index.css` under the `:root` selector and include
 - Color families: `--color-primary-*`, `--color-accent-*`, `--color-background-*`, `--color-text-*`, alert scales (`error`, `success`, `warning`), plus fixed black/white.
 - Utility shades: component styles also reference other CSS custom properties (e.g., table background transparencies); favor extending those tokens if you customize styling.
 - Theme switching leverages `color-scheme: light dark` and `light-dark()` pairs; advise consumers to toggle `.light` / `.dark` classes on `body` if they need to force a theme.
-When suggesting custom styles, reference these tokens (e.g. `style={{ backgroundColor: "var(--color-primary-500)" }}`).
+When suggesting custom styles, reference these tokens (e.g. `style={{ backgroundColor: "var(--primary)" }}`).
 
 Typography
 ----------

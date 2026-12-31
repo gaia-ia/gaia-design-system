@@ -2,6 +2,18 @@ import * as React from "react";
 
 export type ColorFormat = "hex" | "rgb" | "hsl";
 
+/** Nomes acessíveis dos controles do ColorPicker. */
+export interface ColorPickerLabels {
+  area: string;
+  saturation: string;
+  brightness: string;
+  hue: string;
+  alpha: string;
+  eyeDropper: string;
+  format: string;
+  value: string;
+}
+
 export interface ColorPickerProps {
   /** Controlled color value as a CSS color string (e.g. `#ff7b00`, `rgba(255,123,0,1)`). */
   value?: string;
@@ -9,6 +21,10 @@ export interface ColorPickerProps {
   defaultValue?: string;
   /** Emitted whenever the color changes. Returns a CSS color string in the current format. */
   onChange?: (value: string) => void;
+  /** Same as `onChange`, with the name used across the library. */
+  onValueChange?: (value: string) => void;
+  /** Overrides the default (Portuguese) accessible names. */
+  labels?: Partial<ColorPickerLabels>;
   /** Render the picker inline instead of inside a popover. */
   inline?: boolean;
   /** Hide the alpha channel slider and force opaque colors. */
@@ -27,7 +43,7 @@ export interface ColorPickerProps {
   label?: string;
   /** Hint message rendered below the trigger. */
   hint?: string;
-  /** Error message rendered below the trigger. Takes precedence over `hint`. */
+  /** Error message rendered below the trigger. */
   error?: string;
   /** Marks the field as required and renders an asterisk next to the label. */
   required?: boolean;

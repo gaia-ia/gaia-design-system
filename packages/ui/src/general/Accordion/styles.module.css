@@ -23,8 +23,8 @@
   flex: 1;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem 0;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
   border: none;
   border-radius: var(--radius-md);
   background: none;
@@ -86,7 +86,7 @@
 }
 
 .contentInner {
-  padding-bottom: 1rem;
+  padding-bottom: var(--space-4);
   color: var(--foreground);
   font-size: var(--text-sm);
 }

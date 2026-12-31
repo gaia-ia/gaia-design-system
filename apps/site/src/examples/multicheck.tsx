@@ -17,11 +17,10 @@ export default function Example() {
         id="times"
         label="Times"
         options={options}
-        selectedValues={selected}
-        setSelectedValues={setSelected}
-        selectPlaceholder="Escolha os times"
-        searchPlaceholder="Buscar time"
-        noOptionFoundText="Nada encontrado"
+        value={selected}
+        onValueChange={setSelected}
+        maxSelectedItems={3}
+        hint="Escolha até 3 times"
       />
     </div>
   );

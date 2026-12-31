@@ -1,7 +1,7 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-1-5);
   width: 100%;
 }
 
@@ -12,14 +12,14 @@
 }
 
 .required {
-  margin-left: 4px;
+  margin-left: var(--space-1);
   color: var(--destructive);
 }
 
 .input_container_wrapper {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-1);
   width: 100%;
 }
 
@@ -62,13 +62,13 @@
 .input_container textarea {
   width: 100%;
   min-height: 64px;
-  padding: 8px 12px;
+  padding: var(--space-2) var(--space-3);
   border: none;
   outline: none;
   background-color: transparent;
   color: var(--foreground);
   font-family: var(--font-sans);
-  font-size: var(--text-sm);
+  font-size: var(--text-field);
   line-height: var(--leading-normal);
   resize: vertical;
 }

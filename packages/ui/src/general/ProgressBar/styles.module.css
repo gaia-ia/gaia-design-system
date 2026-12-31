@@ -16,8 +16,32 @@
   transition: transform var(--duration-slow) var(--ease-out);
 }
 
+/* Sem valor: a espera não tem previsão, então a barra vai e volta. */
+.progress[data-state="indeterminate"] .indicator {
+  width: 40%;
+  animation: progressLoop calc(var(--duration-loop) * 1.5) var(--ease-in-out)
+    infinite alternate;
+}
+
+@keyframes progressLoop {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(150%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .indicator {
     transition: none;
+  }
+
+  /* Parada e cheia em meio tom: comunica espera sem movimento. */
+  .progress[data-state="indeterminate"] .indicator {
+    width: 100%;
+    opacity: 0.5;
+    animation: none;
   }
 }

@@ -5,7 +5,8 @@
     "target": "ES2022",
     "declaration": false,
     "declarationMap": false,
-    "types": ["vite/client", "node"]
+    "types": ["vite/client", "node"],
+    "paths": { "@gaia-dev/ui": ["../../packages/ui/src/index.ts"] }
   },
   "include": ["src", "vite.config.ts"],
   "exclude": ["dist", "node_modules"]

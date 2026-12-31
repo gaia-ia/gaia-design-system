@@ -87,6 +87,12 @@ export const tokensIn = (source: string) => {
 export const splitModes = (value: string) => {
   const inside = value.match(/^light-dark\((.*)\)$/)?.[1];
   if (!inside) return [value, value];
-  const comma = inside.search(/,(?![^(]*\))/);
+  // A vírgula que separa os modos é a que está fora de qualquer parêntese.
+  let depth = 0;
+  const comma = [...inside].findIndex((char) => {
+    if (char === "(") depth++;
+    if (char === ")") depth--;
+    return char === "," && depth === 0;
+  });
   return [inside.slice(0, comma).trim(), inside.slice(comma + 1).trim()];
 };

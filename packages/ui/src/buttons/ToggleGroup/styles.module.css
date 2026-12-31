@@ -17,7 +17,7 @@
   flex-shrink: 0;
   width: auto;
   min-width: 0;
-  padding-inline: 12px;
+  padding-inline: var(--space-3);
 }
 
 .item:focus,

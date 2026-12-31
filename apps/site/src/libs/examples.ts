@@ -11,9 +11,16 @@ const sources = import.meta.glob<string>("../examples/*.tsx", {
   import: "default",
 });
 const styles = import.meta.glob<string>(
-  "../../../../packages/ui/src/*/*/styles.module.css",
+  [
+    "../../../../packages/ui/src/*/*/styles.module.css",
+    "../../../../packages/ui/src/utils/menu.module.css",
+  ],
   { query: "?raw", import: "default" },
 );
+
+// Os três menus dividem o mesmo CSS.
+const MENU_STYLE = "../../../../packages/ui/src/utils/menu.module.css";
+const MENUS = ["DropdownMenu", "ContextMenu", "Menubar"];
 
 export type ComponentData = {
   item: CatalogItem;
@@ -34,10 +41,17 @@ export const loadComponent = async (
 
   const file = `../examples/${item.slug}.tsx`;
   const style = `../../../../packages/ui/src/${item.folder}/styles.module.css`;
-  const [Example, source, css] = await Promise.all([
+  const isMenu = MENUS.some((name) => item.folder.endsWith(`/${name}`));
+  const [Example, source, css, menuCss] = await Promise.all([
     modules[file](),
     sources[file](),
     styles[style]?.() ?? "",
+    isMenu ? styles[MENU_STYLE]() : "",
   ]);
-  return { item, Example, source: source.trim(), tokens: tokensIn(css) };
+  return {
+    item,
+    Example,
+    source: source.trim(),
+    tokens: tokensIn(css + menuCss),
+  };
 };

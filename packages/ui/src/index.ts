@@ -441,6 +441,7 @@ export type { CheckboxProps } from "./inputs/Checkbox/types";
 export { ColorPicker, ColorPickerSwatch } from "./inputs/ColorPicker";
 export type {
   ColorFormat,
+  ColorPickerLabels,
   ColorPickerProps,
   ColorPickerSwatchProps,
 } from "./inputs/ColorPicker/types";
@@ -498,6 +499,7 @@ export type {
   FileUploadItemPreviewProps,
   FileUploadItemProgressProps,
   FileUploadItemProps,
+  FileUploadLabels,
   FileUploadListProps,
   FileUploadProps,
   FileUploadStatus,

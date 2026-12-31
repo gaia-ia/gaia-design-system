@@ -75,6 +75,7 @@ export const Primary: Story = {
 export const Icon: Story = {
   args: {
     variant: "icon",
+    "aria-label": "Ver pizzas",
     to: "https://exemplo.com",
     target: "_blank",
     icon: Pizza,

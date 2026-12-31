@@ -14,7 +14,7 @@ const ModalExample = ({
     <div style={{ height: "200px" }}>
       <Button onClick={() => setOpen(true)}>Abrir Modal</Button>
       {open && (
-        <ModalContent title={title} setOpen={setOpen}>
+        <ModalContent title={title} onOpenChange={setOpen}>
           <div>{content}</div>
           {hasButtons && (
             <ModalButtons>

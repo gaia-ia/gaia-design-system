@@ -44,7 +44,6 @@ export const OVERRIDE = `@import "@gaia-dev/theme/index.css";
 :root {
   --primary: light-dark(#1e4fb8, #8db0ff);
   --primary-hover: light-dark(#183f94, #a9c3ff);
-  --ring: var(--primary);
   --radius: 0.75rem;
 }`;
 

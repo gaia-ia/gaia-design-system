@@ -4,7 +4,7 @@ import * as React from "react";
 
 import { Button } from "../../buttons/Button";
 import clsx from "../../utils/clsx";
-import { useWindowSize } from "../../utils/useWindowSize";
+import { useMediaQuery } from "../../utils/useMediaQuery";
 import { Avatar, AvatarFallback, AvatarImage } from "../Avatar";
 import {
   DropdownMenu,
@@ -100,8 +100,7 @@ function SidebarProvider({
   children,
   ...props
 }: SidebarProviderProps) {
-  const { width } = useWindowSize();
-  const isMobile = Boolean(width && width < mobileBreakpoint);
+  const isMobile = useMediaQuery(`(max-width: ${mobileBreakpoint - 0.02}px)`);
   const [openMobile, setOpenMobile] = React.useState(false);
   const openerRef = React.useRef<HTMLElement | null>(null);
   const [openState, setOpenState] = React.useState(
@@ -136,6 +135,15 @@ function SidebarProvider({
   React.useEffect(() => {
     if (!keyboardShortcut) return;
     const onKeyDown = (event: KeyboardEvent) => {
+      // Dentro de um campo o atalho é do texto (ex.: Ctrl+B no editor).
+      if (
+        event.defaultPrevented ||
+        (event.target instanceof HTMLElement &&
+          (event.target.isContentEditable ||
+            event.target.matches("input, textarea, select")))
+      ) {
+        return;
+      }
       if (
         event.key.toLowerCase() === keyboardShortcut.toLowerCase() &&
         (event.metaKey || event.ctrlKey)
@@ -289,16 +297,18 @@ function SidebarTrigger({
   "aria-label": ariaLabel = "Alternar menu lateral",
   ...props
 }: React.ComponentProps<typeof Button>) {
-  const { isMobile, openMobile, toggleSidebar } = useSidebar();
+  const { isMobile, open, openMobile, toggleSidebar } = useSidebar();
   const openerRef = React.useContext(SidebarOpenerContext);
 
   return (
     <Button
+      type="button"
       data-slot="sidebar-trigger"
       variant="ghost"
       size="icon-sm"
       className={className}
       aria-label={ariaLabel}
+      aria-expanded={isMobile ? openMobile : open}
       onClick={(event) => {
         onClick?.(event);
         // Pelo evento, e não por document.activeElement: o Safari não foca

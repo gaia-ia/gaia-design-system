@@ -37,11 +37,11 @@
   border: 0;
 }
 
-.chartContainer :global(.recharts-sector[stroke='#fff']) {
+.chartContainer :global(.recharts-sector[stroke="#fff"]) {
   stroke: transparent;
 }
 
-.chartContainer :global(.recharts-dot[stroke='#fff']) {
+.chartContainer :global(.recharts-dot[stroke="#fff"]) {
   stroke: transparent;
 }
 
@@ -49,9 +49,9 @@
   fill: var(--muted-foreground);
 }
 
-.chartContainer :global(.recharts-cartesian-grid line[stroke='#ccc']),
-.chartContainer :global(.recharts-reference-line [stroke='#ccc']),
-.chartContainer :global(.recharts-polar-grid [stroke='#ccc']) {
+.chartContainer :global(.recharts-cartesian-grid line[stroke="#ccc"]),
+.chartContainer :global(.recharts-reference-line [stroke="#ccc"]),
+.chartContainer :global(.recharts-polar-grid [stroke="#ccc"]) {
   stroke: var(--border);
 }
 
@@ -72,9 +72,9 @@
   display: grid;
   min-width: 100px;
   align-items: start;
-  gap: 0.375rem;
+  gap: var(--space-1-5);
   border-radius: var(--radius-lg);
-  padding: 0.375rem 0.625rem;
+  padding: var(--space-1-5) 0.625rem;
   font-size: var(--text-xs);
   background: var(--popover);
   color: var(--popover-foreground);
@@ -84,7 +84,7 @@
 
 .tooltipGrid {
   display: grid;
-  gap: 0.375rem;
+  gap: var(--space-1-5);
 }
 
 .tooltipLabel {
@@ -96,7 +96,7 @@
   width: 100%;
   flex-wrap: wrap;
   align-items: stretch;
-  gap: 0.5rem;
+  gap: var(--space-2);
 }
 
 .tooltipRowDotAlign {
@@ -129,7 +129,7 @@
 }
 
 .dashedNestFix {
-  margin-block: 0.125rem;
+  margin-block: var(--space-0-5);
 }
 
 .tooltipRowBody {
@@ -137,7 +137,7 @@
   flex: 1;
   justify-content: space-between;
   line-height: 1;
-  gap: 0.375rem;
+  gap: var(--space-1-5);
 }
 
 .tooltipRowBodyNestEnd {
@@ -150,7 +150,7 @@
 
 .tooltipRowTextGroup {
   display: grid;
-  gap: 0.375rem;
+  gap: var(--space-1-5);
 }
 
 .tooltipMuted {
@@ -169,21 +169,21 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
+  gap: var(--space-4);
 }
 
 .legendPadTop {
-  padding-top: 0.75rem;
+  padding-top: var(--space-3);
 }
 
 .legendPadBottom {
-  padding-bottom: 0.75rem;
+  padding-bottom: var(--space-3);
 }
 
 .legendItem {
   display: flex;
   align-items: center;
-  gap: 0.375rem;
+  gap: var(--space-1-5);
   color: var(--muted-foreground);
 }
 

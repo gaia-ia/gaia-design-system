@@ -418,7 +418,12 @@ const SelectField: React.FC<SelectFieldProps> = ({
           </Body>
         )}
         {error && (
-          <Body variant="caption" className={styles.error} id={errorId}>
+          <Body
+            variant="caption"
+            className={styles.error}
+            id={errorId}
+            role="alert"
+          >
             {error}
           </Body>
         )}

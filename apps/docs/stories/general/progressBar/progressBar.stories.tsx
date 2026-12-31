@@ -28,6 +28,7 @@ type Story = StoryObj<typeof ProgressBar>;
 
 export const Default: Story = {
   args: {
+    "aria-label": "Etapas do cadastro",
     size: 5,
     currentStep: 2,
   },
@@ -35,6 +36,7 @@ export const Default: Story = {
 
 export const Empty: Story = {
   args: {
+    "aria-label": "Etapas do cadastro",
     size: 5,
     currentStep: 0,
   },
@@ -42,6 +44,7 @@ export const Empty: Story = {
 
 export const Halfway: Story = {
   args: {
+    "aria-label": "Etapas do cadastro",
     size: 10,
     currentStep: 5,
   },
@@ -49,8 +52,18 @@ export const Halfway: Story = {
 
 export const Complete: Story = {
   args: {
+    "aria-label": "Etapas do cadastro",
     size: 5,
     currentStep: 5,
+  },
+};
+
+/** Espera sem previsão: `currentStep={null}`. */
+export const Indeterminate: Story = {
+  args: {
+    "aria-label": "Etapas do cadastro",
+    size: 5,
+    currentStep: null,
   },
 };
 

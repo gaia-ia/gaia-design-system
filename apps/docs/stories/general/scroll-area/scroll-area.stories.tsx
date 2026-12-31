@@ -52,7 +52,10 @@ const ScrollAreaExample = ({
 }) => {
   if (orientation === "horizontal") {
     return (
-      <ScrollArea style={{ width, height: 60 }}>
+      <ScrollArea
+        aria-label="Conteúdo de exemplo"
+        style={{ width, height: 60 }}
+      >
         <div className={styles.horizontalContent}>
           {TAGS.map((tag) => (
             <div key={tag} className={styles.tag}>
@@ -67,7 +70,7 @@ const ScrollAreaExample = ({
 
   if (orientation === "both") {
     return (
-      <ScrollArea style={{ width, height }}>
+      <ScrollArea aria-label="Conteúdo de exemplo" style={{ width, height }}>
         <div className={styles.wideContent}>
           {TAGS.map((tag, i) => (
             <div key={tag} className={styles.listItem}>
@@ -81,7 +84,7 @@ const ScrollAreaExample = ({
   }
 
   return (
-    <ScrollArea style={{ width, height }}>
+    <ScrollArea aria-label="Conteúdo de exemplo" style={{ width, height }}>
       <div className={styles.verticalContent}>
         {TAGS.map((tag, i) => (
           <div key={tag} className={styles.listItem}>

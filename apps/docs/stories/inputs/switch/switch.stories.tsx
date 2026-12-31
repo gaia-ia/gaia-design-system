@@ -52,6 +52,7 @@ export const Default: Story = {
 
 export const Checked: Story = {
   args: {
+    label: "Ativar notificações",
     size: "default",
     checked: true,
   },
@@ -59,6 +60,7 @@ export const Checked: Story = {
 
 export const Small: Story = {
   args: {
+    label: "Ativar notificações",
     size: "sm",
     checked: false,
   },
@@ -66,6 +68,7 @@ export const Small: Story = {
 
 export const SmallChecked: Story = {
   args: {
+    label: "Ativar notificações",
     size: "sm",
     checked: true,
   },
@@ -73,6 +76,7 @@ export const SmallChecked: Story = {
 
 export const Disabled: Story = {
   args: {
+    label: "Ativar notificações",
     size: "default",
     checked: false,
     disabled: true,
@@ -81,6 +85,7 @@ export const Disabled: Story = {
 
 export const DisabledChecked: Story = {
   args: {
+    label: "Ativar notificações",
     size: "default",
     checked: true,
     disabled: true,

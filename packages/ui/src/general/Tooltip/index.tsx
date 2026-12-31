@@ -2,6 +2,7 @@ import { Tooltip as TooltipPrimitive } from "radix-ui";
 import * as React from "react";
 
 import clsx from "../../utils/clsx";
+import { usePortalContainer } from "../../utils/portalContainer";
 import styles from "./styles.module.css";
 import type {
   TooltipContentProps,
@@ -9,6 +10,10 @@ import type {
   TooltipProviderProps,
   TooltipTriggerProps,
 } from "./types";
+
+// Um Tooltip solto cria o próprio provider; dentro de um `TooltipProvider`, usa
+// o de fora, para o `delayDuration` dele valer.
+const InsideProviderContext = React.createContext(false);
 
 /**
  * Provider das dicas: define o atraso de abertura compartilhado.
@@ -27,11 +32,13 @@ function TooltipProvider({
   ...props
 }: TooltipProviderProps) {
   return (
-    <TooltipPrimitive.Provider
-      data-slot="tooltip-provider"
-      delayDuration={delayDuration}
-      {...props}
-    />
+    <InsideProviderContext.Provider value>
+      <TooltipPrimitive.Provider
+        data-slot="tooltip-provider"
+        delayDuration={delayDuration}
+        {...props}
+      />
+    </InsideProviderContext.Provider>
   );
 }
 
@@ -53,11 +60,10 @@ function TooltipProvider({
  * </Tooltip>
  */
 function Tooltip(props: TooltipProps) {
-  return (
-    <TooltipProvider>
-      <TooltipPrimitive.Root data-slot="tooltip" {...props} />
-    </TooltipProvider>
-  );
+  const insideProvider = React.useContext(InsideProviderContext);
+  const root = <TooltipPrimitive.Root data-slot="tooltip" {...props} />;
+
+  return insideProvider ? root : <TooltipProvider>{root}</TooltipProvider>;
 }
 
 /**
@@ -94,8 +100,10 @@ function TooltipContent({
   children,
   ...props
 }: TooltipContentProps) {
+  const container = usePortalContainer();
+
   return (
-    <TooltipPrimitive.Portal>
+    <TooltipPrimitive.Portal container={container ?? undefined}>
       <TooltipPrimitive.Content
         data-slot="tooltip-content"
         sideOffset={sideOffset}
